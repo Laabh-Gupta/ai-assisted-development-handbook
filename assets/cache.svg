@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 292" width="900" height="292" role="img" aria-labelledby="title desc">
+<title id="title">When a cached description is missing</title><desc id="desc">A cache hit returns the saved text. On a miss, read the current description from the database, set a short expiry and return the result.</desc>
+<rect x="0" y="0" width="900" height="292" rx="18" fill="#0F1B21" stroke="none"/>
+<rect x="24" y="95" width="165" height="101" rx="12" fill="#172930" stroke="#355059"/>
+<text x="106" y="136" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">Read product</text>
+<text x="106" y="163" fill="#AFC1C7" font-family="Consolas,monospace" font-size="17" font-weight="400" text-anchor="middle">7  /  en</text>
+<path d="M202 145h40m-7 -7l7 7-7 7" fill="none" stroke="#76E8B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="255" y="95" width="143" height="101" rx="12" fill="#0B392D" stroke="#76E8B5"/>
+<text x="326" y="136" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="600" text-anchor="middle">Redis</text>
+<text x="326" y="164" fill="#76E8B5" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="500" text-anchor="middle">Key lookup</text>
+<path d="M398 145h27V63h61m-7-7 7 7-7 7" fill="none" stroke="#76E8B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425 145v82h61m-7-7 7 7-7 7" fill="none" stroke="#FFC783" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="440" y="49" fill="#76E8B5" font-family="Consolas,monospace" font-size="16" font-weight="600" text-anchor="start">HIT</text>
+<text x="435" y="253" fill="#FFC783" font-family="Consolas,monospace" font-size="16" font-weight="600" text-anchor="start">MISS</text>
+<rect x="500" y="23" width="375" height="81" rx="12" fill="#172930" stroke="#355059"/>
+<text x="520" y="58" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="start">Return the cached description</text>
+<text x="520" y="84" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">No database read on this path.</text>
+<rect x="500" y="132" width="375" height="139" rx="12" fill="#172930" stroke="#355059"/>
+<text x="520" y="167" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="start">Read the database</text>
+<text x="520" y="200" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">Cache the value with an expiry.</text>
+<path d="M520 220h334" fill="none" stroke="#355059" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="520" y="250" fill="#FFC783" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="start">Return the fresh description.</text>
+</svg>

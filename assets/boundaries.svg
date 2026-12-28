@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 186" width="900" height="186" role="img" aria-labelledby="title desc">
+<title id="title">An order request</title><desc id="desc">Validate inputs, check resource access, persist changes and respond after commit.</desc>
+<rect x="0" y="0" width="900" height="186" rx="18" fill="#0F1B21" stroke="none"/>
+<g transform="translate(18 22)">
+<rect x="0" y="0" width="193" height="142" rx="12" fill="#172930" stroke="#355059"/>
+<text x="16" y="28" fill="#94CDF1" font-family="Consolas,monospace" font-size="16" font-weight="550" text-anchor="start">01</text>
+<text x="16" y="64" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="start">Validate</text>
+<text x="16" y="97" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Is the requested</text>
+<text x="16" y="119" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">quantity valid?</text>
+</g>
+<path d="M209 93h21m-7 -7l7 7-7 7" fill="none" stroke="#76E8B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(241 22)">
+<rect x="0" y="0" width="193" height="142" rx="12" fill="#172930" stroke="#355059"/>
+<text x="16" y="28" fill="#94CDF1" font-family="Consolas,monospace" font-size="16" font-weight="550" text-anchor="start">02</text>
+<text x="16" y="64" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="start">Authorise</text>
+<text x="16" y="97" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Can this customer</text>
+<text x="16" y="119" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">use the account?</text>
+</g>
+<path d="M432 93h21m-7 -7l7 7-7 7" fill="none" stroke="#76E8B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(464 22)">
+<rect x="0" y="0" width="193" height="142" rx="12" fill="#172930" stroke="#355059"/>
+<text x="16" y="28" fill="#94CDF1" font-family="Consolas,monospace" font-size="16" font-weight="550" text-anchor="start">03</text>
+<text x="16" y="64" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="start">Commit</text>
+<text x="16" y="97" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Reserve stock and</text>
+<text x="16" y="119" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">record the order.</text>
+</g>
+<path d="M655 93h21m-7 -7l7 7-7 7" fill="none" stroke="#76E8B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(687 22)">
+<rect x="0" y="0" width="193" height="142" rx="12" fill="#172930" stroke="#355059"/>
+<text x="16" y="28" fill="#76E8B5" font-family="Consolas,monospace" font-size="16" font-weight="550" text-anchor="start">04</text>
+<text x="16" y="64" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="start">Respond</text>
+<text x="16" y="97" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Return the saved</text>
+<text x="16" y="119" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">order identifier.</text>
+</g>
+</svg>

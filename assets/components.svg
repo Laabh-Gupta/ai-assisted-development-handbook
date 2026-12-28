@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 592" width="900" height="592" role="img" aria-labelledby="title desc">
+<title id="title">Interface examples</title><desc id="desc">A prompt box, a voice recording, a twelve-week activity grid, three skill ratings, import progress and a template card.</desc>
+<rect x="0" y="0" width="900" height="592" rx="18" fill="#0F1B21" stroke="none"/>
+<g transform="translate(18 18)">
+<rect x="0" y="0" width="424" height="174" rx="13" fill="#172930" stroke="#355059"/>
+<text x="18" y="34" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="start">AI Input</text>
+<rect x="16" y="50" width="392" height="108" rx="9" fill="#0F1B21" stroke="#355059"/>
+<text x="31" y="81" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">Summarise the latest support ticket.</text>
+<text x="31" y="135" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Attach a file</text>
+<rect x="305" y="108" width="86" height="34" rx="7" fill="#76E8B5" stroke="none"/>
+<text x="348" y="131" fill="#0F1B21" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle">Send</text>
+</g>
+<g transform="translate(458 18)">
+<rect x="0" y="0" width="424" height="174" rx="13" fill="#172930" stroke="#355059"/>
+<text x="18" y="34" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="start">Live Waveform</text>
+<circle cx="25" cy="71" r="5" fill="#FFB780" stroke="none" stroke-width="1"/>
+<text x="40" y="77" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="start">Recording</text>
+<text x="399" y="78" fill="#76E8B5" font-family="Consolas,monospace" font-size="18" font-weight="500" text-anchor="end">00:24</text>
+<path d="M26 112v6M32 95.9v38.2M38 90.8v48.4M44 97.7v34.6M50 103.4v23.2M56 98v34M62 100.7v28.6M68 101.5v27M74 99.7v30.6M80 91.7v46.6M86 89v52M92 97.7v34.6M98 93.8v42.4M104 85.2v59.6M110 90.3v49.4M116 105.6v18.8M122 99.4v31.2M128 99.4v31.2M134 105.7v18.6M140 109.1v11.8M146 106.2v17.6M152 99.7v30.6M158 98.7v32.6M164 100.2v29.6M170 87.6v54.8M176 84.1v61.8M182 94v42M188 94.1v41.8M194 85.3v59.4M200 89.6v50.8M206 101.5v27M212 101v28M218 103.6v22.8M224 107.6v14.8M230 110v10M236 104.6v20.8M242 95.9v38.2M248 97.2v35.6M254 104.4v21.2M260 89v52M266 84.8v60.4M272 93.9v42.2M278 97.7v34.6M284 90.7v48.6M290 94.2v41.6M296 101v28M302 102.5v25M308 98.4v33.2M314 96.5v37M320 104v22M326 97.5v35M332 90.7v48.6M338 96.8v36.4M344 110.7v8.6M350 95.4v39.2M356 91.4v47.2M362 98.2v33.6M368 103v24M374 99.8v30.4M380 102.3v25.4M386 99.9v30.2M392 98.6v32.8" fill="none" stroke="#76E8B5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(18 209)">
+<rect x="0" y="0" width="424" height="174" rx="13" fill="#172930" stroke="#355059"/>
+<text x="18" y="34" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="start">Activity Heatmap</text>
+<rect x="19" y="52" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="19" y="67" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="19" y="82" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="19" y="97" width="15" height="11" rx="2" fill="#76E8B5" stroke="none"/>
+<rect x="19" y="112" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="19" y="127" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="19" y="142" width="15" height="11" rx="2" fill="#449676" stroke="none"/>
+<rect x="38" y="52" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="38" y="67" width="15" height="11" rx="2" fill="#449676" stroke="none"/>
+<rect x="38" y="82" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="38" y="97" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="38" y="112" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="38" y="127" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="38" y="142" width="15" height="11" rx="2" fill="#449676" stroke="none"/>
+<rect x="57" y="52" width="15" height="11" rx="2" fill="#76E8B5" stroke="none"/>
+<rect x="57" y="67" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="57" y="82" width="15" height="11" rx="2" fill="#449676" stroke="none"/>
+<rect x="57" y="97" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="57" y="112" width="15" height="11" rx="2" fill="#449676" stroke="none"/>
+<rect x="57" y="127" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="57" y="142" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="76" y="52" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="76" y="67" width="15" height="11" rx="2" fill="#76E8B5" stroke="none"/>
+<rect x="76" y="82" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="76" y="97" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="76" y="112" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="76" y="127" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="76" y="142" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="95" y="52" width="15" height="11" rx="2" fill="#449676" stroke="none"/>
+<rect x="95" y="67" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="95" y="82" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="95" y="97" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="95" y="112" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="95" y="127" width="15" height="11" rx="2" fill="#76E8B5" stroke="none"/>
+<rect x="95" y="142" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="114" y="52" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="114" y="67" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="114" y="82" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="114" y="97" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="114" y="112" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="114" y="127" width="15" height="11" rx="2" fill="#449676" stroke="none"/>
+<rect x="114" y="142" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="133" y="52" width="15" height="11" rx="2" fill="#449676" stroke="none"/>
+<rect x="133" y="67" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="133" y="82" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="133" y="97" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="133" y="112" width="15" height="11" rx="2" fill="#449676" stroke="none"/>
+<rect x="133" y="127" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="133" y="142" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="152" y="52" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="152" y="67" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="152" y="82" width="15" height="11" rx="2" fill="#76E8B5" stroke="none"/>
+<rect x="152" y="97" width="15" height="11" rx="2" fill="#449676" stroke="none"/>
+<rect x="152" y="112" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="152" y="127" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="152" y="142" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="171" y="52" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="171" y="67" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="171" y="82" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="171" y="97" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="171" y="112" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="171" y="127" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="171" y="142" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="190" y="52" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="190" y="67" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="190" y="82" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="190" y="97" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="190" y="112" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="190" y="127" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="190" y="142" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="209" y="52" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="209" y="67" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="209" y="82" width="15" height="11" rx="2" fill="#449676" stroke="none"/>
+<rect x="209" y="97" width="15" height="11" rx="2" fill="#449676" stroke="none"/>
+<rect x="209" y="112" width="15" height="11" rx="2" fill="#76E8B5" stroke="none"/>
+<rect x="209" y="127" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="209" y="142" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="228" y="52" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="228" y="67" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="228" y="82" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<rect x="228" y="97" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="228" y="112" width="15" height="11" rx="2" fill="#236657" stroke="none"/>
+<rect x="228" y="127" width="15" height="11" rx="2" fill="#449676" stroke="none"/>
+<rect x="228" y="142" width="15" height="11" rx="2" fill="#355059" stroke="none"/>
+<text x="267" y="88" fill="#76E8B5" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="start">38 days</text>
+<text x="267" y="115" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">with activity</text>
+<text x="267" y="142" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">12 weeks</text>
+</g>
+<g transform="translate(458 209)">
+<rect x="0" y="0" width="424" height="174" rx="13" fill="#172930" stroke="#355059"/>
+<text x="18" y="34" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="start">Skills Progress Dashboard</text>
+<text x="18" y="72" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">Accuracy</text>
+<rect x="140" y="61" width="202" height="10" rx="5" fill="#355059" stroke="none"/>
+<rect x="140" y="61" width="193.92000000000002" height="10" rx="5" fill="#76E8B5" stroke="none"/>
+<text x="403" y="72" fill="#76E8B5" font-family="Consolas,monospace" font-size="16" font-weight="600" text-anchor="end">96%</text>
+<text x="18" y="108" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">Punctuation</text>
+<rect x="140" y="97" width="202" height="10" rx="5" fill="#355059" stroke="none"/>
+<rect x="140" y="97" width="169.68" height="10" rx="5" fill="#76E8B5" stroke="none"/>
+<text x="403" y="108" fill="#76E8B5" font-family="Consolas,monospace" font-size="16" font-weight="600" text-anchor="end">84%</text>
+<text x="18" y="144" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">Capitals</text>
+<rect x="140" y="133" width="202" height="10" rx="5" fill="#355059" stroke="none"/>
+<rect x="140" y="133" width="179.78" height="10" rx="5" fill="#76E8B5" stroke="none"/>
+<text x="403" y="144" fill="#76E8B5" font-family="Consolas,monospace" font-size="16" font-weight="600" text-anchor="end">89%</text>
+</g>
+<g transform="translate(18 400)">
+<rect x="0" y="0" width="424" height="174" rx="13" fill="#172930" stroke="#355059"/>
+<text x="18" y="34" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="start">Progress Ring</text>
+<circle cx="76" cy="103" r="47" fill="none" stroke="#355059" stroke-width="10"/>
+<path d="M76 56a47 47 0 1 1-47 47" fill="none" stroke="#76E8B5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="111" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="600" text-anchor="middle">75%</text>
+<text x="150" y="96" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="start">Importing orders</text>
+<text x="150" y="127" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">750 of 1,000 rows read</text>
+</g>
+<g transform="translate(458 400)">
+<rect x="0" y="0" width="424" height="174" rx="13" fill="#172930" stroke="#355059"/>
+<text x="18" y="34" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="start">GlowCard</text>
+<defs><radialGradient id="glow" cx="78%" cy="74%" r="73%"><stop stop-color="#266953"/><stop offset="1" stop-color="#102B2C"/></radialGradient></defs>
+<rect x="17" y="51" width="389" height="105" rx="10" fill="url(#glow)" stroke="#76E8B5"/>
+<text x="38" y="94" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="600" text-anchor="start">Editorial portfolio</text>
+<text x="38" y="127" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">Preview template</text>
+<path d="M340 94l2 29 7-7 7 12 6-3-7-12 11-1Z" fill="#F5F6EE" stroke="#0F1B21" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

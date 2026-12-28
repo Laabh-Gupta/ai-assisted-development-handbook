@@ -1,0 +1,31 @@
+The AI-Assisted Development Handbook
+Copyright (c) 2026 Laabh-Gupta and contributors
+
+Handbook text and illustrations
+-------------------------------
+The original prose, reusable prompts, diagrams and illustrations in this
+repository are licensed under the Creative Commons Attribution 4.0
+International licence (CC BY 4.0).
+
+Full text in LICENSES/CC-BY-4.0.txt
+https://creativecommons.org/licenses/by/4.0/
+
+Original code
+-------------
+The original code samples in the guides and recipes, the files under
+examples/ and any accompanying test code are licensed under the MIT
+licence. The copyright notice and permission terms are in LICENSES/MIT.txt.
+
+Attribution example for the handbook
+------------------------------------
+“The AI-Assisted Development Handbook” by Laabh-Gupta and contributors
+https://github.com/Laabh-Gupta/ai-assisted-development-handbook
+Licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+If you adapt the material, describe your changes.
+
+Third-party material
+--------------------
+These grants apply to original contributions to this handbook. Linked
+repositories, components, projects and services retain their own terms.
+The licence texts in LICENSES/ are supplied for reference under their
+respective terms.

@@ -1,0 +1,61 @@
+[Handbook](README.md) · [Production checklist](checklists/production-readiness.md)
+
+# Contributing to the handbook
+
+A good contribution helps someone decide **when to use a technique, how to try it and what would count as success**. Use a small, reproducible example that works outside your project. A clear correction with a source is welcome too.
+
+## Choose a home
+
+| Contribution | Location | Example |
+| --- | --- | --- |
+| Skill, component, tool or practice | One primary file under [guides](README.md#topic-guides) | [A tool with an example and a check](guides/testing.md#playwright) |
+| Release requirement or conditional optimisation | [Production checklist](checklists/production-readiness.md) | [Performance and Efficiency](checklists/production-readiness.md#performance-and-efficiency) |
+| Walkthrough with trade-offs and failure cases | [Recipes](README.md#implementation-recipes) | [Cache repeated reads](recipes/redis-cache-aside.md) |
+| Runnable sample and tests | [Examples](examples/) | [Inventory job](examples/idempotent_job.py) |
+| Original diagram | [Assets](assets/) | [Cache read path](assets/cache.svg) |
+
+Link related topics to one canonical entry. A database guide can explain when caching helps, the checklist can ask whether it is justified and a recipe can show how to test it.
+
+## Add a guide entry
+
+Use a descriptive heading. Preserve the upstream name of a tool or skill so readers can find the source. Name the actual resource type, such as library, workflow, language or design pattern.
+
+```markdown
+### Resource name
+
+**Resource type** · Explain what it does, when it helps and one limit.
+
+**Example** · Describe a real task with inputs and an observable outcome.
+
+**Verify** · Give the reader a way to check the outcome or reproduce a failure.
+
+[Reference](https://example.org/) · [↑ Contents](#contents)
+```
+
+Add the heading to the guide’s contents table. Include the upstream source where one exists. Use an original illustration with meaningful alternative text when a visual explains the idea better. Identify any installation or external access a reader would need before running a workflow.
+
+## Add a production item
+
+Keep existing IDs stable. Select the next free number in the appropriate section. The prefixes are `PERF` for performance, `UX` for interface quality, `SEC` for security, `SCALE` for resilience and `OPS` for operations. Add the item to the review index.
+
+- **Check** means verify the outcome whenever the feature is present.
+- **Option** means choose the technique only when the project benefits from it.
+
+Include an example and specific evidence. Mention the relevant preconditions, likely failure mode and a reliable source for security guidance. Label illustrative thresholds as examples.
+
+## Add a recipe
+
+Start with the problem, who benefits and who should skip it. Include prerequisites, the smallest steps, a failure test and how to disable or reverse the change. Link the related checks and give readers a prompt they can adapt. Keep live credentials, personal records and production endpoints out of examples.
+
+## Review before sending a pull request
+
+- [ ] I opened the changed Markdown in a preview and followed the contents links, source links and image paths.
+- [ ] I updated relevant indexes and entry counts in the README and checklist.
+- [ ] I verified technical claims against primary references and identified any untested assumptions.
+- [ ] My examples use fictional data. The change contains no private paths, tokens, customer data or copied third-party assets.
+- [ ] I included test instructions and checked both the expected result and a failure case.
+- [ ] I have permission to contribute this work under the [applicable licences](LICENSE).
+
+For Python samples run `python -m unittest discover -s examples -v` from the root. Include the command and result in the pull request. Describe any outside dependency you could not test. For a documentation-only change, describe how you checked the example and links.
+
+Use one focused pull request. Explain the problem, your change, the evidence and any open question. If you used an AI assistant, review each change yourself before submitting it.

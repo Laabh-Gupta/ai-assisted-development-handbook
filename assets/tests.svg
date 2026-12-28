@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-labelledby="title desc">
+<title id="title">One requirement, three levels of evidence</title><desc id="desc">A customer can book one available seat exactly once.</desc>
+<rect x="0" y="0" width="900" height="220" rx="18" fill="#0F1B21" stroke="none"/>
+<g transform="translate(18 17)">
+<rect x="0" y="0" width="282" height="186" rx="11" fill="#172930" stroke="#355059"/>
+<text x="19" y="30" fill="#94CDF1" font-family="Consolas,monospace" font-size="16" font-weight="600" text-anchor="start">UNIT</text>
+<text x="19" y="74" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="600" text-anchor="start">Check availability</text>
+<text x="19" y="109" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">A seat already held</text>
+<text x="19" y="135" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">cannot be reserved.</text>
+<path d="M20 160 l5 5 10-12" fill="none" stroke="#76E8B5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="165" fill="#76E8B5" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">Rule</text>
+</g>
+<g transform="translate(309 17)">
+<rect x="0" y="0" width="282" height="186" rx="11" fill="#172930" stroke="#355059"/>
+<text x="19" y="30" fill="#FFC783" font-family="Consolas,monospace" font-size="16" font-weight="600" text-anchor="start">INTEGRATION</text>
+<text x="19" y="74" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="600" text-anchor="start">Race two requests</text>
+<text x="19" y="109" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">One write succeeds.</text>
+<text x="19" y="135" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">The other sees a conflict.</text>
+<path d="M20 160 l5 5 10-12" fill="none" stroke="#76E8B5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="165" fill="#76E8B5" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">Data constraint</text>
+</g>
+<g transform="translate(600 17)">
+<rect x="0" y="0" width="282" height="186" rx="11" fill="#172930" stroke="#355059"/>
+<text x="19" y="30" fill="#76E8B5" font-family="Consolas,monospace" font-size="16" font-weight="600" text-anchor="start">BROWSER</text>
+<text x="19" y="74" fill="#F5F6EE" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="600" text-anchor="start">Confirm the result</text>
+<text x="19" y="109" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">A retry shows the same</text>
+<text x="19" y="135" fill="#AFC1C7" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">booking number.</text>
+<path d="M20 160 l5 5 10-12" fill="none" stroke="#76E8B5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="165" fill="#76E8B5" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">User journey</text>
+</g>
+</svg>
