@@ -15,6 +15,16 @@ import { chapters, byId, skills, rules, chapterURL, count, pageURL, repoURL, rec
 import { demos } from './demos/catalog'
 import { Brand } from './Header'
 
+function Byline() {
+  return (
+    <span className="byline">
+      By{' '}
+      <a href="https://laabh-portfolio.netlify.app/" rel="noopener noreferrer" target="_blank">
+        Laabh Gupta
+      </a>
+    </span>
+  )
+}
 function ChapterCard({ chapter: ch }) {
   const { read } = useReader()
   const completed = ch.ids.filter((id) => read.includes(id)).length
@@ -66,7 +76,10 @@ export function Home() {
     <div className="container home">
       <section className="hero">
         <div className="hero-copy">
-          <div className="eyebrow mono">First edition</div>
+          <div className="publication">
+            <span className="eyebrow mono">First edition</span>
+            <Byline />
+          </div>
           <h1>
             The <em>AI-Assisted</em>
             <br /> Development Handbook
@@ -178,9 +191,9 @@ export function Footer() {
       <div>
         <Brand />
         <span>
-          By{' '}
-          <a href={repoURL} rel="noopener noreferrer" target="_blank">
-            Laabh-Gupta and contributors
+          <Byline /> and{' '}
+          <a href={repoURL + '/graphs/contributors'} rel="noopener noreferrer" target="_blank">
+            contributors
           </a>
         </span>
       </div>

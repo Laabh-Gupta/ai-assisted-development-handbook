@@ -47,6 +47,16 @@ Include the reason, concrete steps, an example, specific evidence and a prompt r
 
 Start with the problem, who benefits and who should skip it. Include prerequisites, the smallest steps, a failure test and how to disable or reverse the change. Link the related checks and give readers a prompt they can adapt. Keep live credentials, personal records and production endpoints out of examples.
 
+## Add commands and code
+
+Every skill, rule and walkthrough has an entry in [starters](starters/README.md). Copy the structure of [Progress Ring](starters/ui-design.md#progress-ring) or [the Redis rule](starters/production-perf.md#perf-01-cache-repeated-reads-with-redis-when-justified). The HTML comment after the heading carries the page ID from its web address. Keep that ID unique.
+
+- Describe the prerequisites and the right directory in **Setup**. Use one `sh` block for commands.
+- Give the **File** name and one fenced code block labelled with its language. Use an original example that a reader can understand with the setup alone.
+- When a component needs a host page, add an optional **Usage** filename and a third fenced block. Show the import, sample inputs and a way to try it locally.
+- Write **Apply** for the project-specific decisions. Include **Recovery** for rules and walkthroughs. Keep each prose field on one line.
+- Add both links to the [starter index](starters/README.md). The reader combines these fields with the original guide or checklist when building the prompt. Test copying from each tab and check that the prompt can stand alone.
+
 ## Review before sending a pull request
 
 - [ ] I opened the changed Markdown in a preview and followed the contents links, source links and image paths.

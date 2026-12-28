@@ -4,7 +4,9 @@ Practical guides for **building and shipping apps with an AI coding assistant**.
 
 ![Describe the change, choose a pattern, test the failure path and verify the release.](assets/handbook.svg)
 
-[116 entries in 13 guides](#topic-guides) · [32 production checks](checklists/production-readiness.md) · [4 worked recipes](#implementation-recipes) · [Run the examples](#run-the-examples) · [Licence](#licence)
+[116 entries in 13 guides](#topic-guides) · [32 production checks](checklists/production-readiness.md) · [4 worked recipes](#implementation-recipes) · [Commands and code](starters/README.md) · [Run the examples](#run-the-examples) · [Licence](#licence)
+
+[Find the commands, example file and full prompt for any page](starters/README.md). In the web reader, **Copy prompt** includes the setup and code as well as the task and acceptance checks.
 
 ## Start with a task
 

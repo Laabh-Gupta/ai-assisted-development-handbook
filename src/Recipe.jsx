@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { ArticleHeader } from './Article'
-import { Crumbs, Prompt, ReadingLink, MarkRead, Dialog, CloseButton } from './shared'
+import { Crumbs, Prompt, ReadingLink, MarkRead, Dialog, CloseButton, CopyButton } from './shared'
 import { byId, production } from './book'
 import imageURL from '../ReadMe stuff/assets/cache.svg'
 import cacheSource from '../ReadMe stuff/examples/cache_aside.py?raw'
@@ -16,6 +16,10 @@ const codeFiles = {
 }
 export default function Recipe({ item }) {
   const [source, setSource] = useState(null)
+  const filename = Object.keys(codeFiles).find(
+    (file) => file !== 'test_examples.py' && item.body.includes('../examples/' + file),
+  )
+  const companion = filename && { file: filename, code: codeFiles[filename] }
   return (
     <div className="container reader" data-ink="production">
       <Crumbs chapter={production} leaf={item.title} />
@@ -56,7 +60,7 @@ export default function Recipe({ item }) {
         >
           {item.body}
         </Markdown>
-        <Prompt text={item.prompt} />
+        <Prompt item={item} companion={companion} />
         <h2>Related production rules</h2>
         {item.related.map((id) => (
           <ReadingLink key={id} item={byId[id]} />
@@ -69,6 +73,7 @@ export default function Recipe({ item }) {
         <Dialog label={source} close={() => setSource(null)} className="source-modal">
           <div className="modal-bar">
             <strong>{source}</strong>
+            <CopyButton text={codeFiles[source]} kind="code" />
             <CloseButton onClick={() => setSource(null)} />
           </div>
           <pre tabIndex="0">

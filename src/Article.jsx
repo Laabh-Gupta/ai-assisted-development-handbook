@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ArrowLeft, ArrowRight, Check, ChevronRight, MousePointer2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronRight, FileCode2, MousePointer2 } from 'lucide-react'
 import { chapterURL, number, byId, pageURL, chapters, items } from './book'
 import {
   Inline,
@@ -57,6 +57,18 @@ export function ArticleHeader({ item, eyebrow }) {
       <div className="article-meta">
         <span className="mono">{eyebrow}</span>
         <div className="article-actions">
+          <button
+            type="button"
+            className="btn quiet"
+            title="Jump to code and prompt"
+            onClick={() => {
+              const panel = document.getElementById('use-in-project')
+              panel.focus({ preventScroll: true })
+              panel.scrollIntoView({ block: 'start' })
+            }}
+          >
+            <FileCode2 size={17} /> Code &amp; prompt
+          </button>
           <CopyButton link />
           <Save item={item} withText />
         </div>
@@ -82,13 +94,6 @@ function TryExample({ item }) {
 }
 function Skill({ item }) {
   const flow = flows[item.id]
-  const prompt =
-    'Show me how to apply ' +
-    item.title +
-    ' in this project. Use this scenario as a starting point. ' +
-    item.example +
-    '\n\nAdapt the example to the existing stack using sample data. Explain the smallest useful change and any dependencies. Include a concrete check for the following.\n' +
-    item.verify
   return (
     <>
       <p className="lead">
@@ -114,7 +119,7 @@ function Skill({ item }) {
       <p>
         <Inline>{item.verify}</Inline>
       </p>
-      <Prompt text={prompt} heading="Try with AI" />
+      <Prompt item={item} />
     </>
   )
 }
@@ -137,7 +142,7 @@ function Rule({ item }) {
           </li>
         ))}
       </ol>
-      <Prompt text={item.prompt} />
+      <Prompt item={item} />
       <h2>In practice</h2>
       <p>
         <Inline>{item.example}</Inline>

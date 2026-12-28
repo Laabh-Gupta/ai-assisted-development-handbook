@@ -3,6 +3,7 @@ import {
   Search,
   Sun,
   Moon,
+  BookOpen,
   Bookmark,
   ArrowRight,
   Menu,
@@ -62,10 +63,15 @@ function Navigation({ page, close }) {
     </nav>
   )
 }
+const nextMode = {
+  dark: { theme: 'light', icon: Sun },
+  light: { theme: 'paper', icon: BookOpen },
+  paper: { theme: 'dark', icon: Moon },
+}
 export function Header({ page, theme, setTheme, openSearch }) {
   const [menu, setMenu] = useState(false)
-  const dark = theme === 'dark'
-  const mode = dark ? 'Switch to light mode' : 'Switch to dark mode'
+  const { theme: next, icon: ModeIcon } = nextMode[theme]
+  const mode = 'Switch to ' + next + ' mode'
   return (
     <header className="header">
       <div className="container topbar">
@@ -77,8 +83,13 @@ export function Header({ page, theme, setTheme, openSearch }) {
             <span>Search handbook</span>
             <kbd>/</kbd>
           </button>
-          <IconButton label={mode} onClick={() => setTheme(dark ? 'light' : 'dark')}>
-            {dark ? <Sun size={20} /> : <Moon size={20} />}
+          <IconButton
+            label={mode}
+            aria-description={'Current mode is ' + theme + '. Cycle through dark, light and paper.'}
+            title={mode + ' · Dark / Light / Paper'}
+            onClick={() => setTheme(next)}
+          >
+            <ModeIcon size={20} />
           </IconButton>
           <a
             href={repoURL}

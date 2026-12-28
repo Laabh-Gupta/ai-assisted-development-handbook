@@ -443,28 +443,6 @@
   width: 136px;
   margin-right: 16px;
 }
-.prompt {
-  padding: 22px 25px;
-  background: var(--sheet);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--ink);
-  border-radius: 4px 12px 12px 4px;
-  margin: 32px 0;
-}
-.prompt h2 {
-  margin: 0;
-  font: 630 1.05rem/1.35 var(--sans);
-  letter-spacing: -0.015em;
-}
-.prompt p {
-  white-space: pre-line;
-  margin-top: 11px;
-  line-height: 1.64;
-  font-size: 1rem;
-}
-.prompt .btn {
-  color: var(--blue);
-}
 .flow {
   position: relative;
   display: grid;
@@ -818,7 +796,7 @@
   }
   .article-meta > .mono {
     font-size: 0.675rem;
-    max-width: calc(100% - 90px);
+    max-width: calc(100% - 122px);
   }
   .article-actions .btn {
     font-size: 0;
@@ -843,20 +821,6 @@
   .article h2 {
     font-size: 1.63rem;
     margin-top: 28px;
-  }
-  .prompt {
-    padding: 15px 16px;
-  }
-  .prompt h2 {
-    font: 600 1rem/1.32 var(--sans);
-    margin: 0;
-  }
-  .prompt .small-btn {
-    font-size: 0.8rem;
-    padding: 6px 8px;
-  }
-  .prompt p {
-    font-size: 0.955rem;
   }
   .try-box {
     padding: 19px;

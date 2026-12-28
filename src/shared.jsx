@@ -1,4 +1,4 @@
-import { useState, useRef, useContext, createContext, useEffect, useLayoutEffect } from 'react'
+import { lazy, Suspense, useState, useRef, useContext, createContext, useEffect, useLayoutEffect } from 'react'
 import {
   ArrowUpRight,
   Bookmark,
@@ -170,10 +170,14 @@ export const CloseButton = ({ onClick }) => (
     <X size={21} />
   </IconButton>
 )
-export function CopyButton({ text, link = false }) {
+export function CopyButton({ text, link = false, kind = 'prompt', primary = false }) {
+  const label = link ? 'link' : kind
   const [state, setState] = useState('idle')
   const timeout = useRef()
-  useEffect(() => () => clearTimeout(timeout.current), [])
+  useEffect(() => {
+    setState('idle')
+    return () => clearTimeout(timeout.current)
+  }, [text])
   async function copy() {
     const value = link ? window.location.href : text
     try {
@@ -188,14 +192,19 @@ export function CopyButton({ text, link = false }) {
   const copied = state === 'copied'
   return (
     <>
-      <button className={'btn ' + (link ? 'quiet' : 'small-btn')} onClick={copy} aria-live="polite">
+      <button
+        type="button"
+        className={'btn ' + (link ? 'quiet' : primary ? 'primary' : 'small-btn')}
+        onClick={copy}
+        aria-live="polite"
+      >
         {copied ? <Check size={16} /> : link ? <Link2 size={17} /> : <Copy size={15} />}
-        {copied ? 'Copied' : link ? 'Copy link' : 'Copy prompt'}
+        {copied ? 'Copied' : 'Copy ' + label}
       </button>
       {state === 'manual' && (
         <Dialog label="Copy manually" close={() => setState('idle')} className="manual-copy">
           <div className="modal-bar">
-            <strong>Select and copy the {link ? 'link' : 'prompt'}</strong>
+            <strong>Select and copy the {label}</strong>
             <CloseButton onClick={() => setState('idle')} />
           </div>
           <textarea
@@ -211,17 +220,14 @@ export function CopyButton({ text, link = false }) {
     </>
   )
 }
-export function Prompt({ text, heading = 'Implementation prompt' }) {
+const ProjectPrompt = lazy(() => import('./ProjectPrompt'))
+export function Prompt({ item, companion }) {
   return (
-    <section className="prompt">
-      <div className="row-between">
-        <h2>{heading}</h2>
-        <CopyButton text={text} />
-      </div>
-      <p>
-        <Inline>{text}</Inline>
-      </p>
-    </section>
+    <div id="use-in-project" tabIndex={-1}>
+      <Suspense fallback={<p role="status">Loading commands and prompt…</p>}>
+        <ProjectPrompt key={item.id} item={item} companion={companion} />
+      </Suspense>
+    </div>
   )
 }
 export function ReadingLink({ item }) {

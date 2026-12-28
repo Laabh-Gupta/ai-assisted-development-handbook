@@ -1,12 +1,14 @@
 # The AI-Assisted Development Handbook
 
+By [Laabh Gupta](https://laabh-portfolio.netlify.app/)
+
 A practical, illustrated guide to building software with AI. Read a chapter, try a working example, then take a prompt and a verification step back to your project.
 
 **9 chapters** · **116 skills** · **52 interactive examples** · **32 production rules** · **4 walkthroughs**
 
 **[Read online on GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/)** · [Open the Netlify app](https://ai-assisted-development-handbook.netlify.app/)
 
-[Read the Markdown edition](ReadMe%20stuff/README.md) · [Open the production checklist](ReadMe%20stuff/checklists/production-readiness.md) · [Run the website](#run-the-website) · [Contribute](#add-to-the-handbook)
+[Read the Markdown edition](ReadMe%20stuff/README.md) · [Open the production checklist](ReadMe%20stuff/checklists/production-readiness.md) · [Commands and code](ReadMe%20stuff/starters/README.md) · [Run the website](#run-the-website) · [Contribute](#add-to-the-handbook)
 
 ![The handbook’s illustrated cover, search bar, and chapter cards](ReadMe%20stuff/assets/website.webp)
 
@@ -33,6 +35,15 @@ The reader groups the 13 source guides into eight skill chapters. The ninth chap
 - [Run a background job](ReadMe%20stuff/recipes/background-jobs.md) and check what happens after a lost acknowledgement.
 - [Test a database restore](ReadMe%20stuff/recipes/database-backups.md) and record time to recovery.
 
+## Take a prompt back to your project
+
+The [example index](ReadMe%20stuff/starters/README.md) pairs every skill, production rule and walkthrough with its commands and sample file. Open [Progress Ring](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/progress-ring) for a component or [Redis caching](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/perf-01) for a production decision.
+
+1. In **Use in your project**, open **Commands** for prerequisites or **Code** for a named sample. Copy either part on its own.
+2. Optionally add your stack, target file and constraints. This note stays on the current page until you leave it. Keep sensitive information out.
+3. Review **Prompt** and choose **Copy prompt** from any tab. The text includes the goal, context, commands, code, checks and references where available. Production rules also explain when to apply a change, why, how to verify it and how to recover.
+4. Review any suggested changes before running commands. Some examples run independently, while others need the project files, tools or assets listed beside them.
+
 ## Run the website
 
 Use Node.js 22.12 or newer and npm. From the repository root, run the following commands.
@@ -44,6 +55,7 @@ npm run dev
 
 Open the local URL printed by Vite. The app runs entirely in the browser. It needs no backend, API keys, or cloud account.
 
+- **Change reading mode** using the header button. New readers start in dark mode. Cycle through light, paper and dark. The browser remembers your choice.
 - **Find a page** with `/`, `Ctrl K` or `⌘ K`. Move through the results with the arrow keys and open a page with Enter.
 - **Try an example** to open a focused interactive demonstration. Press Escape to return to the page. The examples use synthetic data. Simulations of model, database and network behaviour make no live calls.
 - **Save your place** with bookmarks and “Mark as read”. The browser stores your progress, last page, and display preferences locally.
@@ -80,14 +92,15 @@ The Python examples require Python 3.10 or newer. Their tests use a local cache 
 
 [GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/) builds the reader from `main`. The [Pages workflow](.github/workflows/pages.yml) checks the content and examples before it uploads the static `dist/` output. The project uses relative asset URLs and hash-based navigation for both hosting paths.
 
-The [Netlify deployment](https://ai-assisted-development-handbook.netlify.app/) serves the same frontend at the site root. The [Netlify configuration](netlify.toml) defines the build command and publish directory. For a manual update from a checkout linked to this Netlify project, verify the selected site with `netlify status`, run the build and tests, and then run `netlify deploy --prod --no-build --dir dist`. No backend deployment or API credentials are needed for the reader.
+[Netlify](https://ai-assisted-development-handbook.netlify.app/) builds the same `main` branch through its own Git connection to [Laabh-Gupta/ai-assisted-development-handbook](https://github.com/Laabh-Gupta/ai-assisted-development-handbook). A repository-scoped read-only deploy key and a push webhook connect the project. The [Netlify configuration](netlify.toml) defines the checks, build command and publish directory. Both hosts rebuild independently after a push. Check the commit on each host when verifying a release.
 
 ## Add to the handbook
 
 1. Follow the [contribution guide](ReadMe%20stuff/CONTRIBUTING.md). The Markdown inside [ReadMe stuff](ReadMe%20stuff/) is the source of the articles. The [content reader](scripts/handbook.mjs) assigns each entry to a chapter at build time.
 2. Give a new skill an example and a way to check it. For a visual idea, add a short [demo description](src/demos/catalog.js) and register its React component in [Demo.jsx](src/demos/Demo.jsx). For an idea best explained as a process, add three meaningful steps to [flows.js](src/flows.js).
 3. Keep production rule IDs stable. Follow the [Redis example](ReadMe%20stuff/checklists/production-readiness.md#perf-01-cache-repeated-reads-with-redis-when-justified) for the field names and headings.
-4. Update the source indexes, collection counts, and expected totals in [the content tests](tests/content.test.mjs). Run the checks above before sending a change.
+4. Add a matching entry to [commands and code](ReadMe%20stuff/starters/) using its stable page ID. Each entry needs a setup note, commands, a named file and an integration note. Include recovery steps for production rules and walkthroughs.
+5. Update the source indexes, collection counts, and expected totals in [the content tests](tests/content.test.mjs). Run the checks above before sending a change.
 
 ## Credits and licences
 

@@ -47,7 +47,7 @@ function Page({ page }) {
 function App() {
   const [route, setRoute] = useState(location.hash)
   const page = resolvePage(route)
-  const [theme, setTheme] = useStored('theme', 'light')
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme)
   const [read, setRead, canRead] = useStored('read', [])
   const [saved, setSaved, canSave] = useStored('bookmarks', [])
   const [last, setLast] = useStored('last', '')
@@ -60,6 +60,14 @@ function App() {
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
+  function chooseTheme(next) {
+    setTheme(next)
+    try {
+      localStorage.setItem('handbook:theme', JSON.stringify(next))
+    } catch {
+      // Reading modes still work for this visit when browser storage is disabled.
+    }
+  }
   useLayoutEffect(() => {
     const restore = history.scrollRestoration
     history.scrollRestoration = 'manual'
@@ -118,7 +126,7 @@ function App() {
       >
         Skip to content
       </a>
-      <Header page={page} theme={theme} setTheme={setTheme} openSearch={() => setSearch(true)} />
+      <Header page={page} theme={theme} setTheme={chooseTheme} openSearch={() => setSearch(true)} />
       {(!canRead || !canSave) && (
         <p className="container" role="status">
           Storage is unavailable. Bookmarks and progress will last until you reload.

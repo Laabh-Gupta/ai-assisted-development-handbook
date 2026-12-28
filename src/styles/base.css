@@ -71,6 +71,39 @@
   --success: #7cdebb;
   --error: #ffb19b;
 }
+:root[data-theme='paper'] {
+  --paper: #f4ebd6;
+  --sheet: #fcf5e5;
+  --soft: #eee2c8;
+  --line: #dac9a8;
+  --line-dark: #b9a684;
+  --text: #34281e;
+  --body: #514232;
+  --muted: #715e47;
+  --blue: #8f3b21;
+  --primary: #8b3c22;
+  --blue-soft: #efdbbf;
+  --hover: #eaddc1;
+  --success: #2c6247;
+  --error: #932f1b;
+  --shadow: 0 5px 14px #68432c0d, 0 1px 2px #68432c12;
+}
+[data-theme='paper'] [data-ink] {
+  --ink: #863b23;
+}
+[data-theme='paper'] .plate img {
+  filter: grayscale(1) sepia(0.68) saturate(1.22) brightness(1.24) contrast(1.07);
+}
+[data-theme='paper'] .brand img {
+  filter: sepia(1) saturate(2.4) brightness(0.75);
+}
+[data-theme='paper'] .article > p,
+[data-theme='paper'] .article .steps li,
+[data-theme='paper'] .hero-copy > p {
+  font-family: var(--serif);
+  font-size: 1.21rem;
+  line-height: 1.72;
+}
 [data-ink] {
   --ink: var(--blue);
   --plate-paper: var(--sheet);
@@ -299,6 +332,9 @@ textarea::placeholder {
 }
 .btn.primary:hover:not(:disabled) {
   background: #193eb8;
+}
+[data-theme='paper'] .btn.primary:hover:not(:disabled) {
+  background: #6f2f19;
 }
 .btn.quiet {
   background: transparent;
