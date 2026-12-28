@@ -30,7 +30,7 @@ Acknowledge the message **after** commit. Retry temporary failures with a delay 
 The [SQLite example](../examples/idempotent_job.py) limits the side effect to one database. Run the [test cases](../examples/test_examples.py) with a standard Python 3.10+ installation and default SQLite transaction handling.
 
 ```sh
-python -m unittest discover -s examples -v
+python -m unittest discover -s "ReadMe stuff/examples" -v
 ```
 
 A database transaction cannot undo an email, webhook or other external call. For external effects, use a provider-supported operation key or reconcile against an external receipt. If the provider cannot establish whether a call succeeded, route the ambiguous case to review before replaying it.

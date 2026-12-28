@@ -41,7 +41,7 @@ Keep existing IDs stable. Select the next free number in the appropriate section
 - **Check** means verify the outcome whenever the feature is present.
 - **Option** means choose the technique only when the project benefits from it.
 
-Include an example and specific evidence. Mention the relevant preconditions, likely failure mode and a reliable source for security guidance. Label illustrative thresholds as examples.
+Include the reason, concrete steps, an example, specific evidence and a prompt readers can use. Use the same field names as the [Redis rule](checklists/production-readiness.md#perf-01-cache-repeated-reads-with-redis-when-justified). Mention the relevant preconditions, likely failure mode and a reliable source for security guidance. Label illustrative thresholds as examples.
 
 ## Add a recipe
 
@@ -54,8 +54,8 @@ Start with the problem, who benefits and who should skip it. Include prerequisit
 - [ ] I verified technical claims against primary references and identified any untested assumptions.
 - [ ] My examples use fictional data. The change contains no private paths, tokens, customer data or copied third-party assets.
 - [ ] I included test instructions and checked both the expected result and a failure case.
-- [ ] I have permission to contribute this work under the [applicable licences](LICENSE).
+- [ ] I have permission to contribute this work under the [applicable licences](../LICENSE).
 
-For Python samples run `python -m unittest discover -s examples -v` from the root. Include the command and result in the pull request. Describe any outside dependency you could not test. For a documentation-only change, describe how you checked the example and links.
+For Python samples run `python -m unittest discover -s "ReadMe stuff/examples" -v` from the root. Include the command and result in the pull request. Describe any outside dependency you could not test. For a documentation-only change, describe how you checked the example and links.
 
 Use one focused pull request. Explain the problem, your change, the evidence and any open question. If you used an AI assistant, review each change yourself before submitting it.

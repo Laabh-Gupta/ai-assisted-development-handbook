@@ -1,81 +1,88 @@
 # The AI-Assisted Development Handbook
 
-Practical guides for **building and shipping apps with an AI coding assistant**. Pick a task, give the assistant a focused brief and check its work with a concrete example.
+A practical, illustrated guide to building software with AI. Read a chapter, try a working example, then take a prompt and a verification step back to your project.
 
-![Describe the change, choose a pattern, test the failure path and verify the release.](assets/handbook.svg)
+**9 chapters** · **116 skills** · **52 interactive examples** · **32 production rules** · **4 walkthroughs**
 
-[116 entries in 13 guides](#topic-guides) · [32 production checks](checklists/production-readiness.md) · [4 worked recipes](#implementation-recipes) · [Run the examples](#run-the-examples) · [Licence](#licence)
+[Read the Markdown edition](ReadMe%20stuff/README.md) · [Open the production checklist](ReadMe%20stuff/checklists/production-readiness.md) · [Run the website](#run-the-website) · [Contribute](#add-to-the-handbook)
 
-## Start with a task
+![The handbook’s illustrated cover, search bar, and chapter cards](ReadMe%20stuff/assets/website.webp)
 
-| I want to… | Read first | Try next |
+## Table of contents
+
+The reader groups the 13 source guides into eight skill chapters. The ninth chapter is a field checklist for shipping a change. These links open the Markdown sources directly on GitHub.
+
+| Chapter | Inside | Source pages |
 | --- | --- | --- |
-| Plan a feature | [AI workflow](guides/workflows.md) | [Write a brief](#a-brief-you-can-reuse) |
-| Design a screen | [UI design](guides/ui-design.md) | [Test the tabs](guides/ux-design.md#animated-tabs) |
-| Speed up a list | [Query count](checklists/production-readiness.md#perf-06-remove-n1-database-queries) | [Consider Redis](recipes/redis-cache-aside.md) |
-| Add AI search | [AI features](guides/ai-features.md) | [Check sources](guides/ai-features.md#rag) |
-| Run a slow task | [Job queues](checklists/production-readiness.md#scale-02-move-slow-work-to-a-background-queue) | [Test a retry](recipes/background-jobs.md) |
-| Review a release | [Checklist](checklists/production-readiness.md) | [Test a restore](recipes/database-backups.md) |
+| 01 · UI Design | Choose a visual direction, compare components, and try a message composer or progress display. | [UI design](ReadMe%20stuff/guides/ui-design.md) |
+| 02 · User Experience | Review a workflow, plan recovery from mistakes, and provide keyboard and touch alternatives. | [UX and accessibility](ReadMe%20stuff/guides/ux-design.md) |
+| 03 · Frontend & Motion | Build responsive pages and explore timing, animation, and spatial interaction. | [Frontend](ReadMe%20stuff/guides/frontend.md) · [Motion and 3D](ReadMe%20stuff/guides/motion-and-3d.md) |
+| 04 · Backend & APIs | Design a contract, process a request, and check access to each resource. | [Backend](ReadMe%20stuff/guides/backend.md) · [Identity](ReadMe%20stuff/guides/identity.md) |
+| 05 · Databases & Data | Write queries, model records, and prepare datasets and pipelines. | [Databases](ReadMe%20stuff/guides/databases.md) · [Data engineering](ReadMe%20stuff/guides/data-and-ml.md#data-pipelines) |
+| 06 · AI & Data Science | Integrate models, retrieve supporting documents, and evaluate predictions. | [AI features](ReadMe%20stuff/guides/ai-features.md) · [Model development](ReadMe%20stuff/guides/data-and-ml.md) |
+| 07 · Tools & Workflows | Choose a language, brief a coding assistant, and deliver a change with a team. | [Tools](ReadMe%20stuff/guides/developer-tools.md) · [Workflows](ReadMe%20stuff/guides/workflows.md) |
+| 08 · Testing & Release | Test critical behaviour, package services, and plan a deployment. | [Testing](ReadMe%20stuff/guides/testing.md) · [Cloud and deployment](ReadMe%20stuff/guides/cloud-and-deployment.md) |
+| 09 · Production Rules | Check performance, UX, security, scale, and operations. Each rule includes a reason, implementation steps, a prompt, and a way to verify the result. | [Production checklist](ReadMe%20stuff/checklists/production-readiness.md) |
 
-## Topic guides
+### Practical walkthroughs
 
-Every entry includes a description, an example and a verification step. The collection includes AI skills, interface components, programming languages, services and engineering practices. Each guide has a linked contents table and a prompt tailored to the topic.
+- [Cache repeated reads with Redis](ReadMe%20stuff/recipes/redis-cache-aside.md) and measure what happens when the cache fails.
+- [Limit an expensive operation](ReadMe%20stuff/recipes/rate-limiting.md) and test independent customer budgets.
+- [Run a background job](ReadMe%20stuff/recipes/background-jobs.md) and check what happens after a lost acknowledgement.
+- [Test a database restore](ReadMe%20stuff/recipes/database-backups.md) and record time to recovery.
 
-| Guide | Entries | What you will find |
-| --- | ---: | --- |
-| [AI Coding and Team Workflows](guides/workflows.md) | 6 | Agent skills, debugging workflows and team delivery |
-| [UI Design and Components](guides/ui-design.md) | 13 | Design references, component libraries and visual examples |
-| [UX and Accessibility](guides/ux-design.md) | 9 | Navigation, usability reviews and input alternatives |
-| [Motion and 3D](guides/motion-and-3d.md) | 15 | Illustration, animation, modelling and fallbacks |
-| [Frontend Engineering](guides/frontend.md) | 6 | HTML, CSS, React, build tools and dashboards |
-| [Backend and APIs](guides/backend.md) | 9 | HTTP contracts, application frameworks and servers |
-| [Authentication and Access Control](guides/identity.md) | 3 | Sessions, permissions and token verification |
-| [Databases and Caching](guides/databases.md) | 5 | Data models, consistency, query design and a link to Redis |
-| [AI Features and Speech](guides/ai-features.md) | 10 | Model calls, tools, retrieval, streaming and transcription |
-| [Data Engineering and Machine Learning](guides/data-and-ml.md) | 15 | Analysis, training, evaluation and serving |
-| [Cloud Infrastructure and Deployment](guides/cloud-and-deployment.md) | 11 | Containers, hosting, networks and automated releases |
-| [Testing and Quality](guides/testing.md) | 3 | Unit, integration and browser tests |
-| [Languages and Developer Tools](guides/developer-tools.md) | 11 | Languages, version control, runtimes and editors |
+## Run the website
 
-## A brief you can reuse
-
-Start in read-only mode. Choose a guide and describe the outcome in terms the user would recognise. Replace the bracketed text before sending the prompt.
-
-> I want [specific outcome] for [user] in [part of the app]. Read [guide] and the relevant project files. Identify the current behaviour and cite the code that controls it. Propose the smallest change compatible with our stack. Give one success test, one failure test and a way to reverse the change. Separate observed facts from assumptions. Return a plan first.
-
-**Example** · A customer types a new search while an older request is still running. The list must show the latest query even when the older request finishes last. Pair [JavaScript](guides/developer-tools.md#javascript) with [request debouncing](checklists/production-readiness.md#perf-02-debounce-requests-triggered-by-typing) and a [browser test](guides/testing.md#playwright).
-
-## Production readiness
-
-Use the [full checklist](checklists/production-readiness.md) to record evidence before release. Checks apply when the feature exists. Options such as Redis and horizontal scaling require a reason to adopt them.
-
-- [Performance and Efficiency](checklists/production-readiness.md#performance-and-efficiency) · 7 items
-- [Interface Quality and User Experience](checklists/production-readiness.md#interface-quality-and-user-experience) · 6 items
-- [Security and Access Control](checklists/production-readiness.md#security-and-access-control) · 6 items
-- [Scalability and Resilience](checklists/production-readiness.md#scalability-and-resilience) · 6 items
-- [Reliability, Monitoring and Releases](checklists/production-readiness.md#reliability-monitoring-and-releases) · 7 items
-
-## Implementation recipes
-
-- **[Cache Repeated Reads with Redis](recipes/redis-cache-aside.md)** · Decide whether a shared cache helps, then test freshness and failure.
-- **[Rate-Limit an Expensive Endpoint](recipes/rate-limiting.md)** · Protect a shared resource while giving legitimate users a clear retry path.
-- **[Run Background Jobs Safely](recipes/background-jobs.md)** · Make a retry safe even if a worker stops after committing its result.
-- **[Test a Database Restore](recipes/database-backups.md)** · Measure recoverability using an isolated restore and a real application check.
-
-## Run the examples
-
-With Python 3.10 or newer, run the following from the repository root. The [tests](examples/test_examples.py) use a deterministic cache double and an in-memory SQLite database. They need no cloud account, external service or third-party package.
+Use Node.js 22.12 or newer and npm. From the repository root, run the following commands.
 
 ```sh
-python -m unittest discover -s examples -v
+npm ci
+npm run dev
 ```
 
-[Cache-aside example](examples/cache_aside.py) · [Idempotent job example](examples/idempotent_job.py)
+Open the local URL printed by Vite. The app runs entirely in the browser. It needs no backend, API keys, or cloud account.
 
-## Contribute
+- **Find a page** with `/`, `Ctrl K` or `⌘ K`. Move through the results with the arrow keys and open a page with Enter.
+- **Try an example** to open a focused interactive demonstration. Press Escape to return to the page. The examples use synthetic data. Simulations of model, database and network behaviour make no live calls.
+- **Save your place** with bookmarks and “Mark as read”. The browser stores your progress, last page, and display preferences locally.
+- **Share a page** with “Copy link”. The router uses fragments, so a shared page can open directly on a static host.
 
-Have a useful tool, failure case or release check? See [how to contribute](CONTRIBUTING.md) for entry templates, examples and the review process.
+<details>
+<summary>See an interactive example</summary>
 
-## Licence
+![The same torus can be inspected in solid, wireframe and point modes without changing the viewing angle.](ReadMe%20stuff/assets/example.webp)
 
-Original handbook text, prompts and illustrations are available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Original code samples and test code use the [MIT licence](LICENSES/MIT.txt). See [licensing and attribution](LICENSE) for scope and an attribution example. Linked projects retain their own terms.
+</details>
+
+## Build and verify
+
+```sh
+npm run build
+npm run preview
+```
+
+The production build is a static `dist/` folder. Relative assets support a project subdirectory. The preview command serves the build on your machine.
+
+Run these checks from the repository root. The browser tests serve the production build at `/ai-assisted-development-handbook/`. They use installed Chrome on Windows if available. For other setups, install Playwright’s browser with `npx playwright install chromium` or set `BROWSER_CHANNEL` to an installed Chrome channel.
+
+```sh
+npm test
+npm run build
+npm run test:browser
+python -m unittest discover -s "ReadMe stuff/examples" -v
+```
+
+The Python examples require Python 3.10 or newer. Their tests use a local cache double and SQLite in memory.
+
+## Add to the handbook
+
+1. Follow the [contribution guide](ReadMe%20stuff/CONTRIBUTING.md). The Markdown inside [ReadMe stuff](ReadMe%20stuff/) is the source of the articles. The [content reader](scripts/handbook.mjs) assigns each entry to a chapter at build time.
+2. Give a new skill an example and a way to check it. For a visual idea, add a short [demo description](src/demos/catalog.js) and register its React component in [Demo.jsx](src/demos/Demo.jsx). For an idea best explained as a process, add three meaningful steps to [flows.js](src/flows.js).
+3. Keep production rule IDs stable. Follow the [Redis example](ReadMe%20stuff/checklists/production-readiness.md#perf-01-cache-repeated-reads-with-redis-when-justified) for the field names and headings.
+4. Update the source indexes, collection counts, and expected totals in [the content tests](tests/content.test.mjs). Run the checks above before sending a change.
+
+## Credits and licences
+
+Original handbook text, prompts and illustrations use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Code samples and their tests use [MIT](LICENSES/MIT.txt). See [licensing and attribution](LICENSE) and the [illustration notes](ReadMe%20stuff/assets/illustrations.md).
+
+The website uses React, Vite, Lucide, Newsreader, DM Sans, and IBM Plex Mono. Build output includes dependency and font notices. Linked projects retain their own licences.

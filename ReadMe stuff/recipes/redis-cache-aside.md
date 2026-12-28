@@ -33,7 +33,7 @@ The [Python example](../examples/cache_aside.py) expects a cache adapter with de
 From the repository root, run the following with Python 3.10 or newer.
 
 ```sh
-python -m unittest discover -s examples -v
+python -m unittest discover -s "ReadMe stuff/examples" -v
 ```
 
 In a staging environment, repeat a cold read, a warm read, an edit, an expiry under concurrency and a cache outage. Check the returned text, load on the source and the behaviour of each locale.
