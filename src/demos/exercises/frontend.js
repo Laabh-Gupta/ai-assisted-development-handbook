@@ -615,4 +615,55 @@ export const frontend = {
           : 'Clipboard write',
     }),
   },
+  'checking-a-svelte-component': {
+    title: 'Checking a Svelte component',
+    group: 'Svelte components',
+    fields: [
+      { label: 'Clicks', kind: 'range', min: 1, max: 8, initial: 3, step: 1, suffix: '' },
+      { label: 'Click handler', kind: 'flag', initial: true },
+      {
+        label: 'Counter',
+        kind: 'choice',
+        choices: ['Plain variable', 'Reactive state'],
+        initial: 'Plain variable',
+      },
+    ],
+    run: (clicks, handler, kind) => {
+      const count = handler ? clicks : 0
+      const reactive = kind === 'Reactive state'
+      return {
+        'Value in handler': count,
+        'Screen shows': reactive ? count : 0,
+        'Guide to open': !handler
+          ? 'Event attributes'
+          : !reactive
+            ? '$state'
+            : 'Check the interaction',
+      }
+    },
+  },
+  'derived-values-in-svelte': {
+    title: 'Derived values in Svelte',
+    group: 'Svelte components',
+    fields: [
+      { label: 'Copies', kind: 'range', min: 0, max: 10, initial: 3, step: 1, suffix: '' },
+      { label: 'Unit price', kind: 'range', min: 1, max: 20, initial: 8, step: 1, suffix: '' },
+      {
+        label: 'Display',
+        kind: 'choice',
+        choices: ['Derived total', 'Initial snapshot'],
+        initial: 'Derived total',
+      },
+    ],
+    run: (qty, price, view) => {
+      const total = qty * price
+      const shown = view === 'Derived total' ? total : 8
+      return {
+        Calculation: qty + ' × ' + price,
+        Expected: total + ' credits',
+        Displayed: shown + ' credits',
+        Check: total === shown ? 'Matches basket' : 'Stale total',
+      }
+    },
+  },
 }

@@ -2,7 +2,9 @@
 
 The website’s cover was generated with the built-in ImageGen tool and exported as [768-pixel](../../public/cover-768.webp) and [1,536-pixel](../../public/cover-1536.webp) WebP files. The [chapter plates](../../src/ChapterArt.jsx) are original SVG illustrations. The interactive shapes use the [mesh renderer](../../src/demos/Mesh.jsx).
 
-The [cover screenshot](website.webp) and [demonstration screenshot](example.webp) show the React application running in a local browser with sample data.
+The README links to a [static comparison preview](comparison.svg) rendered from the two original lake illustrations in the [React example](../../src/demos/Compare.jsx). Open the [interactive lesson](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/image-comparison-slider) to move the divider. The interaction was inspired by [Le Thanh’s component on 21st.dev](https://21st.dev/@minhxthanh/components/image-comparison-slider).
+
+The [archived cover screenshot](website.webp) shows the first 116 skills. The [demonstration screenshot](example.webp) shows the display modes example with sample data.
 
 ## Cover prompt
 

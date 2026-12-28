@@ -4,7 +4,7 @@
 
 ## Contents
 
-[Embedding and chunk design](#embedding-and-chunk-design) · [Similarity search](#similarity-search) · [Hybrid search](#hybrid-search) · [Vector index tuning](#vector-index-tuning) · [Recommendation feed ranking](#recommendation-feed-ranking) · [LLM answer evaluation](#llm-answer-evaluation) · [Training dataset curation](#training-dataset-curation) · [Model evaluation harness](#model-evaluation-harness) · [Machine learning pipeline](#machine-learning-pipeline) · [Reusable prompt patterns](#reusable-prompt-patterns) · [Prompt improvement workshop](#prompt-improvement-workshop) · [TypeScript MCP tools](#typescript-mcp-tools) · [Stateful Cloudflare agents](#stateful-cloudflare-agents) · [Authoring an agent skill](#authoring-an-agent-skill)
+[Embedding and chunk design](#embedding-and-chunk-design) · [Similarity search](#similarity-search) · [Hybrid search](#hybrid-search) · [Vector index tuning](#vector-index-tuning) · [Recommendation feed ranking](#recommendation-feed-ranking) · [LLM answer evaluation](#llm-answer-evaluation) · [Training dataset curation](#training-dataset-curation) · [Model evaluation harness](#model-evaluation-harness) · [Machine learning pipeline](#machine-learning-pipeline) · [Reusable prompt patterns](#reusable-prompt-patterns) · [Prompt improvement workshop](#prompt-improvement-workshop) · [TypeScript MCP tools](#typescript-mcp-tools) · [Stateful Cloudflare agents](#stateful-cloudflare-agents) · [Authoring an agent skill](#authoring-an-agent-skill) · [Redis agent memory](#redis-agent-memory) · [Redis agent playbooks](#redis-agent-playbooks) · [Routing a message by intent](#routing-a-message-by-intent) · [MCP tool access through a gateway](#mcp-tool-access-through-a-gateway) · [Semantic caching with Redis](#semantic-caching-with-redis) · [Choosing an AI gateway route](#choosing-an-ai-gateway-route) · [Firebase AI Logic responses](#firebase-ai-logic-responses)
 
 Each GitHub link points to a reviewed revision. The handbook exercises use original sample data and run locally. Review the upstream instructions and scripts before installing a skill. Some integrations need an account or a paid service.
 
@@ -607,3 +607,314 @@ console.table(result)
 **Apply** · Try a simple phrase matcher against two tasks. It illustrates how a vague trigger can select the wrong work. Try the same decision with an example from your project and record what changed.
 
 [Lesson](../guides/field-ai.md#authoring-an-agent-skill) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/authoring-an-agent-skill) · [↑ Contents](#contents)
+
+## Redis agent memory
+
+<!-- entry: redis-agent-memory -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use add-agent-memory with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node redis-agent-memory.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/add-agent-memory
+```
+
+**File** · `redis-agent-memory.mjs`
+
+```js
+// Redis agent memory · local teaching model
+// Ari chose short exercises and approved keeping the preference for 30 days. Try a different account or remove the entry.
+const preview = (user, days, removed) => {
+  const exists = !removed && days < 30
+  return {
+    Reader: user,
+    Record: removed ? 'Deleted' : exists ? 'Active' : 'Expired',
+    'Remaining days': exists ? 30 - days : 0,
+    Exercise: exists && user === 'Ari' ? 'Short' : 'Default',
+  }
+}
+
+const result = preview(
+  'Ari', // Reader (Ari / Jo)
+  12, // Days since save (0–45)
+  false, // Preference removed
+)
+console.table(result)
+```
+
+**Apply** · Ari chose short exercises and approved keeping the preference for 30 days. Try a different account or remove the entry. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-ai.md#redis-agent-memory) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/redis-agent-memory) · [↑ Contents](#contents)
+
+## Redis agent playbooks
+
+<!-- entry: redis-agent-playbooks -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use add-agent-playbooks with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node redis-agent-playbooks.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/add-agent-playbooks
+```
+
+**File** · `redis-agent-playbooks.mjs`
+
+```js
+// Redis agent playbooks · local teaching model
+// Choose the support task and the publication status. The exercise shows the available guidance and never changes an order.
+const preview = (request, version) => {
+  const live = version === 'Published' && request !== 'Other'
+  return {
+    Request: request,
+    Entry: version,
+    Guidance: !live
+      ? 'No approved match'
+      : request === 'Shipping time'
+        ? 'Use reviewed FAQ'
+        : 'Open address procedure',
+    Next: !live
+      ? 'Ask a teammate'
+      : request === 'Shipping time'
+        ? 'Cite the policy'
+        : 'Verify identity and confirm change',
+  }
+}
+
+const result = preview(
+  'Shipping time', // Request (Shipping time / Change address / Other)
+  'Published', // Version (Published / Draft / Withdrawn)
+)
+console.table(result)
+```
+
+**Apply** · Choose the support task and the publication status. The exercise shows the available guidance and never changes an order. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-ai.md#redis-agent-playbooks) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/redis-agent-playbooks) · [↑ Contents](#contents)
+
+## Routing a message by intent
+
+<!-- entry: routing-a-message-by-intent -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use add-intent-router with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node routing-a-message-by-intent.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/add-intent-router
+```
+
+**File** · `routing-a-message-by-intent.mjs`
+
+```js
+// Routing a message by intent · local teaching model
+// Compare two sample confidence scores. Request clarification if the top score misses the threshold or the two scores are close.
+const preview = (text, limit) => {
+  const [tracking, returns] = {
+    'Parcel late': [92, 21],
+    'Return my order': [17, 88],
+    'Delivery or return': [76, 74],
+  }[text]
+  const unsure = Math.abs(tracking - returns) < 10 || Math.max(tracking, returns) < limit
+  return {
+    Tracking: tracking,
+    Returns: returns,
+    Threshold: limit,
+    Route: unsure ? 'Ask a follow-up' : tracking > returns ? 'Tracking' : 'Returns',
+  }
+}
+
+const result = preview(
+  'Parcel late', // Message (Parcel late / Return my order / Delivery or return)
+  75, // Minimum score (50–100)
+)
+console.table(result)
+```
+
+**Apply** · Compare two sample confidence scores. Request clarification if the top score misses the threshold or the two scores are close. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-ai.md#routing-a-message-by-intent) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/routing-a-message-by-intent) · [↑ Contents](#contents)
+
+## MCP tool access through a gateway
+
+<!-- entry: mcp-tool-access-through-a-gateway -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use add-context-gateway with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node mcp-tool-access-through-a-gateway.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/add-context-gateway
+```
+
+**File** · `mcp-tool-access-through-a-gateway.mjs`
+
+```js
+// MCP tool access through a gateway · local teaching model
+// Route a sample request through both a role check and a service check. The model never contacts a real tool.
+const preview = (role, tool, allowed) => {
+  const route = role === 'Editor' || (role === 'Research' && tool === 'Read catalogue')
+  return {
+    Role: role,
+    Requested: tool,
+    Gateway: route ? 'Forward' : 'Block',
+    Service: !route ? 'Not called' : allowed ? 'Allowed' : 'Denied',
+  }
+}
+
+const result = preview(
+  'Research', // Role (Research / Editor / Unassigned)
+  'Read catalogue', // Tool (Read catalogue / Prepare draft)
+  true, // Service permits
+)
+console.table(result)
+```
+
+**Apply** · Route a sample request through both a role check and a service check. The model never contacts a real tool. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-ai.md#mcp-tool-access-through-a-gateway) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/mcp-tool-access-through-a-gateway) · [↑ Contents](#contents)
+
+## Semantic caching with Redis
+
+<!-- entry: semantic-caching-with-redis -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use redis-semantic-cache with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node semantic-caching-with-redis.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/redis-semantic-cache
+```
+
+**File** · `semantic-caching-with-redis.mjs`
+
+```js
+// Semantic caching with Redis · local teaching model
+// The public FAQ cache accepts a sample similarity score of at least 85. Try a stale answer and a mismatched scope.
+const preview = (score, same, fresh) => ({
+  Score: score,
+  Scope: same ? 'Matches' : 'Different',
+  Age: fresh ? 'Current' : 'Expired',
+  Decision: same && fresh && score >= 85 ? 'Reuse public answer' : 'Request a fresh answer',
+})
+
+const result = preview(
+  92, // Match score (0–100)
+  true, // Same FAQ scope
+  true, // Still current
+)
+console.table(result)
+```
+
+**Apply** · The public FAQ cache accepts a sample similarity score of at least 85. Try a stale answer and a mismatched scope. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-ai.md#semantic-caching-with-redis) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/semantic-caching-with-redis) · [↑ Contents](#contents)
+
+## Choosing an AI gateway route
+
+<!-- entry: choosing-an-ai-gateway-route -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use neon-ai-gateway with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node choosing-an-ai-gateway-route.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/neondatabase/agent-skills/tree/7fe7e4b6a1f8782c4c7f479f26c61bba45707fbb/skills/neon-ai-gateway
+```
+
+**File** · `choosing-an-ai-gateway-route.mjs`
+
+```js
+// Choosing an AI gateway route · local teaching model
+// Choose a model capability and a task. The sample plans a request without sending any data or using credits.
+const preview = (task, route, enabled) => {
+  const need = task === 'Summary' ? 'Text' : 'Vectors'
+  return {
+    Required: need,
+    Available: route,
+    Decision: !enabled
+      ? 'Check environment access'
+      : route === need || route === 'Both'
+        ? 'Route available'
+        : 'Choose a compatible model',
+  }
+}
+
+const result = preview(
+  'Summary', // Task (Summary / Search index)
+  'Text', // Available route (Text / Vectors / Both)
+  true, // Preview enabled
+)
+console.table(result)
+```
+
+**Apply** · Choose a model capability and a task. The sample plans a request without sending any data or using credits. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-ai.md#choosing-an-ai-gateway-route) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/choosing-an-ai-gateway-route) · [↑ Contents](#contents)
+
+## Firebase AI Logic responses
+
+<!-- entry: firebase-ai-logic-responses -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use firebase-ai-logic-basics with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node firebase-ai-logic-responses.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/firebase/agent-skills/tree/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-ai-logic-basics
+```
+
+**File** · `firebase-ai-logic-responses.mjs`
+
+```js
+// Firebase AI Logic responses · local teaching model
+// Try an optional note title with a saved draft. Switch network and response state to see what the user can keep doing.
+const preview = (network, reply) => {
+  const online = network === 'Online'
+  return {
+    Draft: 'Still editable',
+    Connection: network,
+    Result: !online
+      ? 'No request sent'
+      : reply === 'Text'
+        ? 'A morning in the hills'
+        : reply === 'Waiting'
+          ? 'Suggesting a title…'
+          : reply === 'Blocked'
+            ? 'Suggestion unavailable'
+            : 'No title returned',
+    Action: !online
+      ? 'Retry when connected'
+      : reply === 'Waiting'
+        ? 'Wait or keep editing'
+        : reply === 'Text'
+          ? 'Accept or edit'
+          : 'Keep your own title',
+  }
+}
+
+const result = preview(
+  'Online', // Network (Online / Offline)
+  'Waiting', // Reply (Waiting / Text / Empty / Blocked)
+)
+console.table(result)
+```
+
+**Apply** · Try an optional note title with a saved draft. Switch network and response state to see what the user can keep doing. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-ai.md#firebase-ai-logic-responses) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/firebase-ai-logic-responses) · [↑ Contents](#contents)

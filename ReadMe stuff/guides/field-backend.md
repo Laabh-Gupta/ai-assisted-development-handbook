@@ -12,6 +12,8 @@ Each GitHub link points to a reviewed revision. The handbook exercises use origi
 | [Services and event flows](#services-and-event-flows) | [Ports and adapters](#ports-and-adapters) · [Service boundaries](#service-boundaries) · [CQRS read and write models](#cqrs-read-and-write-models) · [Event store design](#event-store-design) · [Rebuild a projection](#rebuild-a-projection) · [Saga compensation](#saga-compensation) · [Durable workflows](#durable-workflows) · [Durable Objects coordination](#durable-objects-coordination) |
 | [Concurrent work and cleanup](#concurrent-work-and-cleanup) | [Go worker pools](#go-worker-pools) · [Rust async backpressure](#rust-async-backpressure) · [Python asyncio concurrency](#python-asyncio-concurrency) · [Python task queues](#python-task-queues) · [Retry delays in Python](#retry-delays-in-python) · [Python resource cleanup](#python-resource-cleanup) |
 | [Cloudflare services](#cloudflare-services) | [Cloudflare Worker request scope](#cloudflare-worker-request-scope) · [Local Workers development](#local-workers-development) · [Workers CPU profiling](#workers-cpu-profiling) · [Wrangler environments](#wrangler-environments) · [Cloudflare email routing](#cloudflare-email-routing) |
+| [Identity and server boundaries](#identity-and-server-boundaries) | [Firebase sign-in state](#firebase-sign-in-state) · [Firebase server rendering](#firebase-server-rendering) · [Signing in with Neon Auth](#signing-in-with-neon-auth) · [A first API with Neon Functions](#a-first-api-with-neon-functions) · [Migrating a Firebase extension](#migrating-a-firebase-extension) |
+| [Stripe integrations](#stripe-integrations) | [Stripe Dashboard extensions](#stripe-dashboard-extensions) · [Stripe sandbox testing](#stripe-sandbox-testing) · [Planning a Stripe checkout](#planning-a-stripe-checkout) |
 
 ## API design and documentation
 
@@ -420,3 +422,135 @@ Each GitHub link points to a reviewed revision. The handbook exercises use origi
 **Verify** · Send fictional messages through a local test handler. Confirm each approved route and the unmatched-address behaviour without contacting a real recipient.
 
 [cloudflare/skills · SKILL.md](https://github.com/cloudflare/skills/blob/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/cloudflare-email-service/SKILL.md) · [Apache-2.0 licence](https://github.com/cloudflare/skills/blob/632f781b4a1f889050af7dbf70e83375135ba1ad/LICENSE) · [Commands and code](../starters/field-backend.md#cloudflare-email-routing) · [↑ Contents](#contents)
+
+## Identity and server boundaries
+
+### Firebase sign-in state
+
+**GitHub agent skill** · Keep the screen in a loading state while the app checks who is signed in.
+
+**Source skill** · `firebase-auth-basics`
+
+**How it works** · Restoring an existing session can take a moment. Wait for the authentication state to settle before showing a sign-in prompt or the current account’s information.
+
+**Technical detail** · Observe the Firebase Auth state and clear account-specific data on a session change. Enforce permissions independently in backend services and database rules.
+
+**Example** · A returning reader opens the app on a shared device. The screen waits for the active session before loading that reader’s own bookmarks.
+
+**Verify** · Try a slow restore, a signed-out visit and a switch between accounts. The previous reader’s bookmarks should never appear in the new session.
+
+[firebase/agent-skills · SKILL.md](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-auth-basics/SKILL.md) · [Apache-2.0 licence](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/LICENSE) · [Manage users](https://firebase.google.com/docs/auth/web/manage-users) · [Commands and code](../starters/field-backend.md#firebase-sign-in-state) · [↑ Contents](#contents)
+
+### Firebase server rendering
+
+**GitHub agent skill** · Keep one visitor’s server-rendered page separate from the next visitor’s page.
+
+**Source skill** · `firebase-ssr`
+
+**How it works** · A server can answer many people in the same process. Give each request its own verified identity and keep personalized output out of a public page cache.
+
+**Technical detail** · Set up the Firebase server context for the current request, release it when finished and check permissions for every data read. Only cache shared, public content under a shared key.
+
+**Example** · Two customers open the same account page at once. The server can reuse a public header while loading the correct private account summary for each visit.
+
+**Verify** · Send two simultaneous test requests from distinct users followed by a signed-out request. Compare the returned HTML and cache headers for any crossed results.
+
+[firebase/agent-skills · SKILL.md](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-ssr/SKILL.md) · [Apache-2.0 licence](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/LICENSE) · [Server rendering](https://firebase.google.com/docs/web/ssr-apps) · [Commands and code](../starters/field-backend.md#firebase-server-rendering) · [↑ Contents](#contents)
+
+### Signing in with Neon Auth
+
+**GitHub agent skill** · Connect a sign-in screen to the right version of your app.
+
+**Source skill** · `neon-auth`
+
+**How it works** · A test branch and your live site have different addresses. Make sure the login button sends readers back to the same site they came from and that each environment uses its own settings.
+
+**Technical detail** · Use the auth URL of the selected branch. Register exact trusted origins for each environment, validate sessions on the server and check resource access separately.
+
+**Example** · An editor tries a preview link. After signing in, she should land on the preview with its sample articles and stay away from the live database.
+
+**Verify** · Sign in on the preview, sign out, then visit a protected page directly. Check that an unlisted origin is refused and that the preview cannot open a live session.
+
+[neondatabase/agent-skills · SKILL.md](https://github.com/neondatabase/agent-skills/blob/7fe7e4b6a1f8782c4c7f479f26c61bba45707fbb/skills/neon-auth/SKILL.md) · [Apache-2.0 licence](https://github.com/neondatabase/agent-skills/blob/7fe7e4b6a1f8782c4c7f479f26c61bba45707fbb/LICENSE) · [Neon Auth](https://neon.com/docs/auth/overview) · [Commands and code](../starters/field-backend.md#signing-in-with-neon-auth) · [↑ Contents](#contents)
+
+### A first API with Neon Functions
+
+**GitHub agent skill** · Decide where a new server endpoint belongs and which database it can reach.
+
+**Source skill** · `neon-functions`
+
+**How it works** · A browser can ask a service to check a reservation without holding database credentials. If you already have a backend, it may be the simplest place for this work. Otherwise a branch can host the function alongside its test data.
+
+**Technical detail** · Keep private configuration on the server. Check the branch, validate the request, enforce authorisation and return only the fields the caller needs.
+
+**Example** · A small booking form needs available times for a selected day. The preview endpoint should only read from the preview schedule.
+
+**Verify** · Send an invalid date, an unauthorised request and a valid request against test data. Verify that the live schedule stays unchanged and responses contain no connection details.
+
+[neondatabase/agent-skills · SKILL.md](https://github.com/neondatabase/agent-skills/blob/7fe7e4b6a1f8782c4c7f479f26c61bba45707fbb/skills/neon-functions/SKILL.md) · [Apache-2.0 licence](https://github.com/neondatabase/agent-skills/blob/7fe7e4b6a1f8782c4c7f479f26c61bba45707fbb/LICENSE) · [Commands and code](../starters/field-backend.md#a-first-api-with-neon-functions) · [↑ Contents](#contents)
+
+### Migrating a Firebase extension
+
+**GitHub agent skill** · Move an extension into code your team maintains while keeping its behaviour intact.
+
+**Source skill** · `extension-to-functions-codebase`
+
+**How it works** · List the events the extension responds to and the resources it uses. Build and test a replacement with the same contract before deciding how to switch traffic.
+
+**Technical detail** · Inventory triggers, required settings, service permissions and lifecycle hooks. Plan an idempotent transition so concurrent handlers do not create duplicate effects. Keep a reviewed rollback path.
+
+**Example** · An extension resizes uploaded pictures. A replacement should produce one thumbnail per original even when an upload event is delivered more than once.
+
+**Verify** · Replay one event twice in a test project, compare the output path and image dimensions, and verify that the recovery plan restores a single active handler.
+
+[firebase/agent-skills · SKILL.md](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/extension-to-functions-codebase/SKILL.md) · [Apache-2.0 licence](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/LICENSE) · [Commands and code](../starters/field-backend.md#migrating-a-firebase-extension) · [↑ Contents](#contents)
+
+## Stripe integrations
+
+### Stripe Dashboard extensions
+
+**GitHub agent skill** · Show a small piece of useful information next to a task in the Stripe Dashboard.
+
+**Source skill** · `stripe-apps`
+
+**How it works** · Start with a question the person at the desk needs answered. Choose a screen where the relevant record is available, ask for the smallest set of permissions and plan what to show if data is missing.
+
+**Technical detail** · Register a matching extension viewport and use its supported context. Keep private credentials in a trusted backend and request only the access the feature needs.
+
+**Example** · A support agent opens a customer record and sees the latest delivery update. A search screen has no selected customer, so the panel asks the agent to pick one.
+
+**Verify** · Test a customer with a delivery, one with no delivery, and a view with no customer selected. Check that denied access hides private information.
+
+[stripe/ai · SKILL.md](https://github.com/stripe/ai/blob/335fe82ee80360ef58431ed621446dcc5ecad105/skills/stripe-apps/SKILL.md) · [MIT licence](https://github.com/stripe/ai/blob/335fe82ee80360ef58431ed621446dcc5ecad105/LICENSE) · [Stripe Apps](https://docs.stripe.com/stripe-apps) · [Commands and code](../starters/field-backend.md#stripe-dashboard-extensions) · [↑ Contents](#contents)
+
+### Stripe sandbox testing
+
+**GitHub agent skill** · Keep checkout tests separate from real orders and other teams’ test runs.
+
+**Source skill** · `stripe-best-practices`
+
+**How it works** · A sandbox lets you rehearse a purchase with fictional information. The test keys, products and webhook destination should point to the same environment so you can tell which run produced an event.
+
+**Technical detail** · Check environment identifiers on the server and use matching sandbox resources and test payment methods. Keep signing secrets separate and make repeated deliveries safe to process.
+
+**Example** · Two developers test checkout in separate sandboxes. A product created in the first cannot be assumed to exist in the second.
+
+**Verify** · Try a successful payment and a failed one with test methods. Replay a test event and confirm it cannot create another order. Check that no live keys or customer information enter the test.
+
+[stripe/ai · SKILL.md](https://github.com/stripe/ai/blob/335fe82ee80360ef58431ed621446dcc5ecad105/skills/stripe-best-practices/SKILL.md) · [MIT licence](https://github.com/stripe/ai/blob/335fe82ee80360ef58431ed621446dcc5ecad105/LICENSE) · [Stripe sandboxes](https://docs.stripe.com/sandboxes) · [Commands and code](../starters/field-backend.md#stripe-sandbox-testing) · [↑ Contents](#contents)
+
+### Planning a Stripe checkout
+
+**GitHub agent skill** · Map a purchase to the screens, events and recovery steps your app needs.
+
+**Source skill** · `stripe-implementation-planner`
+
+**How it works** · Buying a single ticket ends with one order. A membership also needs a plan for renewals, failed payments and cancellation. Sketch the full journey before choosing the checkout flow.
+
+**Technical detail** · For a hosted flow, start with a Checkout Session in the appropriate mode. Verify webhook signatures on the server, handle delayed payment methods and record fulfilment once per order.
+
+**Example** · A drawing club sells individual workshops and monthly memberships. The club grants access only after the server confirms payment, even if the visitor has closed the tab.
+
+**Verify** · In a sandbox, close the browser before the return page loads. Try a delayed confirmation and a repeated notification. Check that access is granted only once.
+
+[stripe/ai · SKILL.md](https://github.com/stripe/ai/blob/335fe82ee80360ef58431ed621446dcc5ecad105/skills/stripe-implementation-planner/SKILL.md) · [MIT licence](https://github.com/stripe/ai/blob/335fe82ee80360ef58431ed621446dcc5ecad105/LICENSE) · [Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment) · [Commands and code](../starters/field-backend.md#planning-a-stripe-checkout) · [↑ Contents](#contents)

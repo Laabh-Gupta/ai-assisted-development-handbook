@@ -25,6 +25,104 @@ const pair = (name, labels, pairOfValues, maximum = 0) =>
   }
 
 export default {
+  'routing-a-message-by-intent': pair(
+    'Confidence · 100',
+    ['Tracking', 'Returns', 'Minimum'],
+    (_, r) => [r.Tracking, r.Returns, r.Threshold],
+    100,
+  ),
+  'redis-connection-reuse-and-pipelining': pair(
+    'Network wait · ms',
+    ['One by one', 'Batched'],
+    (_, r) => [r.Serial, r.Batched],
+  ),
+  'monitoring-redis-health': pair(
+    'Lookups out of 1,000',
+    ['Cache hits', 'Cache misses'],
+    (v, r) => [v[0], r.Misses],
+    1000,
+  ),
+  'neon-database-branches': pair(
+    'Orders in each branch',
+    ['Parent', 'Preview'],
+    (_, r) => [r.Parent, r['Preview now']],
+    55,
+  ),
+  'modelling-cloud-firestore-documents': pair(
+    'Comment bodies',
+    ['Stored', 'Transferred'],
+    (_, r) => [r['Total comments'], r['Bodies transferred']],
+  ),
+  'analytics-events-in-firebase': pair(
+    'Recorded events',
+    ['Taps', 'Completed saves', 'Failures'],
+    (_, r) => [r.save_tapped, r.bookmark_saved, r.save_failed],
+    5,
+  ),
+  'reading-firebase-crashlytics-reports': pair(
+    'Crashes by occurrence',
+    ['First per user', 'Repeat crashes'],
+    (_, r) => [r['Users affected'], r.Repeats],
+  ),
+  'releasing-features-with-firebase-remote-config': pair(
+    'Rollout positions · 1 to 100',
+    ['Included through', 'Reader number'],
+    (v) => v.slice(0, 2),
+    100,
+  ),
+  'stripe-dashboard-extensions': ({ report }) => (
+    <div className="fig-dialog">
+      <span className="fig-muted">Dashboard · {report.Context}</span>
+      <strong>Delivery details</strong>
+      <span className="fig-quote">{report.Panel}</span>
+    </div>
+  ),
+  'stripe-sandbox-testing': ({ report }) => (
+    <div className="fig-page">
+      <strong>{report.Test}</strong>
+      <div className="fig-row">
+        Products<span>{report.Catalogue}</span>
+      </div>
+      <div className="fig-row">
+        Webhook<span>{report.Events}</span>
+      </div>
+    </div>
+  ),
+  'planning-a-stripe-checkout': ({ values: [order], report }) => (
+    <div className="fig-page">
+      <strong>Drawing club · {order}</strong>
+      <div className="fig-row">
+        Confirmation<span>{report.Status}</span>
+      </div>
+      <div className="fig-row">
+        Next step<span>{report.Action}</span>
+      </div>
+    </div>
+  ),
+  'choosing-a-redis-data-type': ({ values: [collection], report }) => (
+    <div className="fig-dialog">
+      <strong>{collection}</strong>
+      {report.Stored.split(' → ').map((name, index) => (
+        <div className="fig-row" key={index}>
+          <b>{index + 1}</b>
+          <span>{name}</span>
+        </div>
+      ))}
+    </div>
+  ),
+  'firebase-sign-in-state': ({ report }) => (
+    <div className="fig-dialog">
+      <span className="fig-muted">Reading room</span>
+      <strong>{report.Screen}</strong>
+      <span className="fig-quote">
+        {report.Bookmarks === 'Use matching cache'
+          ? 'Saved · Field notes'
+          : report.Bookmarks === 'Keep hidden'
+            ? 'Bookmarks hidden'
+            : 'Loading bookmarks…'}
+      </span>
+    </div>
+  ),
   'react-native-list-performance': pair('Rows in memory', ['In view', 'Rendered'], (_, r) => [
     r['Visible rows'],
     r['Rendered rows'],

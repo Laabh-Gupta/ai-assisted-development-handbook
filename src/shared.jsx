@@ -1,4 +1,13 @@
-import { lazy, Suspense, useState, useRef, useContext, createContext, useEffect, useLayoutEffect } from 'react'
+import {
+  lazy,
+  Suspense,
+  useState,
+  useRef,
+  useContext,
+  createContext,
+  useEffect,
+  useLayoutEffect,
+} from 'react'
 import {
   ArrowUpRight,
   Bookmark,
@@ -10,7 +19,8 @@ import {
   Link2,
   RotateCcw,
 } from 'lucide-react'
-import { chapterURL, chapterById, byId, pageURL } from './book'
+import { chapterURL, chapterById, byId, pageURL, repoURL } from './book'
+import { starterFile } from './starterFile'
 import { demos } from './demos/catalog'
 
 export const ReaderContext = createContext(null)
@@ -220,8 +230,49 @@ export function CopyButton({ text, link = false, kind = 'prompt', primary = fals
     </>
   )
 }
-const ProjectPrompt = lazy(() => import('./ProjectPrompt'))
+
+const starterSources = import.meta.glob(
+  ['../ReadMe stuff/starters/*.md', '!../ReadMe stuff/starters/README.md'],
+  { query: '?raw', import: 'default' },
+)
+
+// Fetch the panel and the selected section together. A failed request should
+// leave the rest of the article, the live example and the source link usable.
+function promptPanel(file, load) {
+  return lazy(async () => {
+    try {
+      const [{ makePromptPanel }, markdown] = await Promise.all([import('./ProjectPrompt'), load()])
+      return { default: makePromptPanel(file, markdown) }
+    } catch {
+      return {
+        default: function Unavailable() {
+          return (
+            <section className="prompt" aria-label="Example unavailable">
+              <p role="status">
+                The commands and code couldn’t load. Reload this page or open the example on GitHub.
+              </p>
+              <External
+                link={{
+                  name: 'Open the example file',
+                  url: repoURL + '/blob/main/ReadMe%20stuff/starters/' + file,
+                }}
+              />
+            </section>
+          )
+        },
+      }
+    }
+  })
+}
+const panels = new Map(
+  Object.entries(starterSources).map(([path, load]) => {
+    const file = path.split('/').at(-1)
+    return [file, promptPanel(file, load)]
+  }),
+)
+
 export function Prompt({ item, companion }) {
+  const ProjectPrompt = panels.get(starterFile(item))
   return (
     <div id="use-in-project" tabIndex={-1}>
       <Suspense fallback={<p role="status">Loading commands and prompt…</p>}>

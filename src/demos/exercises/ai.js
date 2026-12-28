@@ -355,4 +355,205 @@ export const ai = {
       }
     },
   },
+  'redis-agent-memory': {
+    title: 'Redis agent memory',
+    group: 'Agent memory and routing',
+    fields: [
+      { label: 'Reader', kind: 'choice', choices: ['Ari', 'Jo'], initial: 'Ari' },
+      {
+        label: 'Days since save',
+        kind: 'range',
+        min: 0,
+        max: 45,
+        initial: 12,
+        step: 1,
+        suffix: '',
+      },
+      { label: 'Preference removed', kind: 'flag', initial: false },
+    ],
+    run: (user, days, removed) => {
+      const exists = !removed && days < 30
+      return {
+        Reader: user,
+        Record: removed ? 'Deleted' : exists ? 'Active' : 'Expired',
+        'Remaining days': exists ? 30 - days : 0,
+        Exercise: exists && user === 'Ari' ? 'Short' : 'Default',
+      }
+    },
+  },
+  'redis-agent-playbooks': {
+    title: 'Redis agent playbooks',
+    group: 'Agent memory and routing',
+    fields: [
+      {
+        label: 'Request',
+        kind: 'choice',
+        choices: ['Shipping time', 'Change address', 'Other'],
+        initial: 'Shipping time',
+      },
+      {
+        label: 'Version',
+        kind: 'choice',
+        choices: ['Published', 'Draft', 'Withdrawn'],
+        initial: 'Published',
+      },
+    ],
+    run: (request, version) => {
+      const live = version === 'Published' && request !== 'Other'
+      return {
+        Request: request,
+        Entry: version,
+        Guidance: !live
+          ? 'No approved match'
+          : request === 'Shipping time'
+            ? 'Use reviewed FAQ'
+            : 'Open address procedure',
+        Next: !live
+          ? 'Ask a teammate'
+          : request === 'Shipping time'
+            ? 'Cite the policy'
+            : 'Verify identity and confirm change',
+      }
+    },
+  },
+  'routing-a-message-by-intent': {
+    title: 'Routing a message by intent',
+    group: 'Agent memory and routing',
+    fields: [
+      {
+        label: 'Message',
+        kind: 'choice',
+        choices: ['Parcel late', 'Return my order', 'Delivery or return'],
+        initial: 'Parcel late',
+      },
+      {
+        label: 'Minimum score',
+        kind: 'range',
+        min: 50,
+        max: 100,
+        initial: 75,
+        step: 5,
+        suffix: '',
+      },
+    ],
+    run: (text, limit) => {
+      const [tracking, returns] = {
+        'Parcel late': [92, 21],
+        'Return my order': [17, 88],
+        'Delivery or return': [76, 74],
+      }[text]
+      const unsure = Math.abs(tracking - returns) < 10 || Math.max(tracking, returns) < limit
+      return {
+        Tracking: tracking,
+        Returns: returns,
+        Threshold: limit,
+        Route: unsure ? 'Ask a follow-up' : tracking > returns ? 'Tracking' : 'Returns',
+      }
+    },
+  },
+  'mcp-tool-access-through-a-gateway': {
+    title: 'MCP tool access through a gateway',
+    group: 'Agent memory and routing',
+    fields: [
+      {
+        label: 'Role',
+        kind: 'choice',
+        choices: ['Research', 'Editor', 'Unassigned'],
+        initial: 'Research',
+      },
+      {
+        label: 'Tool',
+        kind: 'choice',
+        choices: ['Read catalogue', 'Prepare draft'],
+        initial: 'Read catalogue',
+      },
+      { label: 'Service permits', kind: 'flag', initial: true },
+    ],
+    run: (role, tool, allowed) => {
+      const route = role === 'Editor' || (role === 'Research' && tool === 'Read catalogue')
+      return {
+        Role: role,
+        Requested: tool,
+        Gateway: route ? 'Forward' : 'Block',
+        Service: !route ? 'Not called' : allowed ? 'Allowed' : 'Denied',
+      }
+    },
+  },
+  'semantic-caching-with-redis': {
+    title: 'Semantic caching with Redis',
+    group: 'Agent memory and routing',
+    fields: [
+      { label: 'Match score', kind: 'range', min: 0, max: 100, initial: 92, step: 1, suffix: '' },
+      { label: 'Same FAQ scope', kind: 'flag', initial: true },
+      { label: 'Still current', kind: 'flag', initial: true },
+    ],
+    run: (score, same, fresh) => ({
+      Score: score,
+      Scope: same ? 'Matches' : 'Different',
+      Age: fresh ? 'Current' : 'Expired',
+      Decision: same && fresh && score >= 85 ? 'Reuse public answer' : 'Request a fresh answer',
+    }),
+  },
+  'choosing-an-ai-gateway-route': {
+    title: 'Choosing an AI gateway route',
+    group: 'Agent memory and routing',
+    fields: [
+      { label: 'Task', kind: 'choice', choices: ['Summary', 'Search index'], initial: 'Summary' },
+      {
+        label: 'Available route',
+        kind: 'choice',
+        choices: ['Text', 'Vectors', 'Both'],
+        initial: 'Text',
+      },
+      { label: 'Preview enabled', kind: 'flag', initial: true },
+    ],
+    run: (task, route, enabled) => {
+      const need = task === 'Summary' ? 'Text' : 'Vectors'
+      return {
+        Required: need,
+        Available: route,
+        Decision: !enabled
+          ? 'Check environment access'
+          : route === need || route === 'Both'
+            ? 'Route available'
+            : 'Choose a compatible model',
+      }
+    },
+  },
+  'firebase-ai-logic-responses': {
+    title: 'Firebase AI Logic responses',
+    group: 'Agent memory and routing',
+    fields: [
+      { label: 'Network', kind: 'choice', choices: ['Online', 'Offline'], initial: 'Online' },
+      {
+        label: 'Reply',
+        kind: 'choice',
+        choices: ['Waiting', 'Text', 'Empty', 'Blocked'],
+        initial: 'Waiting',
+      },
+    ],
+    run: (network, reply) => {
+      const online = network === 'Online'
+      return {
+        Draft: 'Still editable',
+        Connection: network,
+        Result: !online
+          ? 'No request sent'
+          : reply === 'Text'
+            ? 'A morning in the hills'
+            : reply === 'Waiting'
+              ? 'Suggesting a title…'
+              : reply === 'Blocked'
+                ? 'Suggestion unavailable'
+                : 'No title returned',
+        Action: !online
+          ? 'Retry when connected'
+          : reply === 'Waiting'
+            ? 'Wait or keep editing'
+            : reply === 'Text'
+              ? 'Accept or edit'
+              : 'Keep your own title',
+      }
+    },
+  },
 }

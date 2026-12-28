@@ -6,4 +6,5 @@ const entries = readdirSync(base)
   .filter((file) => file.endsWith('.md') && file !== 'README.md')
   .map((file) => [file, readFileSync(new URL(file, base), 'utf8')])
 
-export const starters = parseStarters(Object.fromEntries(entries))
+export const starterDocuments = Object.fromEntries(entries)
+export const starters = parseStarters(starterDocuments)

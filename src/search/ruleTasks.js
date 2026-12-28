@@ -159,6 +159,7 @@ export const ruleTasks = {
     'Handle heavy tasks asynchronously so responses stay quick.',
   ],
   'scale-03': [
+    'Keep a login active when switching servers behind a load balancer.',
     'Stop people losing their session when a different server handles their next request.',
     'Share state across instances so any replica can serve a user.',
     'Keep important data out of local server memory.',

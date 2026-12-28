@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { transformWithEsbuild } from 'vite'
 import { readBook } from '../scripts/handbook.mjs'
 import { parseStarters, buildPrompt } from '../src/prompts.js'
-import { starters } from './starter-data.mjs'
+import { starters, starterDocuments } from './starter-data.mjs'
+import { starterFile } from '../src/starterFile.js'
 
 const { items, recipes } = readBook()
 const pages = [...items, ...recipes]
@@ -96,5 +97,16 @@ test('web snippets parse without running the instructions in the handbook', asyn
       for (const match of code.matchAll(/<script(?: [^>]+)?>([\s\S]*?)<\/script>/g))
         await transformWithEsbuild(match[1], id + '.js', { loader: 'js' })
     }
+  }
+})
+
+test('each article loads only the section containing its own commands and code', () => {
+  const groups = new Map(
+    Object.entries(starterDocuments).map(([path, text]) => [path, parseStarters({ [path]: text })]),
+  )
+  assert.deepEqual(new Set(pages.map(starterFile)), new Set(groups.keys()))
+  for (const page of pages) {
+    const file = starterFile(page)
+    assert.deepEqual(groups.get(file).get(page.id), starters.get(page.id), page.id + ' → ' + file)
   }
 })

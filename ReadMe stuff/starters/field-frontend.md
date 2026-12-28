@@ -4,7 +4,7 @@
 
 ## Contents
 
-[Responsive container layouts](#responsive-container-layouts) · [Reusable component contracts](#reusable-component-contracts) · [React composition patterns](#react-composition-patterns) · [React request waterfalls](#react-request-waterfalls) · [React state ownership](#react-state-ownership) · [React view transitions](#react-view-transitions) · [Next.js App Router boundaries](#nextjs-app-router-boundaries) · [Vue component design](#vue-component-design) · [Vue composables](#vue-composables) · [Pinia stores](#pinia-stores) · [Vue Router navigation](#vue-router-navigation) · [Debug Vue updates](#debug-vue-updates) · [Vue component tests](#vue-component-tests) · [Native Expo screens](#native-expo-screens) · [Expo design systems](#expo-design-systems) · [Expo Router links](#expo-router-links) · [Expo gesture animation](#expo-gesture-animation) · [React Native list performance](#react-native-list-performance) · [SwiftUI state and bindings](#swiftui-state-and-bindings) · [SwiftData persistence](#swiftdata-persistence) · [Swift task cancellation](#swift-task-cancellation) · [Expo project structure](#expo-project-structure) · [Expo data fetching](#expo-data-fetching) · [Expo DOM components](#expo-dom-components) · [Migrate a web app to Expo](#migrate-a-web-app-to-expo) · [Expo development builds](#expo-development-builds) · [iOS App Clips with Expo](#ios-app-clips-with-expo) · [Expo SDK upgrades](#expo-sdk-upgrades) · [Core Web Vitals](#core-web-vitals) · [Page performance budgets](#page-performance-budgets) · [Search engine visibility](#search-engine-visibility) · [Browser compatibility review](#browser-compatibility-review)
+[Responsive container layouts](#responsive-container-layouts) · [Reusable component contracts](#reusable-component-contracts) · [React composition patterns](#react-composition-patterns) · [React request waterfalls](#react-request-waterfalls) · [React state ownership](#react-state-ownership) · [React view transitions](#react-view-transitions) · [Next.js App Router boundaries](#nextjs-app-router-boundaries) · [Vue component design](#vue-component-design) · [Vue composables](#vue-composables) · [Pinia stores](#pinia-stores) · [Vue Router navigation](#vue-router-navigation) · [Debug Vue updates](#debug-vue-updates) · [Vue component tests](#vue-component-tests) · [Native Expo screens](#native-expo-screens) · [Expo design systems](#expo-design-systems) · [Expo Router links](#expo-router-links) · [Expo gesture animation](#expo-gesture-animation) · [React Native list performance](#react-native-list-performance) · [SwiftUI state and bindings](#swiftui-state-and-bindings) · [SwiftData persistence](#swiftdata-persistence) · [Swift task cancellation](#swift-task-cancellation) · [Expo project structure](#expo-project-structure) · [Expo data fetching](#expo-data-fetching) · [Expo DOM components](#expo-dom-components) · [Migrate a web app to Expo](#migrate-a-web-app-to-expo) · [Expo development builds](#expo-development-builds) · [iOS App Clips with Expo](#ios-app-clips-with-expo) · [Expo SDK upgrades](#expo-sdk-upgrades) · [Core Web Vitals](#core-web-vitals) · [Page performance budgets](#page-performance-budgets) · [Search engine visibility](#search-engine-visibility) · [Browser compatibility review](#browser-compatibility-review) · [Checking a Svelte component](#checking-a-svelte-component) · [Derived values in Svelte](#derived-values-in-svelte)
 
 Each GitHub link points to a reviewed revision. The handbook exercises use original sample data and run locally. Review the upstream instructions and scripts before installing a skill. Some integrations need an account or a paid service.
 
@@ -1259,3 +1259,90 @@ console.table(result)
 **Apply** · Change browser support and permission. Inspect the feedback after a copy attempt. Try the same decision with an example from your project and record what changed.
 
 [Lesson](../guides/field-frontend.md#browser-compatibility-review) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/browser-compatibility-review) · [↑ Contents](#contents)
+
+## Checking a Svelte component
+
+<!-- entry: checking-a-svelte-component -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use svelte-code-writer with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node checking-a-svelte-component.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/sveltejs/ai-tools/tree/0b1b4fca5d3000b15ca0c05ae6528b419f3f108b/tools/skills/svelte-code-writer
+```
+
+**File** · `checking-a-svelte-component.mjs`
+
+```js
+// Checking a Svelte component · local teaching model
+// Try a counter in a Svelte 5 runes component. A missing handler and a plain variable can both leave the screen unchanged.
+const preview = (clicks, handler, kind) => {
+  const count = handler ? clicks : 0
+  const reactive = kind === 'Reactive state'
+  return {
+    'Value in handler': count,
+    'Screen shows': reactive ? count : 0,
+    'Guide to open': !handler
+      ? 'Event attributes'
+      : !reactive
+        ? '$state'
+        : 'Check the interaction',
+  }
+}
+
+const result = preview(
+  3, // Clicks (1–8)
+  true, // Click handler
+  'Plain variable', // Counter (Plain variable / Reactive state)
+)
+console.table(result)
+```
+
+**Apply** · Try a counter in a Svelte 5 runes component. A missing handler and a plain variable can both leave the screen unchanged. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-frontend.md#checking-a-svelte-component) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/checking-a-svelte-component) · [↑ Contents](#contents)
+
+## Derived values in Svelte
+
+<!-- entry: derived-values-in-svelte -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use svelte-core-bestpractices with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node derived-values-in-svelte.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/sveltejs/ai-tools/tree/0b1b4fca5d3000b15ca0c05ae6528b419f3f108b/tools/skills/svelte-core-bestpractices
+```
+
+**File** · `derived-values-in-svelte.mjs`
+
+```js
+// Derived values in Svelte · local teaching model
+// Change the quantity and price of a book. Compare the original eight-credit snapshot with a total calculated from current values.
+const preview = (qty, price, view) => {
+  const total = qty * price
+  const shown = view === 'Derived total' ? total : 8
+  return {
+    Calculation: qty + ' × ' + price,
+    Expected: total + ' credits',
+    Displayed: shown + ' credits',
+    Check: total === shown ? 'Matches basket' : 'Stale total',
+  }
+}
+
+const result = preview(
+  3, // Copies (0–10)
+  8, // Unit price (1–20)
+  'Derived total', // Display (Derived total / Initial snapshot)
+)
+console.table(result)
+```
+
+**Apply** · Change the quantity and price of a book. Compare the original eight-credit snapshot with a total calculated from current values. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-frontend.md#derived-values-in-svelte) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/derived-values-in-svelte) · [↑ Contents](#contents)

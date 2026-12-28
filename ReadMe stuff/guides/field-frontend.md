@@ -13,6 +13,7 @@ Each GitHub link points to a reviewed revision. The handbook exercises use origi
 | [Mobile interfaces](#mobile-interfaces) | [Native Expo screens](#native-expo-screens) · [Expo design systems](#expo-design-systems) · [Expo Router links](#expo-router-links) · [Expo gesture animation](#expo-gesture-animation) · [React Native list performance](#react-native-list-performance) · [SwiftUI state and bindings](#swiftui-state-and-bindings) · [SwiftData persistence](#swiftdata-persistence) · [Swift task cancellation](#swift-task-cancellation) |
 | [Expo projects](#expo-projects) | [Expo project structure](#expo-project-structure) · [Expo data fetching](#expo-data-fetching) · [Expo DOM components](#expo-dom-components) · [Migrate a web app to Expo](#migrate-a-web-app-to-expo) · [Expo development builds](#expo-development-builds) · [iOS App Clips with Expo](#ios-app-clips-with-expo) · [Expo SDK upgrades](#expo-sdk-upgrades) |
 | [Loading and discovery](#loading-and-discovery) | [Core Web Vitals](#core-web-vitals) · [Page performance budgets](#page-performance-budgets) · [Search engine visibility](#search-engine-visibility) · [Browser compatibility review](#browser-compatibility-review) |
+| [Svelte components](#svelte-components) | [Checking a Svelte component](#checking-a-svelte-component) · [Derived values in Svelte](#derived-values-in-svelte) |
 
 ## React and layout
 
@@ -535,3 +536,37 @@ Each GitHub link points to a reviewed revision. The handbook exercises use origi
 **Verify** · Repeat with clipboard access allowed, denied and unavailable. Never show a success message after a failed copy.
 
 [addyosmani/web-quality-skills · SKILL.md](https://github.com/addyosmani/web-quality-skills/blob/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/best-practices/SKILL.md) · [MIT licence](https://github.com/addyosmani/web-quality-skills/blob/afa8da942115f2961fdbfa80807ea0b232ff6c00/LICENSE) · [Commands and code](../starters/field-frontend.md#browser-compatibility-review) · [↑ Contents](#contents)
+
+## Svelte components
+
+### Checking a Svelte component
+
+**GitHub agent skill** · Match a warning to the right guide and test the change in a small component.
+
+**Source skill** · `svelte-code-writer`
+
+**How it works** · When a button looks correct but the click count stays fixed, follow the value from the click handler to the text on screen. Find the guide for that part of the component and check your fix in isolation.
+
+**Technical detail** · Match the Svelte version in the project, look up the relevant documentation and inspect the component with the Svelte tools. Run the project’s Svelte checks and exercise the interaction.
+
+**Example** · A counter in a Svelte 5 runes component increments a plain variable. It needs reactive state for the new count to appear on screen after each click.
+
+**Verify** · Click twice with the keyboard and once with the pointer. Check the rendered count, review compiler warnings and verify that a second counter starts independently.
+
+[sveltejs/ai-tools · SKILL.md](https://github.com/sveltejs/ai-tools/blob/0b1b4fca5d3000b15ca0c05ae6528b419f3f108b/tools/skills/svelte-code-writer/SKILL.md) · [MIT licence](https://github.com/sveltejs/ai-tools/blob/0b1b4fca5d3000b15ca0c05ae6528b419f3f108b/LICENSE) · [Svelte checks](https://svelte.dev/docs/cli/sv-check) · [Commands and code](../starters/field-frontend.md#checking-a-svelte-component) · [↑ Contents](#contents)
+
+### Derived values in Svelte
+
+**GitHub agent skill** · Keep totals in step with the numbers a person can edit.
+
+**Source skill** · `svelte-core-bestpractices`
+
+**How it works** · When a customer changes a quantity, the total should change with it. Save the quantity and price, then calculate the total from those two values whenever the page needs it.
+
+**Technical detail** · Use Svelte 5 $state for editable values and $derived for a calculation that depends on them. Keep the calculation pure and use $derived.by when it needs several steps.
+
+**Example** · A book costs eight credits and the basket starts with one copy. Changing the quantity updates the total without a second handler that remembers to copy it.
+
+**Verify** · Change the price and quantity in both orders. Try zero copies. The total should always equal the current price times the current quantity.
+
+[sveltejs/ai-tools · SKILL.md](https://github.com/sveltejs/ai-tools/blob/0b1b4fca5d3000b15ca0c05ae6528b419f3f108b/tools/skills/svelte-core-bestpractices/SKILL.md) · [MIT licence](https://github.com/sveltejs/ai-tools/blob/0b1b4fca5d3000b15ca0c05ae6528b419f3f108b/LICENSE) · [Svelte derived state](https://svelte.dev/docs/svelte/$derived) · [Commands and code](../starters/field-frontend.md#derived-values-in-svelte) · [↑ Contents](#contents)

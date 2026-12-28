@@ -102,6 +102,52 @@ function Chart({ values: [host, loaded] }) {
 }
 
 export default {
+  'checking-a-svelte-component': ({ values: [taps], report }) => (
+    <div className="fig-dialog">
+      <div className="fig-row">
+        <strong>Counter.svelte</strong>
+        <span>
+          {taps} {taps === 1 ? 'click' : 'clicks'}
+        </span>
+      </div>
+      <div className="fig-row">
+        <span className="fig-action">
+          <Plus size={14} /> Count · {report['Screen shows']}
+        </span>
+        <span className="fig-muted">Value · {report['Value in handler']}</span>
+      </div>
+      <span className="fig-muted">
+        {report['Screen shows'] === taps
+          ? 'Counter updates with each click'
+          : report['Value in handler']
+            ? 'The view is still showing the old value'
+            : 'The counter missed the click'}
+      </span>
+    </div>
+  ),
+  'derived-values-in-svelte': ({ values: [copies, price], report }) => (
+    <div className="fig-page">
+      <strong>Reading room · Basket</strong>
+      <div className="fig-row">
+        <i className="fig-paint style-1" />
+        <b>Field notes</b>
+        <span>
+          {copies} × {price}
+        </span>
+      </div>
+      <div className="fig-row">
+        <ShoppingBag size={16} /> Total
+        <span>
+          <b>{report.Displayed}</b>
+        </span>
+      </div>
+      <span className="fig-muted">
+        {report.Check === 'Stale total'
+          ? 'Check the total · expected ' + report.Expected
+          : 'Total matches the basket'}
+      </span>
+    </div>
+  ),
   'reusable-component-contracts': ({ values: [n, action, disabled], report }) => (
     <div className="fig-row">
       <b>Qty {n}</b>

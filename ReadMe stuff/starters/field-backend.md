@@ -4,7 +4,7 @@
 
 ## Contents
 
-[API contract design](#api-contract-design) · [OpenAPI specifications](#openapi-specifications) · [Document a Sentry API endpoint](#document-a-sentry-api-endpoint) · [TypeSpec API operations](#typespec-api-operations) · [Error handling patterns](#error-handling-patterns) · [Node request middleware](#node-request-middleware) · [Ports and adapters](#ports-and-adapters) · [Service boundaries](#service-boundaries) · [CQRS read and write models](#cqrs-read-and-write-models) · [Event store design](#event-store-design) · [Rebuild a projection](#rebuild-a-projection) · [Saga compensation](#saga-compensation) · [Durable workflows](#durable-workflows) · [Durable Objects coordination](#durable-objects-coordination) · [Go worker pools](#go-worker-pools) · [Rust async backpressure](#rust-async-backpressure) · [Python asyncio concurrency](#python-asyncio-concurrency) · [Python task queues](#python-task-queues) · [Retry delays in Python](#retry-delays-in-python) · [Python resource cleanup](#python-resource-cleanup) · [Cloudflare Worker request scope](#cloudflare-worker-request-scope) · [Local Workers development](#local-workers-development) · [Workers CPU profiling](#workers-cpu-profiling) · [Wrangler environments](#wrangler-environments) · [Cloudflare email routing](#cloudflare-email-routing)
+[API contract design](#api-contract-design) · [OpenAPI specifications](#openapi-specifications) · [Document a Sentry API endpoint](#document-a-sentry-api-endpoint) · [TypeSpec API operations](#typespec-api-operations) · [Error handling patterns](#error-handling-patterns) · [Node request middleware](#node-request-middleware) · [Ports and adapters](#ports-and-adapters) · [Service boundaries](#service-boundaries) · [CQRS read and write models](#cqrs-read-and-write-models) · [Event store design](#event-store-design) · [Rebuild a projection](#rebuild-a-projection) · [Saga compensation](#saga-compensation) · [Durable workflows](#durable-workflows) · [Durable Objects coordination](#durable-objects-coordination) · [Go worker pools](#go-worker-pools) · [Rust async backpressure](#rust-async-backpressure) · [Python asyncio concurrency](#python-asyncio-concurrency) · [Python task queues](#python-task-queues) · [Retry delays in Python](#retry-delays-in-python) · [Python resource cleanup](#python-resource-cleanup) · [Cloudflare Worker request scope](#cloudflare-worker-request-scope) · [Local Workers development](#local-workers-development) · [Workers CPU profiling](#workers-cpu-profiling) · [Wrangler environments](#wrangler-environments) · [Cloudflare email routing](#cloudflare-email-routing) · [Firebase sign-in state](#firebase-sign-in-state) · [Firebase server rendering](#firebase-server-rendering) · [Signing in with Neon Auth](#signing-in-with-neon-auth) · [A first API with Neon Functions](#a-first-api-with-neon-functions) · [Migrating a Firebase extension](#migrating-a-firebase-extension) · [Stripe Dashboard extensions](#stripe-dashboard-extensions) · [Stripe sandbox testing](#stripe-sandbox-testing) · [Planning a Stripe checkout](#planning-a-stripe-checkout)
 
 Each GitHub link points to a reviewed revision. The handbook exercises use original sample data and run locally. Review the upstream instructions and scripts before installing a skill. Some integrations need an account or a paid service.
 
@@ -985,3 +985,350 @@ console.table(result)
 **Apply** · Pick a fictional alias and change whether its destination is verified. Try the same decision with an example from your project and record what changed.
 
 [Lesson](../guides/field-backend.md#cloudflare-email-routing) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/cloudflare-email-routing) · [↑ Contents](#contents)
+
+## Firebase sign-in state
+
+<!-- entry: firebase-sign-in-state -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use firebase-auth-basics with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node firebase-sign-in-state.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/firebase/agent-skills/tree/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-auth-basics
+```
+
+**File** · `firebase-sign-in-state.mjs`
+
+```js
+// Firebase sign-in state · local teaching model
+// Choose a session state and a saved bookmark owner. The sample never renders another reader’s saved data.
+const preview = (state, saved) => {
+  const ready = ['Ana', 'Mo'].includes(state)
+  return {
+    'Saved under': saved,
+    Screen:
+      state === 'Restoring'
+        ? 'Checking session'
+        : ready
+          ? 'Library for ' + state
+          : 'Sign in',
+    Bookmarks:
+      ready && state === saved
+        ? 'Use matching cache'
+        : ready
+          ? 'Load for current reader'
+          : 'Keep hidden',
+  }
+}
+
+const result = preview(
+  'Restoring', // Session (Restoring / Ana / Mo / Signed out)
+  'Ana', // Saved bookmarks (Ana / Mo / None)
+)
+console.table(result)
+```
+
+**Apply** · Choose a session state and a saved bookmark owner. The sample never renders another reader’s saved data. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-backend.md#firebase-sign-in-state) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/firebase-sign-in-state) · [↑ Contents](#contents)
+
+## Firebase server rendering
+
+<!-- entry: firebase-server-rendering -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use firebase-ssr with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node firebase-server-rendering.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/firebase/agent-skills/tree/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-ssr
+```
+
+**File** · `firebase-server-rendering.mjs`
+
+```js
+// Firebase server rendering · local teaching model
+// Plan a response for an account or a public help page. The sample always checks account scope before showing an account view.
+const preview = (page, user) => {
+  const personal = page === 'Account'
+  return {
+    'Request context': user,
+    Content: !personal
+      ? 'Public help'
+      : user === 'Guest'
+        ? 'Sign in'
+        : 'Summary for ' + user,
+    'Cache policy': personal ? 'Private · no shared cache' : 'Public content eligible',
+  }
+}
+
+const result = preview(
+  'Account', // Page (Account / Help)
+  'Ana', // Visitor (Ana / Mo / Guest)
+)
+console.table(result)
+```
+
+**Apply** · Plan a response for an account or a public help page. The sample always checks account scope before showing an account view. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-backend.md#firebase-server-rendering) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/firebase-server-rendering) · [↑ Contents](#contents)
+
+## Signing in with Neon Auth
+
+<!-- entry: signing-in-with-neon-auth -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use neon-auth with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node signing-in-with-neon-auth.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/neondatabase/agent-skills/tree/7fe7e4b6a1f8782c4c7f479f26c61bba45707fbb/skills/neon-auth
+```
+
+**File** · `signing-in-with-neon-auth.mjs`
+
+```js
+// Signing in with Neon Auth · local teaching model
+// Pick a site, choose the branch serving sign-in and check whether that site is on the branch’s trusted list.
+const preview = (site, branch, listed) => ({
+  Return: site === 'Preview' ? 'preview.example.com' : 'app.example.com',
+  Service: branch + ' auth',
+  Origin: listed ? 'Listed' : 'Unlisted',
+  Check:
+    site !== branch
+      ? 'Align site and branch'
+      : !listed
+        ? 'Review trusted origins'
+        : 'Ready for a sign-in test',
+})
+
+const result = preview(
+  'Preview', // Site (Preview / Live)
+  'Live', // Auth branch (Live / Preview)
+  true, // Origin listed
+)
+console.table(result)
+```
+
+**Apply** · Pick a site, choose the branch serving sign-in and check whether that site is on the branch’s trusted list. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-backend.md#signing-in-with-neon-auth) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/signing-in-with-neon-auth) · [↑ Contents](#contents)
+
+## A first API with Neon Functions
+
+<!-- entry: a-first-api-with-neon-functions -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use neon-functions with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node a-first-api-with-neon-functions.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/neondatabase/agent-skills/tree/7fe7e4b6a1f8782c4c7f479f26c61bba45707fbb/skills/neon-functions
+```
+
+**File** · `a-first-api-with-neon-functions.mjs`
+
+```js
+// A first API with Neon Functions · local teaching model
+// Plan a preview endpoint. Decide if an existing service can handle it, then check the target data and request.
+const preview = (existing, source, date) => ({
+  Owner: existing ? 'Existing backend' : 'Neon Function',
+  Database: source,
+  Action:
+    source === 'Live'
+      ? 'Block preview access'
+      : date === 'Missing'
+        ? 'Request a date'
+        : 'Read available times',
+})
+
+const result = preview(
+  false, // Suitable backend
+  'Preview', // Data source (Preview / Live)
+  'Valid', // Date (Valid / Missing)
+)
+console.table(result)
+```
+
+**Apply** · Plan a preview endpoint. Decide if an existing service can handle it, then check the target data and request. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-backend.md#a-first-api-with-neon-functions) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/a-first-api-with-neon-functions) · [↑ Contents](#contents)
+
+## Migrating a Firebase extension
+
+<!-- entry: migrating-a-firebase-extension -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use extension-to-functions-codebase with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node migrating-a-firebase-extension.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/firebase/agent-skills/tree/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/extension-to-functions-codebase
+```
+
+**File** · `migrating-a-firebase-extension.mjs`
+
+```js
+// Migrating a Firebase extension · local teaching model
+// Simulate delivery of one upload event during a migration. A shared event check can make retries harmless.
+const preview = (mode, twice, guard) => {
+  const calls = (mode === 'Both' ? 2 : 1) * (twice ? 2 : 1)
+  return {
+    Handlers: mode,
+    Invocations: calls,
+    Thumbnails: guard ? 1 : calls,
+    Duplicates: guard ? 0 : calls - 1,
+  }
+}
+
+const result = preview(
+  'Extension only', // Active handlers (Extension only / Both / Replacement only)
+  true, // Event delivered twice
+  false, // Shared duplicate check
+)
+console.table(result)
+```
+
+**Apply** · Simulate delivery of one upload event during a migration. A shared event check can make retries harmless. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-backend.md#migrating-a-firebase-extension) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/migrating-a-firebase-extension) · [↑ Contents](#contents)
+
+## Stripe Dashboard extensions
+
+<!-- entry: stripe-dashboard-extensions -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use stripe-apps with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node stripe-dashboard-extensions.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/stripe/ai/tree/335fe82ee80360ef58431ed621446dcc5ecad105/skills/stripe-apps
+```
+
+**File** · `stripe-dashboard-extensions.mjs`
+
+```js
+// Stripe Dashboard extensions · local teaching model
+// Choose the Dashboard context and a fictional delivery record. See what a support panel may reveal.
+const preview = (page, read, delivery) => {
+  const visible = page === 'Customer' && read
+  return {
+    Context: page,
+    Access: read ? 'Read only' : 'Denied',
+    Panel: !visible
+      ? page === 'Search'
+        ? 'Select a customer'
+        : 'Access required'
+      : delivery === 'None'
+        ? 'No delivery yet'
+        : delivery,
+  }
+}
+
+const result = preview(
+  'Customer', // Context (Customer / Search)
+  true, // Read access
+  'In transit', // Delivery (In transit / Delivered / None)
+)
+console.table(result)
+```
+
+**Apply** · Choose the Dashboard context and a fictional delivery record. See what a support panel may reveal. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-backend.md#stripe-dashboard-extensions) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/stripe-dashboard-extensions) · [↑ Contents](#contents)
+
+## Stripe sandbox testing
+
+<!-- entry: stripe-sandbox-testing -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use stripe-best-practices with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node stripe-sandbox-testing.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/stripe/ai/tree/335fe82ee80360ef58431ed621446dcc5ecad105/skills/stripe-best-practices
+```
+
+**File** · `stripe-sandbox-testing.mjs`
+
+```js
+// Stripe sandbox testing · local teaching model
+// Match the test key, product and event destination. These are fictional labels and no payment will be sent.
+const preview = (key, product, hook) => ({
+  Test: key,
+  Catalogue: product === key ? 'Matches' : 'Different sandbox',
+  Events: hook === key ? 'Correct destination' : 'Wrong destination',
+  Decision:
+    key === product && key === hook ? 'Rehearse checkout' : 'Fix test settings first',
+})
+
+const result = preview(
+  'Sandbox A', // Key (Sandbox A / Sandbox B)
+  'Sandbox B', // Product (Sandbox B / Sandbox A)
+  'Sandbox A', // Webhook (Sandbox A / Sandbox B)
+)
+console.table(result)
+```
+
+**Apply** · Match the test key, product and event destination. These are fictional labels and no payment will be sent. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-backend.md#stripe-sandbox-testing) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/stripe-sandbox-testing) · [↑ Contents](#contents)
+
+## Planning a Stripe checkout
+
+<!-- entry: planning-a-stripe-checkout -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use stripe-implementation-planner with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node planning-a-stripe-checkout.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/stripe/ai/tree/335fe82ee80360ef58431ed621446dcc5ecad105/skills/stripe-implementation-planner
+```
+
+**File** · `planning-a-stripe-checkout.mjs`
+
+```js
+// Planning a Stripe checkout · local teaching model
+// Compare a ticket and a membership. Change the server’s payment status and check how a repeated confirmation affects access.
+const preview = (order, state, done) => ({
+  Mode: order === 'Ticket' ? 'payment' : 'subscription',
+  Status: state,
+  Action: done
+    ? 'Keep existing record'
+    : state === 'Paid'
+      ? 'Grant access once'
+      : state === 'Pending'
+        ? 'Wait for confirmation'
+        : 'Offer another attempt',
+  Later: order === 'Ticket' ? 'Track the order' : 'Handle renewal and cancellation',
+})
+
+const result = preview(
+  'Ticket', // Order (Ticket / Membership)
+  'Paid', // Server status (Paid / Pending / Failed)
+  false, // Already fulfilled
+)
+console.table(result)
+```
+
+**Apply** · Compare a ticket and a membership. Change the server’s payment status and check how a repeated confirmation affects access. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-backend.md#planning-a-stripe-checkout) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/planning-a-stripe-checkout) · [↑ Contents](#contents)

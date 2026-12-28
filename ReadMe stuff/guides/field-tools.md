@@ -14,6 +14,7 @@ Each GitHub link points to a reviewed revision. The handbook exercises use origi
 | [Branches and code reviews](#branches-and-code-reviews) | [Parallel work with Git worktrees](#parallel-work-with-git-worktrees) · [Writing clear Git commits](#writing-clear-git-commits) · [Pull request descriptions](#pull-request-descriptions) · [Requesting a code review](#requesting-a-code-review) · [Handling code review feedback](#handling-code-review-feedback) · [Finishing a development branch](#finishing-a-development-branch) · [Before and after PR screenshots](#before-and-after-pr-screenshots) · [Issue triage](#issue-triage) |
 | [Project documentation](#project-documentation) | [Writing a project README](#writing-a-project-readme) · [Co-writing documentation](#co-writing-documentation) · [Excalidraw system diagrams](#excalidraw-system-diagrams) · [Architecture decision records](#architecture-decision-records) · [Changelog generation](#changelog-generation) |
 | [Build tools and scripts](#build-tools-and-scripts) | [Monorepo workspaces](#monorepo-workspaces) · [Turborepo build caching](#turborepo-build-caching) · [Python environments with uv](#python-environments-with-uv) · [Packaging a Python project](#packaging-a-python-project) · [Type-safe Python interfaces](#type-safe-python-interfaces) · [Profiling Python performance](#profiling-python-performance) · [Reliable Bash scripts](#reliable-bash-scripts) · [ShellCheck configuration](#shellcheck-configuration) |
+| [Development environments](#development-environments) | [Finding Redis documentation with MCP](#finding-redis-documentation-with-mcp) · [Adding Swift packages in Xcode](#adding-swift-packages-in-xcode) |
 
 ## From idea to plan
 
@@ -634,3 +635,37 @@ Each GitHub link points to a reviewed revision. The handbook exercises use origi
 **Verify** · Lint a small file with each mistake and then fix them one by one. Check that warnings from unrelated lines still appear.
 
 [wshobson/agents · SKILL.md](https://github.com/wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/shell-scripting/skills/shellcheck-configuration/SKILL.md) · [MIT licence](https://github.com/wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/LICENSE) · [Commands and code](../starters/field-tools.md#shellcheck-configuration) · [↑ Contents](#contents)
+
+## Development environments
+
+### Finding Redis documentation with MCP
+
+**GitHub agent skill** · Find the section that explains a Redis command and check its surrounding context.
+
+**Source skill** · `redis-docs-mcp`
+
+**How it works** · An assistant can use the Model Context Protocol (MCP) to search the manual. Several results can point to headings on one page. Open the matching section and read nearby conditions before using the command.
+
+**Technical detail** · The Redis docs MCP server offers search, fetch and ask. Keep the returned identifier for each hit so a tool can fetch the exact passage. Verify the version and command details in the linked documentation.
+
+**Example** · A developer wants to know how long a key survives. The syntax for setting its lifetime and the command for reading the remaining time answer different questions.
+
+**Verify** · Search for an exact command and a loose phrase. Confirm that the passage addresses the question and includes any conditions before you quote it.
+
+[redis/agent-skills · SKILL.md](https://github.com/redis/agent-skills/blob/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/redis-docs-mcp/SKILL.md) · [MIT licence](https://github.com/redis/agent-skills/blob/74708dab4b3f81a9845803c3f642a4f7d443af69/LICENSE) · [Commands and code](../starters/field-tools.md#finding-redis-documentation-with-mcp) · [↑ Contents](#contents)
+
+### Adding Swift packages in Xcode
+
+**GitHub agent skill** · Check that a library is available to the part of an iOS app that actually uses it.
+
+**Source skill** · `xcode-project-setup`
+
+**How it works** · A library can appear in the project list while the app still fails to import it. The app and its tests are separate build targets. Each needs the right product linked where it is used.
+
+**Technical detail** · Check package resolution, the product selected in the target and source file membership. Review project and lockfile changes, then build the intended scheme with Xcode on macOS.
+
+**Example** · A test target can import an analytics library but a screen in the app cannot. The project has the package and only the test target has its product.
+
+**Verify** · Inspect the change, build the app, then run its tests on a simulator. Repeat from a clean checkout to catch a dependency present only on your machine.
+
+[firebase/agent-skills · SKILL.md](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/xcode-project-setup/SKILL.md) · [Apache-2.0 licence](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/LICENSE) · [Xcode dependencies](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app) · [Commands and code](../starters/field-tools.md#adding-swift-packages-in-xcode) · [↑ Contents](#contents)

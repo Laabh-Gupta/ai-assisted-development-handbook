@@ -455,4 +455,188 @@ export const backend = {
       Delivery: 'Simulated only',
     }),
   },
+  'firebase-sign-in-state': {
+    title: 'Firebase sign-in state',
+    group: 'Identity and server boundaries',
+    fields: [
+      {
+        label: 'Session',
+        kind: 'choice',
+        choices: ['Restoring', 'Ana', 'Mo', 'Signed out'],
+        initial: 'Restoring',
+      },
+      { label: 'Saved bookmarks', kind: 'choice', choices: ['Ana', 'Mo', 'None'], initial: 'Ana' },
+    ],
+    run: (state, saved) => {
+      const ready = ['Ana', 'Mo'].includes(state)
+      return {
+        'Saved under': saved,
+        Screen:
+          state === 'Restoring' ? 'Checking session' : ready ? 'Library for ' + state : 'Sign in',
+        Bookmarks:
+          ready && state === saved
+            ? 'Use matching cache'
+            : ready
+              ? 'Load for current reader'
+              : 'Keep hidden',
+      }
+    },
+  },
+  'firebase-server-rendering': {
+    title: 'Firebase server rendering',
+    group: 'Identity and server boundaries',
+    fields: [
+      { label: 'Page', kind: 'choice', choices: ['Account', 'Help'], initial: 'Account' },
+      { label: 'Visitor', kind: 'choice', choices: ['Ana', 'Mo', 'Guest'], initial: 'Ana' },
+    ],
+    run: (page, user) => {
+      const personal = page === 'Account'
+      return {
+        'Request context': user,
+        Content: !personal ? 'Public help' : user === 'Guest' ? 'Sign in' : 'Summary for ' + user,
+        'Cache policy': personal ? 'Private · no shared cache' : 'Public content eligible',
+      }
+    },
+  },
+  'signing-in-with-neon-auth': {
+    title: 'Signing in with Neon Auth',
+    group: 'Identity and server boundaries',
+    fields: [
+      { label: 'Site', kind: 'choice', choices: ['Preview', 'Live'], initial: 'Preview' },
+      { label: 'Auth branch', kind: 'choice', choices: ['Live', 'Preview'], initial: 'Live' },
+      { label: 'Origin listed', kind: 'flag', initial: true },
+    ],
+    run: (site, branch, listed) => ({
+      Return: site === 'Preview' ? 'preview.example.com' : 'app.example.com',
+      Service: branch + ' auth',
+      Origin: listed ? 'Listed' : 'Unlisted',
+      Check:
+        site !== branch
+          ? 'Align site and branch'
+          : !listed
+            ? 'Review trusted origins'
+            : 'Ready for a sign-in test',
+    }),
+  },
+  'a-first-api-with-neon-functions': {
+    title: 'A first API with Neon Functions',
+    group: 'Identity and server boundaries',
+    fields: [
+      { label: 'Suitable backend', kind: 'flag', initial: false },
+      { label: 'Data source', kind: 'choice', choices: ['Preview', 'Live'], initial: 'Preview' },
+      { label: 'Date', kind: 'choice', choices: ['Valid', 'Missing'], initial: 'Valid' },
+    ],
+    run: (existing, source, date) => ({
+      Owner: existing ? 'Existing backend' : 'Neon Function',
+      Database: source,
+      Action:
+        source === 'Live'
+          ? 'Block preview access'
+          : date === 'Missing'
+            ? 'Request a date'
+            : 'Read available times',
+    }),
+  },
+  'migrating-a-firebase-extension': {
+    title: 'Migrating a Firebase extension',
+    group: 'Identity and server boundaries',
+    fields: [
+      {
+        label: 'Active handlers',
+        kind: 'choice',
+        choices: ['Extension only', 'Both', 'Replacement only'],
+        initial: 'Extension only',
+      },
+      { label: 'Event delivered twice', kind: 'flag', initial: true },
+      { label: 'Shared duplicate check', kind: 'flag', initial: false },
+    ],
+    run: (mode, twice, guard) => {
+      const calls = (mode === 'Both' ? 2 : 1) * (twice ? 2 : 1)
+      return {
+        Handlers: mode,
+        Invocations: calls,
+        Thumbnails: guard ? 1 : calls,
+        Duplicates: guard ? 0 : calls - 1,
+      }
+    },
+  },
+  'stripe-dashboard-extensions': {
+    title: 'Stripe Dashboard extensions',
+    group: 'Stripe integrations',
+    fields: [
+      { label: 'Context', kind: 'choice', choices: ['Customer', 'Search'], initial: 'Customer' },
+      { label: 'Read access', kind: 'flag', initial: true },
+      {
+        label: 'Delivery',
+        kind: 'choice',
+        choices: ['In transit', 'Delivered', 'None'],
+        initial: 'In transit',
+      },
+    ],
+    run: (page, read, delivery) => {
+      const visible = page === 'Customer' && read
+      return {
+        Context: page,
+        Access: read ? 'Read only' : 'Denied',
+        Panel: !visible
+          ? page === 'Search'
+            ? 'Select a customer'
+            : 'Access required'
+          : delivery === 'None'
+            ? 'No delivery yet'
+            : delivery,
+      }
+    },
+  },
+  'stripe-sandbox-testing': {
+    title: 'Stripe sandbox testing',
+    group: 'Stripe integrations',
+    fields: [
+      { label: 'Key', kind: 'choice', choices: ['Sandbox A', 'Sandbox B'], initial: 'Sandbox A' },
+      {
+        label: 'Product',
+        kind: 'choice',
+        choices: ['Sandbox B', 'Sandbox A'],
+        initial: 'Sandbox B',
+      },
+      {
+        label: 'Webhook',
+        kind: 'choice',
+        choices: ['Sandbox A', 'Sandbox B'],
+        initial: 'Sandbox A',
+      },
+    ],
+    run: (key, product, hook) => ({
+      Test: key,
+      Catalogue: product === key ? 'Matches' : 'Different sandbox',
+      Events: hook === key ? 'Correct destination' : 'Wrong destination',
+      Decision: key === product && key === hook ? 'Rehearse checkout' : 'Fix test settings first',
+    }),
+  },
+  'planning-a-stripe-checkout': {
+    title: 'Planning a Stripe checkout',
+    group: 'Stripe integrations',
+    fields: [
+      { label: 'Order', kind: 'choice', choices: ['Ticket', 'Membership'], initial: 'Ticket' },
+      {
+        label: 'Server status',
+        kind: 'choice',
+        choices: ['Paid', 'Pending', 'Failed'],
+        initial: 'Paid',
+      },
+      { label: 'Already fulfilled', kind: 'flag', initial: false },
+    ],
+    run: (order, state, done) => ({
+      Mode: order === 'Ticket' ? 'payment' : 'subscription',
+      Status: state,
+      Action: done
+        ? 'Keep existing record'
+        : state === 'Paid'
+          ? 'Grant access once'
+          : state === 'Pending'
+            ? 'Wait for confirmation'
+            : 'Offer another attempt',
+      Later: order === 'Ticket' ? 'Track the order' : 'Handle renewal and cancellation',
+    }),
+  },
 }

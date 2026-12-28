@@ -4,7 +4,7 @@
 
 ## Contents
 
-[Feature brainstorming](#feature-brainstorming) · [Stress-test a product idea](#stress-test-a-product-idea) · [Technical research notes](#technical-research-notes) · [Feature specifications](#feature-specifications) · [Breaking a spec into tickets](#breaking-a-spec-into-tickets) · [Implementation planning](#implementation-planning) · [Working through a plan](#working-through-a-plan) · [Domain modelling](#domain-modelling) · [Designing module boundaries](#designing-module-boundaries) · [Architecture improvement review](#architecture-improvement-review) · [Simplifying existing code](#simplifying-existing-code) · [Dependency upgrade planning](#dependency-upgrade-planning) · [Advanced TypeScript types](#advanced-typescript-types) · [Project instructions with AGENTS.md](#project-instructions-with-agentsmd) · [Writing instructions for coding agents](#writing-instructions-for-coding-agents) · [Coding session handoff](#coding-session-handoff) · [Coding session retrospective](#coding-session-retrospective) · [Parallel work with Git worktrees](#parallel-work-with-git-worktrees) · [Writing clear Git commits](#writing-clear-git-commits) · [Pull request descriptions](#pull-request-descriptions) · [Requesting a code review](#requesting-a-code-review) · [Handling code review feedback](#handling-code-review-feedback) · [Finishing a development branch](#finishing-a-development-branch) · [Before and after PR screenshots](#before-and-after-pr-screenshots) · [Issue triage](#issue-triage) · [Writing a project README](#writing-a-project-readme) · [Co-writing documentation](#co-writing-documentation) · [Excalidraw system diagrams](#excalidraw-system-diagrams) · [Architecture decision records](#architecture-decision-records) · [Changelog generation](#changelog-generation) · [Monorepo workspaces](#monorepo-workspaces) · [Turborepo build caching](#turborepo-build-caching) · [Python environments with uv](#python-environments-with-uv) · [Packaging a Python project](#packaging-a-python-project) · [Type-safe Python interfaces](#type-safe-python-interfaces) · [Profiling Python performance](#profiling-python-performance) · [Reliable Bash scripts](#reliable-bash-scripts) · [ShellCheck configuration](#shellcheck-configuration)
+[Feature brainstorming](#feature-brainstorming) · [Stress-test a product idea](#stress-test-a-product-idea) · [Technical research notes](#technical-research-notes) · [Feature specifications](#feature-specifications) · [Breaking a spec into tickets](#breaking-a-spec-into-tickets) · [Implementation planning](#implementation-planning) · [Working through a plan](#working-through-a-plan) · [Domain modelling](#domain-modelling) · [Designing module boundaries](#designing-module-boundaries) · [Architecture improvement review](#architecture-improvement-review) · [Simplifying existing code](#simplifying-existing-code) · [Dependency upgrade planning](#dependency-upgrade-planning) · [Advanced TypeScript types](#advanced-typescript-types) · [Project instructions with AGENTS.md](#project-instructions-with-agentsmd) · [Writing instructions for coding agents](#writing-instructions-for-coding-agents) · [Coding session handoff](#coding-session-handoff) · [Coding session retrospective](#coding-session-retrospective) · [Parallel work with Git worktrees](#parallel-work-with-git-worktrees) · [Writing clear Git commits](#writing-clear-git-commits) · [Pull request descriptions](#pull-request-descriptions) · [Requesting a code review](#requesting-a-code-review) · [Handling code review feedback](#handling-code-review-feedback) · [Finishing a development branch](#finishing-a-development-branch) · [Before and after PR screenshots](#before-and-after-pr-screenshots) · [Issue triage](#issue-triage) · [Writing a project README](#writing-a-project-readme) · [Co-writing documentation](#co-writing-documentation) · [Excalidraw system diagrams](#excalidraw-system-diagrams) · [Architecture decision records](#architecture-decision-records) · [Changelog generation](#changelog-generation) · [Monorepo workspaces](#monorepo-workspaces) · [Turborepo build caching](#turborepo-build-caching) · [Python environments with uv](#python-environments-with-uv) · [Packaging a Python project](#packaging-a-python-project) · [Type-safe Python interfaces](#type-safe-python-interfaces) · [Profiling Python performance](#profiling-python-performance) · [Reliable Bash scripts](#reliable-bash-scripts) · [ShellCheck configuration](#shellcheck-configuration) · [Finding Redis documentation with MCP](#finding-redis-documentation-with-mcp) · [Adding Swift packages in Xcode](#adding-swift-packages-in-xcode)
 
 Each GitHub link points to a reviewed revision. The handbook exercises use original sample data and run locally. Review the upstream instructions and scripts before installing a skill. Some integrations need an account or a paid service.
 
@@ -1657,3 +1657,98 @@ console.table(result)
 **Apply** · Inspect two illustrative checks for a sample file. The real ShellCheck tool provides more diagnostics. Try the same decision with an example from your project and record what changed.
 
 [Lesson](../guides/field-tools.md#shellcheck-configuration) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/shellcheck-configuration) · [↑ Contents](#contents)
+
+## Finding Redis documentation with MCP
+
+<!-- entry: finding-redis-documentation-with-mcp -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use redis-docs-mcp with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node finding-redis-documentation-with-mcp.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/redis-docs-mcp
+```
+
+**File** · `finding-redis-documentation-with-mcp.mjs`
+
+```js
+// Finding Redis documentation with MCP · local teaching model
+// Pick a question and inspect the matches in this miniature offline index. Some matches share a page.
+const preview = (goal, section) => {
+  const cmd = {
+    'Set a lifetime': 'EXPIRE',
+    'Read time left': 'TTL',
+    'Cancel expiry': 'PERSIST',
+  }[goal]
+  const sample = { EXPIRE: 'EXPIRE draft 60', TTL: 'TTL draft', PERSIST: 'PERSIST draft' }[
+    cmd
+  ]
+  return {
+    Page: '/commands/' + cmd.toLowerCase() + '/',
+    Section: section,
+    Excerpt:
+      section === 'Example'
+        ? sample
+        : section === 'Syntax'
+          ? cmd + ' key' + (cmd === 'EXPIRE' ? ' seconds' : '')
+          : goal,
+  }
+}
+
+const result = preview(
+  'Set a lifetime', // Goal (Set a lifetime / Read time left / Cancel expiry)
+  'Syntax', // Result (Syntax / Example / Overview)
+)
+console.table(result)
+```
+
+**Apply** · Pick a question and inspect the matches in this miniature offline index. Some matches share a page. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-tools.md#finding-redis-documentation-with-mcp) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/finding-redis-documentation-with-mcp) · [↑ Contents](#contents)
+
+## Adding Swift packages in Xcode
+
+<!-- entry: adding-swift-packages-in-xcode -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use xcode-project-setup with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node adding-swift-packages-in-xcode.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/firebase/agent-skills/tree/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/xcode-project-setup
+```
+
+**File** · `adding-swift-packages-in-xcode.mjs`
+
+```js
+// Adding Swift packages in Xcode · local teaching model
+// Choose which target imports a library. Check which product is linked and whether the package resolved.
+const preview = (target, linked, resolved) => {
+  const attached = linked === target || linked === 'Both'
+  return {
+    Target: target,
+    Product: attached ? 'Linked' : 'Missing link',
+    Next: !resolved
+      ? 'Resolve package'
+      : !attached
+        ? 'Link product to ' + target
+        : 'Build the ' + target + ' target',
+  }
+}
+
+const result = preview(
+  'App', // Importing target (App / Tests)
+  'Tests', // Product linked to (Tests / App / Both)
+  true, // Resolved
+)
+console.table(result)
+```
+
+**Apply** · Choose which target imports a library. Check which product is linked and whether the package resolved. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-tools.md#adding-swift-packages-in-xcode) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/adding-swift-packages-in-xcode) · [↑ Contents](#contents)

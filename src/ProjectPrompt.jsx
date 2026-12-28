@@ -4,14 +4,15 @@ import { CopyButton, Inline } from './shared'
 import { buildPrompt, parseStarters } from './prompts'
 import './styles/prompt.css'
 
-// This chunk loads with an article, keeping the samples off the cover page.
-const starters = parseStarters(
-  import.meta.glob(['../ReadMe stuff/starters/*.md', '!../ReadMe stuff/starters/README.md'], {
-    eager: true,
-    query: '?raw',
-    import: 'default',
-  }),
-)
+// React.lazy creates one panel per source file. Parse the file once and share it
+// across articles in the same section. Each article keeps its own input state.
+export function makePromptPanel(file, markdown) {
+  const starters = parseStarters({ [file]: markdown })
+  return function PromptPanel({ item, companion }) {
+    return <ProjectPrompt item={item} companion={companion} starter={starters.get(item.id)} />
+  }
+}
+
 const tabs = [
   { name: 'Commands', icon: Terminal },
   { name: 'Code', icon: CodeXml },
@@ -22,9 +23,13 @@ const tabs = [
 function Preview({ text }) {
   return text.split(/(^```\w*\n[\s\S]*?^```$|^#{1,3} .+$)/gm).map((part, i) => {
     if (i % 2 === 0) return part
-    return part.startsWith('```')
-      ? <span key={i} className="preview-code">{part}</span>
-      : <strong key={i}>{part}</strong>
+    return part.startsWith('```') ? (
+      <span key={i} className="preview-code">
+        {part}
+      </span>
+    ) : (
+      <strong key={i}>{part}</strong>
+    )
   })
 }
 
@@ -33,7 +38,9 @@ function Sample({ label, kind, text }) {
     <div className="sample-block">
       <div className="sample-bar">
         <span>{label}</span>
-        {kind ? <CopyButton text={text} kind={kind} /> : (
+        {kind ? (
+          <CopyButton text={text} kind={kind} />
+        ) : (
           <span>{text.length.toLocaleString('en')} characters</span>
         )}
       </div>
@@ -44,12 +51,11 @@ function Sample({ label, kind, text }) {
   )
 }
 
-export default function ProjectPrompt({ item, companion }) {
+function ProjectPrompt({ item, companion, starter }) {
   const key = useId()
   const buttons = useRef([])
   const [selected, setSelected] = useState(0)
   const [context, setContext] = useState('')
-  const starter = starters.get(item.id)
   const prompt = buildPrompt(item, starter, context, companion)
   const examples = [
     { label: 'Terminal', kind: 'commands', text: starter.commands, note: starter.setup },
@@ -87,7 +93,9 @@ export default function ProjectPrompt({ item, companion }) {
             aria-selected={i === selected}
             aria-controls={key + '-panel-' + i}
             tabIndex={i === selected ? 0 : -1}
-            ref={(button) => { buttons.current[i] = button }}
+            ref={(button) => {
+              buttons.current[i] = button
+            }}
             onKeyDown={move}
             onClick={() => setSelected(i)}
           >
@@ -105,14 +113,26 @@ export default function ProjectPrompt({ item, companion }) {
           hidden={selected !== i}
           tabIndex={0}
         >
-          {note && <p><Inline>{note}</Inline></p>}
+          {note && (
+            <p>
+              <Inline>{note}</Inline>
+            </p>
+          )}
           {kind === 'commands' && (
             <p className="starter-file">
               <CodeXml size={16} />
-              <span>Example file <button type="button" onClick={() => {
-                setSelected(1)
-                buttons.current[1].focus()
-              }}>{starter.file}</button></span>
+              <span>
+                Example file{' '}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelected(1)
+                    buttons.current[1].focus()
+                  }}
+                >
+                  {starter.file}
+                </button>
+              </span>
             </p>
           )}
           <Sample label={label} kind={kind} text={text} />

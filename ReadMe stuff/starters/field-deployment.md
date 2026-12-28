@@ -4,7 +4,7 @@
 
 ## Contents
 
-[Test-driven development](#test-driven-development) · [Systematic debugging](#systematic-debugging) · [Verification before completion](#verification-before-completion) · [Finding gaps in test coverage](#finding-gaps-in-test-coverage) · [Website quality audit](#website-quality-audit) · [Capturing UI states](#capturing-ui-states) · [Reliable end-to-end tests](#reliable-end-to-end-tests) · [Python testing with pytest](#python-testing-with-pytest) · [JavaScript component tests](#javascript-component-tests) · [Spring Boot testing choices](#spring-boot-testing-choices) · [Testing Temporal workflows in Python](#testing-temporal-workflows-in-python) · [Multi-stage Docker builds](#multi-stage-docker-builds) · [GitLab CI pipelines](#gitlab-ci-pipelines) · [GitOps deployment workflow](#gitops-deployment-workflow) · [Reusable Helm charts](#reusable-helm-charts) · [Reusable Terraform modules](#reusable-terraform-modules) · [Cloud cost review](#cloud-cost-review) · [Expo EAS Workflows](#expo-eas-workflows) · [Over-the-air Expo updates](#over-the-air-expo-updates) · [Mobile store submissions with EAS](#mobile-store-submissions-with-eas) · [Prometheus metric collection](#prometheus-metric-collection) · [Grafana service dashboards](#grafana-service-dashboards) · [Service reliability targets](#service-reliability-targets) · [Service mesh observability](#service-mesh-observability) · [Incident response runbooks](#incident-response-runbooks) · [On-call shift handover](#on-call-shift-handover) · [Blameless postmortems](#blameless-postmortems)
+[Test-driven development](#test-driven-development) · [Systematic debugging](#systematic-debugging) · [Verification before completion](#verification-before-completion) · [Finding gaps in test coverage](#finding-gaps-in-test-coverage) · [Website quality audit](#website-quality-audit) · [Capturing UI states](#capturing-ui-states) · [Reliable end-to-end tests](#reliable-end-to-end-tests) · [Python testing with pytest](#python-testing-with-pytest) · [JavaScript component tests](#javascript-component-tests) · [Spring Boot testing choices](#spring-boot-testing-choices) · [Testing Temporal workflows in Python](#testing-temporal-workflows-in-python) · [Multi-stage Docker builds](#multi-stage-docker-builds) · [GitLab CI pipelines](#gitlab-ci-pipelines) · [GitOps deployment workflow](#gitops-deployment-workflow) · [Reusable Helm charts](#reusable-helm-charts) · [Reusable Terraform modules](#reusable-terraform-modules) · [Cloud cost review](#cloud-cost-review) · [Expo EAS Workflows](#expo-eas-workflows) · [Over-the-air Expo updates](#over-the-air-expo-updates) · [Mobile store submissions with EAS](#mobile-store-submissions-with-eas) · [Prometheus metric collection](#prometheus-metric-collection) · [Grafana service dashboards](#grafana-service-dashboards) · [Service reliability targets](#service-reliability-targets) · [Service mesh observability](#service-mesh-observability) · [Incident response runbooks](#incident-response-runbooks) · [On-call shift handover](#on-call-shift-handover) · [Blameless postmortems](#blameless-postmortems) · [Static sites on Firebase Hosting](#static-sites-on-firebase-hosting) · [Firebase App Hosting for server rendering](#firebase-app-hosting-for-server-rendering) · [Releasing features with Firebase Remote Config](#releasing-features-with-firebase-remote-config) · [Analytics events in Firebase](#analytics-events-in-firebase) · [Reading Firebase Crashlytics reports](#reading-firebase-crashlytics-reports)
 
 Each GitHub link points to a reviewed revision. The handbook exercises use original sample data and run locally. Review the upstream instructions and scripts before installing a skill. Some integrations need an account or a paid service.
 
@@ -1166,3 +1166,210 @@ console.table(result)
 **Apply** · Start an incident at noon. Adjust the time to notice it and the time to recover after detection. Try the same decision with an example from your project and record what changed.
 
 [Lesson](../guides/field-deployment.md#blameless-postmortems) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/blameless-postmortems) · [↑ Contents](#contents)
+
+## Static sites on Firebase Hosting
+
+<!-- entry: static-sites-on-firebase-hosting -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use firebase-hosting-basics with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node static-sites-on-firebase-hosting.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/firebase/agent-skills/tree/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-hosting-basics
+```
+
+**File** · `static-sites-on-firebase-hosting.mjs`
+
+```js
+// Static sites on Firebase Hosting · local teaching model
+// Choose a request and a rewrite rule. This sample app handles /chapters paths and has one real stylesheet.
+const preview = (path, rule) => {
+  const asset = path === '/styles.css',
+    nested = path.startsWith('/chapters/')
+  const shell = !asset && (rule === 'All paths' || (rule === 'Chapters only' && nested))
+  return {
+    Path: path,
+    Result: asset ? '200 · CSS' : shell ? '200 · App shell' : '404 · Missing',
+    Check:
+      asset || shell === nested
+        ? 'Expected response'
+        : nested
+          ? 'Add a route rewrite'
+          : 'Rewrite is too broad',
+  }
+}
+
+const result = preview(
+  '/chapters/data', // Request (/chapters/data / /styles.css / /lost.png / /unknown)
+  'None', // Rewrite (None / Chapters only / All paths)
+)
+console.table(result)
+```
+
+**Apply** · Choose a request and a rewrite rule. This sample app handles /chapters paths and has one real stylesheet. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-deployment.md#static-sites-on-firebase-hosting) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/static-sites-on-firebase-hosting) · [↑ Contents](#contents)
+
+## Firebase App Hosting for server rendering
+
+<!-- entry: firebase-app-hosting-for-server-rendering -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use firebase-app-hosting-basics with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node firebase-app-hosting-for-server-rendering.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/firebase/agent-skills/tree/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-app-hosting-basics
+```
+
+**File** · `firebase-app-hosting-for-server-rendering.mjs`
+
+```js
+// Firebase App Hosting for server rendering · local teaching model
+// Select a page and check a sample deployment. The project lives in the web folder and its private service is needed only at runtime.
+const preview = (page, root, runtime) => {
+  const built = root === 'web',
+    privatePage = page === 'Personal dashboard'
+  return {
+    Output: privatePage ? 'Server response' : 'Static file',
+    Build: built ? 'Root found' : 'Check app root',
+    Preview: !built
+      ? 'Waiting for build'
+      : privatePage && !runtime
+        ? 'Missing server setting'
+        : 'Ready to check',
+  }
+}
+
+const result = preview(
+  'Personal dashboard', // Page (Personal dashboard / Public guide)
+  'web', // Build root (web / repo)
+  false, // Runtime configured
+)
+console.table(result)
+```
+
+**Apply** · Select a page and check a sample deployment. The project lives in the web folder and its private service is needed only at runtime. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-deployment.md#firebase-app-hosting-for-server-rendering) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/firebase-app-hosting-for-server-rendering) · [↑ Contents](#contents)
+
+## Releasing features with Firebase Remote Config
+
+<!-- entry: releasing-features-with-firebase-remote-config -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use firebase-remote-config-basics with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node releasing-features-with-firebase-remote-config.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/firebase/agent-skills/tree/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-remote-config-basics
+```
+
+**File** · `releasing-features-with-firebase-remote-config.mjs`
+
+```js
+// Releasing features with Firebase Remote Config · local teaching model
+// Each reader has a stable number from 1 to 100. Test a fresh install with the old toolbar as its default. Apply fetched changes at the next launch.
+const preview = (share, number, step) => {
+  const picked = number <= share,
+    available = step !== 'Offline'
+  return {
+    'In rollout': picked ? 'Yes' : 'No',
+    Fetched: !available ? 'Unavailable' : picked ? 'New toolbar' : 'Old toolbar',
+    Visible: available && picked && step === 'Next launch' ? 'New toolbar' : 'Old toolbar',
+  }
+}
+
+const result = preview(
+  10, // Rollout (0–100 %)
+  7, // Reader number (1–100)
+  'Next launch', // Update (Next launch / Just fetched / Offline)
+)
+console.table(result)
+```
+
+**Apply** · Each reader has a stable number from 1 to 100. Test a fresh install with the old toolbar as its default. Apply fetched changes at the next launch. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-deployment.md#releasing-features-with-firebase-remote-config) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/releasing-features-with-firebase-remote-config) · [↑ Contents](#contents)
+
+## Analytics events in Firebase
+
+<!-- entry: analytics-events-in-firebase -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use firebase-analytics with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node analytics-events-in-firebase.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/firebase/agent-skills/tree/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-analytics
+```
+
+**File** · `analytics-events-in-firebase.mjs`
+
+```js
+// Analytics events in Firebase · local teaching model
+// Record a single bookmark attempt with repeated taps. The app allows only one save at a time. All results stay here.
+const preview = (taps, result, enabled) => ({
+  save_tapped: enabled ? taps : 0,
+  bookmark_saved: enabled && result === 'Success' ? 1 : 0,
+  save_failed: enabled && result === 'Failed' ? 1 : 0,
+  Collection: enabled ? 'Test events only' : 'Off',
+})
+
+const result = preview(
+  2, // Taps (1–5)
+  'Success', // Request (Success / Pending / Failed)
+  true, // Collection enabled
+)
+console.table(result)
+```
+
+**Apply** · Record a single bookmark attempt with repeated taps. The app allows only one save at a time. All results stay here. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-deployment.md#analytics-events-in-firebase) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/analytics-events-in-firebase) · [↑ Contents](#contents)
+
+## Reading Firebase Crashlytics reports
+
+<!-- entry: reading-firebase-crashlytics-reports -->
+
+**Setup** · Save this standalone example in a scratch folder with Node.js. The model uses fictional inputs and does not run the external skill. To use firebase-crashlytics with a compatible agent, inspect the linked revision first. The commented command uses the skills CLI and needs Node.js 22.20 or later.
+
+```sh
+# Save the Code sample first, then run it locally
+node reading-firebase-crashlytics-reports.mjs
+
+# Optional after reviewing the linked skill and its scripts
+# npx skills add https://github.com/firebase/agent-skills/tree/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-crashlytics
+```
+
+**File** · `reading-firebase-crashlytics-reports.mjs`
+
+```js
+// Reading Firebase Crashlytics reports · local teaching model
+// Start with 1,000 active users in a single release. Change how many users saw a crash and how often each one saw it.
+const preview = (users, repeats) => ({
+  Crashes: users * repeats,
+  'Users affected': users,
+  'Crash-free users': ((1000 - users) / 10).toFixed(1) + '%',
+  Repeats: users * (repeats - 1),
+})
+
+const result = preview(
+  10, // Affected users (0–100)
+  1, // Crashes per affected user (1–10)
+)
+console.table(result)
+```
+
+**Apply** · Start with 1,000 active users in a single release. Change how many users saw a crash and how often each one saw it. Try the same decision with an example from your project and record what changed.
+
+[Lesson](../guides/field-deployment.md#reading-firebase-crashlytics-reports) · [Full prompt](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/reading-firebase-crashlytics-reports) · [↑ Contents](#contents)

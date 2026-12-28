@@ -173,3 +173,59 @@ test('visual lessons show the active scenario on a phone', async ({ page }) => {
   await page.getByRole('button', { name: 'Up', exact: true }).click()
   await expect(sample.locator('.fig-sheet>div')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
 })
+
+test('a phone reader can explore each new source and verify a Redis batching estimate', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 820 })
+  await page.goto('./#/new')
+  const filter = page.getByRole('combobox', { name: 'Source' })
+  const rows = page.locator('.entry')
+  for (const owner of ['firebase', 'sveltejs', 'stripe', 'neondatabase', 'prisma', 'redis']) {
+    const entries = recent.filter((item) =>
+      item.sources[0].url.startsWith('https://github.com/' + owner + '/'),
+    )
+    expect(entries.length).toBeGreaterThan(0)
+    await filter.selectOption(owner)
+    await expect(rows).toHaveCount(entries.length)
+    await expect(rows.first()).toContainText(entries[0].title)
+  }
+  await rows
+    .filter({ hasText: 'Redis connection reuse and pipelining' })
+    .locator('a.entry-main')
+    .click()
+  const report = page.locator('.practice-output')
+  const bars = report.locator('.fig-plot b')
+  await expect(bars).toHaveText(['120', '15'])
+  await page.getByRole('slider', { name: 'Commands per batch' }).press('Home')
+  await expect(bars).toHaveText(['120', '120'])
+  await page.getByRole('slider', { name: 'Commands per batch' }).press('End')
+  await expect(bars).toHaveText(['120', '5'])
+  await expect(report.getByRole('status')).toContainText('115 ms')
+  await expect(page.getByRole('link', { name: 'Pipelining', exact: true })).toHaveAttribute(
+    'href',
+    'https://redis.io/docs/latest/develop/using-commands/pipelining/',
+  )
+})
+
+test('a basket can expose a stale total and the rollout separates fetching from activation', async ({
+  page,
+}) => {
+  await page.goto('./#/skill/derived-values-in-svelte')
+  const proof = page.locator('.skill-figure')
+  const result = page.locator('.practice-output').getByRole('status')
+  await expect(proof).toContainText('24 credits')
+  await page.getByRole('button', { name: 'Initial snapshot', exact: true }).click()
+  await expect(proof).toContainText('8 credits')
+  await expect(result).toContainText('Stale total')
+  await page.getByRole('slider', { name: 'Copies' }).press('Home')
+  await page.getByRole('button', { name: 'Derived total', exact: true }).click()
+  await expect(proof).toContainText('0 credits')
+  await expect(result).toContainText('Matches basket')
+  await page.goto('./#/skill/releasing-features-with-firebase-remote-config')
+  await expect(result.locator('dd').last()).toHaveText('New toolbar')
+  await page.getByRole('button', { name: 'Just fetched', exact: true }).click()
+  await expect(result.locator('dd')).toHaveText(['Yes', 'New toolbar', 'Old toolbar'])
+  await page.getByRole('button', { name: 'Offline', exact: true }).click()
+  await expect(result.locator('dd')).toHaveText(['Yes', 'Unavailable', 'Old toolbar'])
+})

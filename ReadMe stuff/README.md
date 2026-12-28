@@ -4,7 +4,7 @@ Practical guides for **building and shipping apps with an AI coding assistant**.
 
 ![Describe the change, choose a pattern, test the failure path and verify the release.](assets/handbook.svg)
 
-[284 entries in 21 guides](#topic-guides) · [New skills](#new-skills) · [32 production checks](checklists/production-readiness.md) · [4 worked recipes](#implementation-recipes) · [Commands and code](starters/README.md) · [Run the examples](#run-the-examples) · [Licence](#licence)
+[Open the web reader](https://laabh-gupta.github.io/ai-assisted-development-handbook/) · [323 entries in 21 guides](#topic-guides) · [New skills](#new-skills) · [32 production checks](checklists/production-readiness.md) · [4 worked recipes](#implementation-recipes) · [Commands and code](starters/README.md) · [Run the examples](#run-the-examples) · [Licence](#licence)
 
 [Find the commands, example file and full prompt for any page](starters/README.md). In the web reader, **Copy prompt** includes the setup and code as well as the task and acceptance checks.
 
@@ -17,6 +17,8 @@ Practical guides for **building and shipping apps with an AI coding assistant**.
 | Speed up a list | [Query count](checklists/production-readiness.md#perf-06-remove-n1-database-queries) | [Consider Redis](recipes/redis-cache-aside.md) |
 | Add AI search | [AI features](guides/ai-features.md) | [Check sources](guides/ai-features.md#rag) |
 | Run a slow task | [Job queues](checklists/production-readiness.md#scale-02-move-slow-work-to-a-background-queue) | [Test a retry](recipes/background-jobs.md) |
+| Try a database migration | [Neon branches](guides/field-databases.md#neon-database-branches) | [Prisma workflow](guides/field-databases.md#prisma-cli-workflow) |
+| Plan a checkout | [Checkout flow](guides/field-backend.md#planning-a-stripe-checkout) | [Test environments](guides/field-backend.md#stripe-sandbox-testing) |
 | Review a release | [Checklist](checklists/production-readiness.md) | [Test a restore](recipes/database-backups.md) |
 
 ## Topic guides
@@ -41,24 +43,24 @@ Every entry includes a description, an example and a verification step. The coll
 
 ## New skills
 
-[Browse by chapter or source](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/new) or jump into any section below. These guides add 168 lessons to the first 116. Each lesson has a local exercise, source reference and a link to commands, example code and a prompt.
+[Browse by chapter or source](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/new) or jump into any section below. These guides add 207 lessons to the first 116. Each lesson has a local exercise, source reference and a link to commands, example code and a prompt.
 
 | Chapter | Lessons | Inside |
 | --- | ---: | --- |
 | [UI Design](guides/field-ui-design.md) | 12 | Before and after · Visual systems · Design briefs and handoff |
 | [User Experience](guides/field-ux-design.md) | 8 | Accessibility in practice · Interface reviews and feedback |
-| [Frontend & Motion](guides/field-frontend.md) | 32 | React and layout · Vue applications · Mobile interfaces · Expo projects · Loading and discovery |
-| [Backend & APIs](guides/field-backend.md) | 25 | API design and documentation · Services and event flows · Concurrent work and cleanup · Cloudflare services |
-| [Databases & Data](guides/field-databases.md) | 12 | Postgres and query planning · Changes and dependencies · Pipelines and data quality |
-| [AI & Data Science](guides/field-ai.md) | 14 | Search and ranking · Model quality and evaluation · Assistant instructions and tools |
-| [Tools & Workflows](guides/field-tools.md) | 38 | From idea to plan · Code structure and maintenance · Working with coding assistants · Branches and code reviews · Project documentation · Build tools and scripts |
-| [Testing & Release](guides/field-deployment.md) | 27 | Testing strategy · Framework tests · Pipelines and infrastructure · Mobile delivery · Production insights · Incident response |
+| [Frontend & Motion](guides/field-frontend.md) | 34 | React and layout · Vue applications · Mobile interfaces · Expo projects · Loading and discovery · Svelte components |
+| [Backend & APIs](guides/field-backend.md) | 33 | API design and documentation · Services and event flows · Concurrent work and cleanup · Cloudflare services · Identity and server boundaries · Stripe integrations |
+| [Databases & Data](guides/field-databases.md) | 27 | Postgres and query planning · Changes and dependencies · Pipelines and data quality · Redis data and operations · Neon branches and live data · Working with Prisma · Firebase data modelling |
+| [AI & Data Science](guides/field-ai.md) | 21 | Search and ranking · Model quality and evaluation · Assistant instructions and tools · Agent memory and routing |
+| [Tools & Workflows](guides/field-tools.md) | 40 | From idea to plan · Code structure and maintenance · Working with coding assistants · Branches and code reviews · Project documentation · Build tools and scripts · Development environments |
+| [Testing & Release](guides/field-deployment.md) | 32 | Testing strategy · Framework tests · Pipelines and infrastructure · Mobile delivery · Production insights · Incident response · Firebase releases and monitoring |
 
 The [Image Comparison Slider](guides/field-ui-design.md#image-comparison-slider) uses an original illustration and implementation inspired by [Le Thanh on 21st.dev](https://21st.dev/@minhxthanh/components/image-comparison-slider). Try it with a mouse, a touch screen or arrow keys.
 
 ### GitHub skill sources
 
-These 167 lessons teach a concrete idea from each skill. Their exercises use original examples with fictional data. Each link below opens the revision reviewed for this edition. Individual guides link directly to the corresponding `SKILL.md` and licence. The authors of the linked projects retain their rights. Separate tools and services can have their own costs.
+These 206 lessons teach a concrete idea from each skill. Their exercises use original examples with fictional data. Each link below opens the revision reviewed for this edition. Individual guides link directly to the corresponding `SKILL.md` and licence. The authors of the linked projects retain their rights. Separate tools and services can have their own costs.
 
 | Project | Skills | Topics | Upstream licence |
 | --- | ---: | --- | --- |
@@ -74,6 +76,12 @@ These 167 lessons teach a concrete idea from each skill. Their exercises use ori
 | [getsentry/skills](https://github.com/getsentry/skills/tree/6bc9c0e69772c3511c424a063e78f396566927dd) | 8 | Project instructions, code review and prompts | Apache-2.0 |
 | [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/72b50b3a8e3730d0d4f715cb8202740894414f74) | 16 | Documentation, testing, interfaces and tooling | MIT |
 | [wshobson/agents](https://github.com/wshobson/agents/tree/6bd882757248cbe78282d8625b61fec169bf3045) | 74 | Backend design, data, AI, delivery and reliability | MIT |
+| [redis/agent-skills](https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69) | 11 | Data structures, performance, agent memory and search | MIT |
+| [neondatabase/agent-skills](https://github.com/neondatabase/agent-skills/tree/7fe7e4b6a1f8782c4c7f479f26c61bba45707fbb) | 6 | Database branches, authentication, functions and live updates | Apache-2.0 |
+| [prisma/skills](https://github.com/prisma/skills/tree/2e495ae6e31ccd7cbca4433ef0a15b823653ca9a) | 4 | ORM setup, connections, migrations and queries | MIT |
+| [firebase/agent-skills](https://github.com/firebase/agent-skills/tree/0cda37b501bfe644b95e821bbf872de4f6efe820) | 13 | Identity, data, hosting, analytics and monitoring | Apache-2.0 |
+| [sveltejs/ai-tools](https://github.com/sveltejs/ai-tools/tree/0b1b4fca5d3000b15ca0c05ae6528b419f3f108b) | 2 | Svelte component checks and derived values | MIT |
+| [stripe/ai](https://github.com/stripe/ai/tree/335fe82ee80360ef58431ed621446dcc5ecad105) | 3 | Dashboard apps, checkout planning and sandbox tests | MIT |
 
 ## A brief you can reuse
 

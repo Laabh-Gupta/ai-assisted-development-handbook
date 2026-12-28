@@ -9,7 +9,7 @@ import { createSearch } from '../src/search/index.js'
 import { skillInstallCommand, skillSourceKey } from '../src/search/sources.js'
 import { exercises } from '../src/demos/exercises/index.js'
 import { practiceHints } from '../src/demos/practiceHints.js'
-import { simulations } from '../src/demos/catalog.js'
+import { demos, simulations } from '../src/demos/catalog.js'
 import { starters } from './starter-data.mjs'
 
 const book = readBook()
@@ -24,7 +24,7 @@ test('the published collection retains the full set of GitHub lessons with uniqu
     names = new Set(),
     projects = new Set()
   const ids = github.map((item) => item.id).sort()
-  assert.ok(ids.length >= 167)
+  assert.ok(ids.length >= 206)
   assert.equal(new Set(github.map((item) => item.chapter)).size, 8)
   assert.deepEqual(sorted(exercises), ids)
   assert.deepEqual(sorted(practiceHints), ids)
@@ -59,10 +59,67 @@ test('the published collection retains the full set of GitHub lessons with uniqu
   }
   assert.equal(sources.size, ids.length)
   assert.equal(names.size, ids.length)
-  assert.ok(projects.size >= 12)
+  assert.ok(projects.size >= 18)
   assert.equal(skillInstallCommand(slider), '')
   assert.equal(slider.sources[0].url, sliderUrl)
   assert.ok(!simulations.has(slider.id))
+})
+
+test('the reader and both README files agree on totals, chapter links and source counts', () => {
+  const root = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
+  const index = readFileSync(new URL('../ReadMe%20stuff/README.md', import.meta.url), 'utf8')
+  const skills = book.items.filter((item) => !item.code)
+  const extra = skills.filter((item) => item.guide.startsWith('field-'))
+  const guideCount = new Set(skills.map((item) => item.guide)).size
+  const projects = new Map()
+  for (const item of github) {
+    const repo = item.sources[0].url.split('/blob/')[0]
+    projects.set(repo, (projects.get(repo) || 0) + 1)
+  }
+  for (const [total, label] of [
+    [book.chapters.length, 'chapters'],
+    [skills.length, 'skills'],
+    [Object.keys(demos).length, 'interactive examples'],
+    [book.items.length - skills.length, 'production rules'],
+    [book.recipes.length, 'walkthroughs'],
+    [extra.length, 'additions'],
+    [projects.size, 'GitHub projects'],
+  ])
+    assert.ok(root.includes(total + ' ' + label), 'Missing or outdated README count for ' + label)
+  assert.ok(index.includes(skills.length + ' entries in ' + guideCount + ' guides'))
+  assert.ok(index.includes('add ' + extra.length + ' lessons'))
+  assert.ok(index.includes('These ' + github.length + ' lessons'))
+  const rows = index.split('\n')
+  for (const chapter of book.chapters) {
+    const count = chapter.ids.length + (chapter.id === 'production' ? ' rules' : ' skills')
+    assert.ok(
+      root.includes('| ' + chapter.number + ' · ' + chapter.title + ' | ' + count + ' |'),
+      chapter.title + ' total',
+    )
+    const section = extra.filter((item) => item.chapter === chapter.id)
+    if (!section.length) continue
+    const path = 'guides/field-' + chapter.id + '.md'
+    assert.ok(root.includes('ReadMe%20stuff/' + path), path)
+    assert.ok(index.includes('](' + path + ') | ' + section.length + ' |'), path)
+  }
+  for (const [project, total] of projects) {
+    const match = rows.filter((row) => row.includes('](' + project + '/tree/'))
+    assert.equal(match.length, 1, project)
+    assert.ok(match[0].includes(') | ' + total + ' |'), project)
+  }
+  for (const [, id] of root.matchAll(/#\/skill\/([a-z0-9-]+)/g)) {
+    assert.ok(
+      skills.some((item) => item.id === id),
+      id,
+    )
+  }
+  assert.ok(
+    root.includes(
+      'assets/comparison.svg)](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/' +
+        slider.id +
+        ')',
+    ),
+  )
 })
 
 test('every choice, switch and slider produces a complete and meaningful result', () => {
@@ -196,6 +253,11 @@ test('the Markdown indexes include every new skill and the project packages isol
 
 test('everyday descriptions find the right exercise in the first three results', () => {
   for (const [query, id] of [
+    ['login is lost when switching servers', 'scale-03'],
+    ['switch to a backup ai provider when the first fails', 'choosing-an-ai-gateway-route'],
+    ['send several commands to redis in one trip', 'redis-connection-reuse-and-pipelining'],
+    ['firebase react page gives 404 on refresh', 'static-sites-on-firebase-hosting'],
+    ['add my own support panel in stripe dashboard', 'stripe-dashboard-extensions'],
     ['can I drag a line across two photos to see what changed', 'image-comparison-slider'],
     ['flaky tests in my browser', 'reliable-end-to-end-tests'],
     ['how do i forward messages from my email domain', 'cloudflare-email-routing'],

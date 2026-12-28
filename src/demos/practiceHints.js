@@ -90,6 +90,10 @@ export const practiceHints = {
     'Try a blocked page or an indexing restriction, then check the preferred address.',
   'browser-compatibility-review':
     'Change browser support and permission. Inspect the feedback after a copy attempt.',
+  'checking-a-svelte-component':
+    'Try a counter in a Svelte 5 runes component. A missing handler and a plain variable can both leave the screen unchanged.',
+  'derived-values-in-svelte':
+    'Change the quantity and price of a book. Compare the original eight-credit snapshot with a total calculated from current values.',
   'api-contract-design': 'Choose an operation and seat status to inspect the response contract.',
   'openapi-specifications':
     'Rename the resource and parameter to see how the path must stay aligned with the contract.',
@@ -139,6 +143,22 @@ export const practiceHints = {
     'Choose a target and remove its binding. This preview never runs a command.',
   'cloudflare-email-routing':
     'Pick a fictional alias and change whether its destination is verified.',
+  'firebase-sign-in-state':
+    'Choose a session state and a saved bookmark owner. The sample never renders another reader’s saved data.',
+  'firebase-server-rendering':
+    'Plan a response for an account or a public help page. The sample always checks account scope before showing an account view.',
+  'signing-in-with-neon-auth':
+    'Pick a site, choose the branch serving sign-in and check whether that site is on the branch’s trusted list.',
+  'a-first-api-with-neon-functions':
+    'Plan a preview endpoint. Decide if an existing service can handle it, then check the target data and request.',
+  'migrating-a-firebase-extension':
+    'Simulate delivery of one upload event during a migration. A shared event check can make retries harmless.',
+  'stripe-dashboard-extensions':
+    'Choose the Dashboard context and a fictional delivery record. See what a support panel may reveal.',
+  'stripe-sandbox-testing':
+    'Match the test key, product and event destination. These are fictional labels and no payment will be sent.',
+  'planning-a-stripe-checkout':
+    'Compare a ticket and a membership. Change the server’s payment status and check how a repeated confirmation affects access.',
   'postgresql-table-design':
     'Choose a student and course. Student Sam is already in the Design course.',
   'postgres-connection-planning':
@@ -161,6 +181,36 @@ export const practiceHints = {
     'Introduce two kinds of errors into a 100-row delivery file and choose a handling policy.',
   'spark-partition-tuning':
     'Move a heavy account across the batch and split its load among more partitions.',
+  'choosing-a-redis-data-type':
+    'Record two visits and choose a third. A later score replaces that runner’s previous score on the leaderboard.',
+  'redis-connection-reuse-and-pipelining':
+    'Batch 24 independent reads on a reused connection. This estimate counts network waits only.',
+  'redis-cluster-key-placement':
+    'Design two basket keys. The exercise shows whether a shared tag guarantees placement without calculating the actual cluster slots.',
+  'redis-search-field-types':
+    'Search three sample products with a material word, a category tag and a maximum price. This simplified example uses an exact word match.',
+  'monitoring-redis-health':
+    'Inspect a minute with 1,000 lookups. Change successful reads and keys removed under memory pressure independently.',
+  'neon-database-branches':
+    'A fixed parent contains 30 sample orders. Insert records into the preview and choose whether to restore its starting state.',
+  'branched-object-storage':
+    'Compare the intended image with the selected storage branch. The catalogue row points to the same path in both branches.',
+  'live-sql-query-updates':
+    'Choose an event affecting an open-task list. Disconnect the reader or refresh it after a gap.',
+  'setting-up-prisma-orm':
+    'Check three links in the path from database to application. A generated client needs the current model to read a venue.',
+  'connecting-to-prisma-postgres':
+    'Choose what is available and where the current settings point. Only a known development target is suitable for the sample read.',
+  'prisma-cli-workflow':
+    'Choose a job in a Prisma 7 project. The result describes the command and its effect without running it.',
+  'filtering-with-prisma-client':
+    'Filter a sample author’s three posts. The post IDs stand in for dates, with a higher number indicating a later post.',
+  'modelling-cloud-firestore-documents':
+    'Compare an embedded list with a separate comments collection. Count comment bodies transferred for a summary or first page.',
+  'cloud-firestore-access-rules':
+    'A private note belongs to Ana. Try reading or editing it as different callers under this example owner-only policy.',
+  'firebase-sql-connect-operations':
+    'Try two public course operations against a sample with limited seats. A real reservation also needs a transactional capacity check.',
   'embedding-and-chunk-design':
     'Adjust the passage length and overlap for a 2,400-token guide. Repeated text also needs to be embedded.',
   'similarity-search':
@@ -189,6 +239,20 @@ export const practiceHints = {
     'Choose a saved book and replay a page-turn event. A previously handled event should leave the page alone.',
   'authoring-an-agent-skill':
     'Try a simple phrase matcher against two tasks. It illustrates how a vague trigger can select the wrong work.',
+  'redis-agent-memory':
+    'Ari chose short exercises and approved keeping the preference for 30 days. Try a different account or remove the entry.',
+  'redis-agent-playbooks':
+    'Choose the support task and the publication status. The exercise shows the available guidance and never changes an order.',
+  'routing-a-message-by-intent':
+    'Compare two sample confidence scores. Request clarification if the top score misses the threshold or the two scores are close.',
+  'mcp-tool-access-through-a-gateway':
+    'Route a sample request through both a role check and a service check. The model never contacts a real tool.',
+  'semantic-caching-with-redis':
+    'The public FAQ cache accepts a sample similarity score of at least 85. Try a stale answer and a mismatched scope.',
+  'choosing-an-ai-gateway-route':
+    'Choose a model capability and a task. The sample plans a request without sending any data or using credits.',
+  'firebase-ai-logic-responses':
+    'Try an optional note title with a saved draft. Switch network and response state to see what the user can keep doing.',
   'feature-brainstorming':
     'Pick a reading need and a time budget. Compare two options with sample effort estimates.',
   'stress-test-a-product-idea':
@@ -264,6 +328,10 @@ export const practiceHints = {
     'Simulate expanding one simple path into arguments. This exercise never runs a shell command.',
   'shellcheck-configuration':
     'Inspect two illustrative checks for a sample file. The real ShellCheck tool provides more diagnostics.',
+  'finding-redis-documentation-with-mcp':
+    'Pick a question and inspect the matches in this miniature offline index. Some matches share a page.',
+  'adding-swift-packages-in-xcode':
+    'Choose which target imports a library. Check which product is linked and whether the package resolved.',
   'test-driven-development':
     'Choose a cart value and implementation. The rule says 50 units or more receives free shipping.',
   'systematic-debugging':
@@ -318,4 +386,14 @@ export const practiceHints = {
     'Prepare a practice handover at 14:00 UTC. Keep the outgoing owner until the next person confirms the transfer.',
   'blameless-postmortems':
     'Start an incident at noon. Adjust the time to notice it and the time to recover after detection.',
+  'static-sites-on-firebase-hosting':
+    'Choose a request and a rewrite rule. This sample app handles /chapters paths and has one real stylesheet.',
+  'firebase-app-hosting-for-server-rendering':
+    'Select a page and check a sample deployment. The project lives in the web folder and its private service is needed only at runtime.',
+  'releasing-features-with-firebase-remote-config':
+    'Each reader has a stable number from 1 to 100. Test a fresh install with the old toolbar as its default. Apply fetched changes at the next launch.',
+  'analytics-events-in-firebase':
+    'Record a single bookmark attempt with repeated taps. The app allows only one save at a time. All results stay here.',
+  'reading-firebase-crashlytics-reports':
+    'Start with 1,000 active users in a single release. Change how many users saw a crash and how often each one saw it.',
 }

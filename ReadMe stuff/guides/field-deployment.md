@@ -14,6 +14,7 @@ Each GitHub link points to a reviewed revision. The handbook exercises use origi
 | [Mobile delivery](#mobile-delivery) | [Expo EAS Workflows](#expo-eas-workflows) · [Over-the-air Expo updates](#over-the-air-expo-updates) · [Mobile store submissions with EAS](#mobile-store-submissions-with-eas) |
 | [Production insights](#production-insights) | [Prometheus metric collection](#prometheus-metric-collection) · [Grafana service dashboards](#grafana-service-dashboards) · [Service reliability targets](#service-reliability-targets) · [Service mesh observability](#service-mesh-observability) |
 | [Incident response](#incident-response) | [Incident response runbooks](#incident-response-runbooks) · [On-call shift handover](#on-call-shift-handover) · [Blameless postmortems](#blameless-postmortems) |
+| [Firebase releases and monitoring](#firebase-releases-and-monitoring) | [Static sites on Firebase Hosting](#static-sites-on-firebase-hosting) · [Firebase App Hosting for server rendering](#firebase-app-hosting-for-server-rendering) · [Releasing features with Firebase Remote Config](#releasing-features-with-firebase-remote-config) · [Analytics events in Firebase](#analytics-events-in-firebase) · [Reading Firebase Crashlytics reports](#reading-firebase-crashlytics-reports) |
 
 ## Testing strategy
 
@@ -458,3 +459,85 @@ Each GitHub link points to a reviewed revision. The handbook exercises use origi
 **Verify** · Recalculate the impact window from the timeline. Confirm that each proposed action addresses an observed factor and has a named follow-up.
 
 [wshobson/agents · SKILL.md](https://github.com/wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/incident-response/skills/postmortem-writing/SKILL.md) · [MIT licence](https://github.com/wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/LICENSE) · [Commands and code](../starters/field-deployment.md#blameless-postmortems) · [↑ Contents](#contents)
+
+## Firebase releases and monitoring
+
+### Static sites on Firebase Hosting
+
+**GitHub agent skill** · Make a shared link open the right page when someone pastes it into a fresh tab.
+
+**Source skill** · `firebase-hosting-basics`
+
+**How it works** · A single-page site often lets the browser handle navigation. On a direct visit the host sees the full address first. It needs a rule that serves the app for known page paths and leaves missing files visible as errors.
+
+**Technical detail** · Point hosting at the actual build folder. Scope rewrites to the routes that need the app shell and test them alongside static assets, redirects and the custom 404 page.
+
+**Example** · A local guide links to /chapters/data. Navigation works inside the app, but refreshing the page on a preview site returns a missing-page error.
+
+**Verify** · Open a nested route directly and refresh it. Request an existing stylesheet, a missing image and a made-up page. Check that each returns the expected content type and status.
+
+[firebase/agent-skills · SKILL.md](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-hosting-basics/SKILL.md) · [Apache-2.0 licence](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/LICENSE) · [Hosting configuration](https://firebase.google.com/docs/hosting/full-config) · [Commands and code](../starters/field-deployment.md#static-sites-on-firebase-hosting) · [↑ Contents](#contents)
+
+### Firebase App Hosting for server rendering
+
+**GitHub agent skill** · Plan a release for a site that needs a server to prepare some of its pages.
+
+**Source skill** · `firebase-app-hosting-basics`
+
+**How it works** · A personal dashboard may look different for each visitor. The deployed app needs a running server and its private settings to create that page, even when the rest of the site is static.
+
+**Technical detail** · Check support for the framework and its version, the application root, billing and region. Scope configuration to build or runtime and use a secret reference for private values.
+
+**Example** · A team builds its project from the web folder. The build succeeds but a personalised page fails because its data service is unavailable at runtime.
+
+**Verify** · Use an isolated preview. Open a public page and a page that needs signed-in data. Check logs and confirm no private value appears in browser files or error messages.
+
+[firebase/agent-skills · SKILL.md](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-app-hosting-basics/SKILL.md) · [Apache-2.0 licence](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/LICENSE) · [App Hosting](https://firebase.google.com/docs/app-hosting) · [Commands and code](../starters/field-deployment.md#firebase-app-hosting-for-server-rendering) · [↑ Contents](#contents)
+
+### Releasing features with Firebase Remote Config
+
+**GitHub agent skill** · Give a new feature to a small group and keep the screen stable for everyone else.
+
+**Source skill** · `firebase-remote-config-basics`
+
+**How it works** · A device starts with a safe default or a previously saved setting. Fetching a change brings it to the device. Activating it decides when a person actually sees the change.
+
+**Technical detail** · Set defaults locally and choose a predictable activation point. Use stable assignment for an experiment, monitor outcomes by version and retain a way to disable the feature. Treat client settings as public.
+
+**Example** · A reading app offers a new toolbar to a small group. It downloads the setting during a session and applies it the next time the reader opens the app.
+
+**Verify** · Try an offline first launch, a change mid-session and a return to the old toolbar. Confirm that the interface never jumps while someone is using it.
+
+[firebase/agent-skills · SKILL.md](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-remote-config-basics/SKILL.md) · [Apache-2.0 licence](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/LICENSE) · [Loading strategies](https://firebase.google.com/docs/remote-config/loading) · [Commands and code](../starters/field-deployment.md#releasing-features-with-firebase-remote-config) · [↑ Contents](#contents)
+
+### Analytics events in Firebase
+
+**GitHub agent skill** · Count completed actions separately from the taps that start them.
+
+**Source skill** · `firebase-analytics`
+
+**How it works** · A tap on Save shows intent. A successful save shows the outcome. Giving these different event names tells you how often a reader reaches the end and where things go wrong.
+
+**Technical detail** · Choose stable event names and a small set of non-sensitive parameters. Respect collection preferences, avoid identifying information and verify event names and counts on a test device in DebugView.
+
+**Example** · A reader taps Save twice while the first request is running. The app counts both taps and a single successful bookmark after it gets confirmation.
+
+**Verify** · Try success, failure and a repeated tap. Review event order and counts. With collection disabled, confirm that the app sends none of the test events.
+
+[firebase/agent-skills · SKILL.md](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-analytics/SKILL.md) · [Apache-2.0 licence](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/LICENSE) · [Analytics events](https://firebase.google.com/docs/analytics/events) · [Commands and code](../starters/field-deployment.md#analytics-events-in-firebase) · [↑ Contents](#contents)
+
+### Reading Firebase Crashlytics reports
+
+**GitHub agent skill** · Find out whether a crash affects many mobile users or keeps happening on one device.
+
+**Source skill** · `firebase-crashlytics`
+
+**How it works** · A person who sees the same crash ten times still counts as one affected person. Compare both the number of crashes and the number of affected users in the same release and time window.
+
+**Technical detail** · For a mobile app, filter reports by version and platform. Inspect grouped stack traces with matching symbols, check instrumentation coverage and compare crash-free users and sessions separately.
+
+**Example** · One release has ten crashes from the same user. A second has one crash each from ten different users. The total is the same but the reach is different.
+
+**Verify** · In a test build, confirm a known test crash appears with readable frames after relaunch. Check that reported context contains no personal information and verify the fix on the affected version.
+
+[firebase/agent-skills · SKILL.md](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-crashlytics/SKILL.md) · [Apache-2.0 licence](https://github.com/firebase/agent-skills/blob/0cda37b501bfe644b95e821bbf872de4f6efe820/LICENSE) · [Crash-free metrics](https://firebase.google.com/docs/crashlytics/crash-free-metrics) · [Commands and code](../starters/field-deployment.md#reading-firebase-crashlytics-reports) · [↑ Contents](#contents)

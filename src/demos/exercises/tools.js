@@ -955,4 +955,66 @@ export const tools = {
       }
     },
   },
+  'finding-redis-documentation-with-mcp': {
+    title: 'Finding Redis documentation with MCP',
+    group: 'Development environments',
+    fields: [
+      {
+        label: 'Goal',
+        kind: 'choice',
+        choices: ['Set a lifetime', 'Read time left', 'Cancel expiry'],
+        initial: 'Set a lifetime',
+      },
+      {
+        label: 'Result',
+        kind: 'choice',
+        choices: ['Syntax', 'Example', 'Overview'],
+        initial: 'Syntax',
+      },
+    ],
+    run: (goal, section) => {
+      const cmd = {
+        'Set a lifetime': 'EXPIRE',
+        'Read time left': 'TTL',
+        'Cancel expiry': 'PERSIST',
+      }[goal]
+      const sample = { EXPIRE: 'EXPIRE draft 60', TTL: 'TTL draft', PERSIST: 'PERSIST draft' }[cmd]
+      return {
+        Page: '/commands/' + cmd.toLowerCase() + '/',
+        Section: section,
+        Excerpt:
+          section === 'Example'
+            ? sample
+            : section === 'Syntax'
+              ? cmd + ' key' + (cmd === 'EXPIRE' ? ' seconds' : '')
+              : goal,
+      }
+    },
+  },
+  'adding-swift-packages-in-xcode': {
+    title: 'Adding Swift packages in Xcode',
+    group: 'Development environments',
+    fields: [
+      { label: 'Importing target', kind: 'choice', choices: ['App', 'Tests'], initial: 'App' },
+      {
+        label: 'Product linked to',
+        kind: 'choice',
+        choices: ['Tests', 'App', 'Both'],
+        initial: 'Tests',
+      },
+      { label: 'Resolved', kind: 'flag', initial: true },
+    ],
+    run: (target, linked, resolved) => {
+      const attached = linked === target || linked === 'Both'
+      return {
+        Target: target,
+        Product: attached ? 'Linked' : 'Missing link',
+        Next: !resolved
+          ? 'Resolve package'
+          : !attached
+            ? 'Link product to ' + target
+            : 'Build the ' + target + ' target',
+      }
+    },
+  },
 }

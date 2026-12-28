@@ -25,6 +25,8 @@ For a new selection, look at recent or popular entries and choose one that solve
 3. Write a small exercise with fictional inputs and a deterministic result. Register it under [exercises](../src/demos/exercises/), give it a [hint](../src/demos/practiceHints.js), and include the same worked calculation in the standalone sample. Use a dedicated component for ideas that call for a visual interaction.
 4. Add [search phrases](../src/search/fieldTasks.js), [related lessons](../src/search/fieldTopics.js), links in both indexes and the project in [the source table](README.md#github-skill-sources). Check the article, ZIP and copy buttons. Run the unit tests, production build and browser tests below.
 
+If a visual helps, add a [figure](../src/demos/figures/) that changes with the inputs. Put the same information in the text result for screen readers. Confirm the [preview builder](../scripts/preview-projects.mjs) includes the figure and its styles in the example ZIP.
+
 ## Choose a home
 
 | Contribution | Location | Example |
@@ -97,7 +99,7 @@ Link closely related pages in [related topics](../src/search/nearby.js) where he
 ## Review before sending a pull request
 
 - [ ] I opened the changed Markdown in a preview and followed the contents links, source links and image paths.
-- [ ] I updated relevant indexes and entry counts in the README and checklist.
+- [ ] I checked the counts in the main README, the Markdown edition, the source table and the starter index against the built reader.
 - [ ] I verified technical claims against primary references and identified any untested assumptions.
 - [ ] My examples use fictional data. The change contains no private paths, tokens, customer data or copied third-party assets.
 - [ ] I included test instructions and checked both the expected result and a failure case.

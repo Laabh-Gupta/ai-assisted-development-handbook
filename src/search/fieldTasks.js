@@ -217,6 +217,14 @@ export const fieldTasks = {
     'What if a browser does not support an API I need?',
     'Add a fallback when copying a link to the clipboard fails.',
   ],
+  'checking-a-svelte-component': [
+    'How can I find Svelte component mistakes before building the app?',
+    'My Svelte 5 button is clicked but the number on screen stays at zero.',
+  ],
+  'derived-values-in-svelte': [
+    'How does Svelte recalculate a subtotal when the cart changes?',
+    'When should I use derived state in Svelte instead of an effect?',
+  ],
   'api-contract-design': [
     'Plan an endpoint before my frontend and backend teams start coding.',
     'Pick HTTP status codes for creating a record or reporting a conflict.',
@@ -318,6 +326,38 @@ export const fieldTasks = {
     'Route incoming email to different teams with Cloudflare.',
     'Handle unknown email aliases without forwarding everything.',
   ],
+  'firebase-sign-in-state': [
+    'Why does my Firebase app flash the login page when I am signed in?',
+    'Clear old user information when switching accounts.',
+  ],
+  'firebase-server-rendering': [
+    'How do I use Firebase on a server rendered website without mixing users?',
+    'Keep logged-in pages out of a shared SSR cache.',
+  ],
+  'signing-in-with-neon-auth': [
+    'My Neon login returns me to the live site instead of my preview.',
+    'Set up a sign in page using Neon Auth on separate branches.',
+  ],
+  'a-first-api-with-neon-functions': [
+    'How do I make my first backend endpoint on a Neon branch?',
+    'Keep database keys out of a browser when adding a booking API.',
+  ],
+  'migrating-a-firebase-extension': [
+    'How do I move a Firebase extension into my own cloud functions?',
+    'Avoid generating a thumbnail twice while replacing an upload trigger.',
+  ],
+  'stripe-dashboard-extensions': [
+    'Add a panel to the Stripe dashboard for customer support.',
+    'Build a Stripe app that shows delivery information next to a customer.',
+  ],
+  'stripe-sandbox-testing': [
+    'Where can I test Stripe payments without charging anyone?',
+    'Keep checkout webhooks and product records separate between Stripe sandboxes.',
+  ],
+  'planning-a-stripe-checkout': [
+    'Should I use Stripe subscriptions or a one time checkout?',
+    'Plan an online membership that only unlocks after payment confirmation.',
+  ],
   'postgresql-table-design': [
     'Design Postgres tables with primary and foreign keys.',
     'Prevent duplicate combinations of two database columns.',
@@ -366,6 +406,66 @@ export const fieldTasks = {
   'spark-partition-tuning': [
     'Why is one Spark task much slower than the others?',
     'Fix uneven data partitions and expensive shuffles in PySpark.',
+  ],
+  'choosing-a-redis-data-type': [
+    'Should I use a set list or sorted set in Redis?',
+    'Save a leaderboard without repeating the same player every time.',
+  ],
+  'redis-connection-reuse-and-pipelining': [
+    'How do I reduce the number of network round trips to Redis?',
+    'Read many keys faster without making a new connection for each one.',
+  ],
+  'redis-cluster-key-placement': [
+    'Why do two Redis keys cause a CROSSSLOT error?',
+    'Group related cache keys without putting all users on one shard.',
+  ],
+  'redis-search-field-types': [
+    'How do I filter Redis search by tag and price range?',
+    'Make a product search check words categories and numeric fields together.',
+  ],
+  'monitoring-redis-health': [
+    'Why is my Redis cache removing keys even when the hit rate looks good?',
+    'Track cache misses evictions and unused memory.',
+  ],
+  'neon-database-branches': [
+    'Get a private Postgres copy for each pull request.',
+    'How can I use Neon branches to try risky schema changes safely?',
+  ],
+  'branched-object-storage': [
+    'How do I keep test uploads separate from real product images?',
+    'Why is a database preview showing the file from the wrong branch?',
+  ],
+  'live-sql-query-updates': [
+    'Show database changes on a dashboard without refreshing the browser.',
+    'How do I keep live query results accurate after reconnecting?',
+  ],
+  'setting-up-prisma-orm': [
+    'Set up Prisma in a project that already has tables.',
+    'Why does my Prisma client not know about a new model?',
+  ],
+  'connecting-to-prisma-postgres': [
+    'Can I connect an existing app to Prisma Postgres without creating another database?',
+    'Make sure a local database connection is pointing at development.',
+  ],
+  'prisma-cli-workflow': [
+    'What is the difference between prisma generate and migrate?',
+    'Which Prisma CLI command checks the schema without writing to the database?',
+  ],
+  'filtering-with-prisma-client': [
+    'How do I filter and sort records using Prisma Client?',
+    'Fetch just the published posts and leave out unrelated columns.',
+  ],
+  'modelling-cloud-firestore-documents': [
+    'Should I keep comments in a Firestore array or use a subcollection?',
+    'Avoid loading the entire history when someone opens a note.',
+  ],
+  'cloud-firestore-access-rules': [
+    'Write Firestore rules so only the author can edit their note.',
+    'Block changing a document owner during an update.',
+  ],
+  'firebase-sql-connect-operations': [
+    'Use Firebase Data Connect with a relational Postgres database.',
+    'Create a typed Firebase query for a course roster and an enrollment mutation.',
   ],
   'embedding-and-chunk-design': [
     'Split a big document into smaller pieces for an AI search index.',
@@ -427,6 +527,35 @@ export const fieldTasks = {
     'Create reusable instructions for a coding tool and check when it chooses them.',
     'How do I write my own SKILL.md for a coding agent?',
     'Test if a custom skill is triggered for the right job.',
+  ],
+  'redis-agent-memory': [
+    'Make my AI assistant remember a preference the next time I visit.',
+    'Set a time limit on saved agent memories and forget them on request.',
+  ],
+  'redis-agent-playbooks': [
+    'How can my chatbot answer a question with a verified FAQ?',
+    'Store a standard operating procedure that an AI agent can follow.',
+  ],
+  'routing-a-message-by-intent': [
+    'How can I tell whether a chat message needs a refund helper or a tracking helper?',
+    'Route user questions by meaning without a long list of keyword checks.',
+  ],
+  'mcp-tool-access-through-a-gateway': [
+    'How can I give different AI agents access to different MCP tools?',
+    'Put several MCP servers behind a single gateway with permissions.',
+  ],
+  'semantic-caching-with-redis': [
+    'Cache repeated AI questions when the wording changes.',
+    'How can I save model calls without returning stale chatbot answers?',
+  ],
+  'choosing-an-ai-gateway-route': [
+    'Check that a backup AI provider can handle the same output before switching if a request fails.',
+    'Choose an AI model route for chat or embeddings on Neon.',
+    'How do I check whether an AI gateway supports the output my app needs?',
+  ],
+  'firebase-ai-logic-responses': [
+    'How do I add a Gemini suggestion to a Firebase app?',
+    'Show an AI result on mobile without losing the original text if the request fails.',
   ],
   'feature-brainstorming': [
     'Help me come up with options for a feature before coding it.',
@@ -584,6 +713,14 @@ export const fieldTasks = {
     'How do I lint shell scripts in continuous integration?',
     'Find accidental Bash-only syntax in a script meant for sh.',
   ],
+  'finding-redis-documentation-with-mcp': [
+    'Why does my Redis documentation tool keep returning the same page?',
+    'How do I use an MCP server to search the Redis manual by command?',
+  ],
+  'adding-swift-packages-in-xcode': [
+    'Xcode says no such module even though the Swift package is in my project.',
+    'Add Firebase to the correct iOS target and check my Swift imports.',
+  ],
   'test-driven-development': [
     'Show me the red green refactor cycle for TDD.',
     'How do I write a failing test before changing my function?',
@@ -694,5 +831,25 @@ export const fieldTasks = {
   'blameless-postmortems': [
     'How do I write a post incident review without blaming someone?',
     'Create an outage timeline and track corrective actions.',
+  ],
+  'static-sites-on-firebase-hosting': [
+    'My Firebase Hosting site gives a 404 when I refresh a nested route.',
+    'How do I rewrite React routes without returning HTML for a missing image?',
+  ],
+  'firebase-app-hosting-for-server-rendering': [
+    'How do I deploy a Next.js site with server rendering on Firebase?',
+    'My Firebase app builds fine but a server page cannot read runtime settings.',
+  ],
+  'releasing-features-with-firebase-remote-config': [
+    'Release a new feature to only ten percent of people with Firebase.',
+    'How do I stop my screen changing while remote config loads?',
+  ],
+  'analytics-events-in-firebase': [
+    'My Firebase analytics count two saves when I tap a button twice.',
+    'How many users clicked a button and actually finished the step?',
+  ],
+  'reading-firebase-crashlytics-reports': [
+    'How many people were affected by the same app crash?',
+    'Read Firebase Crashlytics crash free users and repeated failures by release.',
   ],
 }

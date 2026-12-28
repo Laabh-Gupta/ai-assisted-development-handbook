@@ -702,4 +702,137 @@ export const deployment = {
       }
     },
   },
+  'static-sites-on-firebase-hosting': {
+    title: 'Static sites on Firebase Hosting',
+    group: 'Firebase releases and monitoring',
+    fields: [
+      {
+        label: 'Request',
+        kind: 'choice',
+        choices: ['/chapters/data', '/styles.css', '/lost.png', '/unknown'],
+        initial: '/chapters/data',
+      },
+      {
+        label: 'Rewrite',
+        kind: 'choice',
+        choices: ['None', 'Chapters only', 'All paths'],
+        initial: 'None',
+      },
+    ],
+    run: (path, rule) => {
+      const asset = path === '/styles.css',
+        nested = path.startsWith('/chapters/')
+      const shell = !asset && (rule === 'All paths' || (rule === 'Chapters only' && nested))
+      return {
+        Path: path,
+        Result: asset ? '200 · CSS' : shell ? '200 · App shell' : '404 · Missing',
+        Check:
+          asset || shell === nested
+            ? 'Expected response'
+            : nested
+              ? 'Add a route rewrite'
+              : 'Rewrite is too broad',
+      }
+    },
+  },
+  'firebase-app-hosting-for-server-rendering': {
+    title: 'Firebase App Hosting for server rendering',
+    group: 'Firebase releases and monitoring',
+    fields: [
+      {
+        label: 'Page',
+        kind: 'choice',
+        choices: ['Personal dashboard', 'Public guide'],
+        initial: 'Personal dashboard',
+      },
+      { label: 'Build root', kind: 'choice', choices: ['web', 'repo'], initial: 'web' },
+      { label: 'Runtime configured', kind: 'flag', initial: false },
+    ],
+    run: (page, root, runtime) => {
+      const built = root === 'web',
+        privatePage = page === 'Personal dashboard'
+      return {
+        Output: privatePage ? 'Server response' : 'Static file',
+        Build: built ? 'Root found' : 'Check app root',
+        Preview: !built
+          ? 'Waiting for build'
+          : privatePage && !runtime
+            ? 'Missing server setting'
+            : 'Ready to check',
+      }
+    },
+  },
+  'releasing-features-with-firebase-remote-config': {
+    title: 'Releasing features with Firebase Remote Config',
+    group: 'Firebase releases and monitoring',
+    fields: [
+      { label: 'Rollout', kind: 'range', min: 0, max: 100, initial: 10, step: 5, suffix: '%' },
+      { label: 'Reader number', kind: 'range', min: 1, max: 100, initial: 7, step: 1, suffix: '' },
+      {
+        label: 'Update',
+        kind: 'choice',
+        choices: ['Next launch', 'Just fetched', 'Offline'],
+        initial: 'Next launch',
+      },
+    ],
+    run: (share, number, step) => {
+      const picked = number <= share,
+        available = step !== 'Offline'
+      return {
+        'In rollout': picked ? 'Yes' : 'No',
+        Fetched: !available ? 'Unavailable' : picked ? 'New toolbar' : 'Old toolbar',
+        Visible: available && picked && step === 'Next launch' ? 'New toolbar' : 'Old toolbar',
+      }
+    },
+  },
+  'analytics-events-in-firebase': {
+    title: 'Analytics events in Firebase',
+    group: 'Firebase releases and monitoring',
+    fields: [
+      { label: 'Taps', kind: 'range', min: 1, max: 5, initial: 2, step: 1, suffix: '' },
+      {
+        label: 'Request',
+        kind: 'choice',
+        choices: ['Success', 'Pending', 'Failed'],
+        initial: 'Success',
+      },
+      { label: 'Collection enabled', kind: 'flag', initial: true },
+    ],
+    run: (taps, result, enabled) => ({
+      save_tapped: enabled ? taps : 0,
+      bookmark_saved: enabled && result === 'Success' ? 1 : 0,
+      save_failed: enabled && result === 'Failed' ? 1 : 0,
+      Collection: enabled ? 'Test events only' : 'Off',
+    }),
+  },
+  'reading-firebase-crashlytics-reports': {
+    title: 'Reading Firebase Crashlytics reports',
+    group: 'Firebase releases and monitoring',
+    fields: [
+      {
+        label: 'Affected users',
+        kind: 'range',
+        min: 0,
+        max: 100,
+        initial: 10,
+        step: 1,
+        suffix: '',
+      },
+      {
+        label: 'Crashes per affected user',
+        kind: 'range',
+        min: 1,
+        max: 10,
+        initial: 1,
+        step: 1,
+        suffix: '',
+      },
+    ],
+    run: (users, repeats) => ({
+      Crashes: users * repeats,
+      'Users affected': users,
+      'Crash-free users': ((1000 - users) / 10).toFixed(1) + '%',
+      Repeats: users * (repeats - 1),
+    }),
+  },
 }

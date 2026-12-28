@@ -4,19 +4,30 @@ By [Laabh Gupta](https://laabh-portfolio.netlify.app/)
 
 A practical, illustrated guide to building software with AI. Read a chapter, try a working example, then take a prompt and a verification step back to your project.
 
-**9 chapters** · **284 skills** · **293 interactive examples** · **32 production rules** · **4 walkthroughs**
+**9 chapters** · **323 skills** · **332 interactive examples** · **32 production rules** · **4 walkthroughs**
 
 **[Read online on GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/)** · [Open the Netlify app](https://ai-assisted-development-handbook.netlify.app/)
 
-[Read the Markdown edition](ReadMe%20stuff/README.md) · [Open the production checklist](ReadMe%20stuff/checklists/production-readiness.md) · [Commands and code](ReadMe%20stuff/starters/README.md) · [Run the website](#run-the-website) · [Contribute](#add-to-the-handbook)
+[Table of contents](#table-of-contents) · [New skills](#new-skills) · [Read the Markdown edition](ReadMe%20stuff/README.md) · [Open the production checklist](ReadMe%20stuff/checklists/production-readiness.md) · [Commands and code](ReadMe%20stuff/starters/README.md) · [Run the website](#run-the-website) · [Contribute](#add-to-the-handbook)
 
-![The handbook’s illustrated cover, search bar, and chapter cards](ReadMe%20stuff/assets/website.webp)
+[![Try the image comparison slider. A sailboat on the same lake in daylight and moonlight.](ReadMe%20stuff/assets/comparison.svg)](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/image-comparison-slider)
 
 ## New skills
 
-[Browse the 168 additions](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/new) by chapter or source. Drag the divider on the [Image Comparison Slider](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/image-comparison-slider) to compare an original lake illustration at two times of day. The idea comes from [Le Thanh’s component on 21st.dev](https://21st.dev/@minhxthanh/components/image-comparison-slider).
+[Browse the 207 additions](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/new) by chapter or source. Drag the divider on the [Image Comparison Slider](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/image-comparison-slider) to compare an original lake illustration at two times of day. The idea comes from [Le Thanh’s component on 21st.dev](https://21st.dev/@minhxthanh/components/image-comparison-slider).
 
-The other 167 lessons introduce open-source agent skills from [12 GitHub projects](ReadMe%20stuff/README.md#github-skill-sources). Try [hybrid search](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/hybrid-search), [KPI dashboard design](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/kpi-dashboard-design) or [an on-call handover](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/on-call-shift-handover). Each uses a local exercise and links to the reviewed upstream files and their licence. You can use the examples without installing any skills.
+The other 206 lessons introduce open-source agent skills from [18 GitHub projects](ReadMe%20stuff/README.md#github-skill-sources). Each lesson includes a local exercise, the reviewed source file and its licence. Try these six starting points.
+
+| What you want to do | Try it in the reader |
+| --- | --- |
+| Speed up a page that reads 24 counters | [Group Redis requests](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/redis-connection-reuse-and-pipelining) and measure how many network trips you save. |
+| Test a database change safely | [Add rows to a Neon preview branch](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/neon-database-branches) and compare it with its parent. |
+| Show the newest published articles | [Filter and sort with Prisma](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/filtering-with-prisma-client) and change how many results come back. |
+| Release a feature gradually | [Change a Firebase rollout](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/releasing-features-with-firebase-remote-config) and see when the new toolbar becomes visible. |
+| Fix a basket total that stops updating | [Compare a Svelte derived value with a saved total](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/derived-values-in-svelte) as the basket changes. |
+| Test checkout without a real purchase | [Match Stripe sandbox settings](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/stripe-sandbox-testing) before you try a payment flow. |
+
+You can also try [hybrid search](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/hybrid-search), [KPI dashboard design](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/kpi-dashboard-design) or [an on-call handover](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/on-call-shift-handover).
 
 Paste a 21st.dev component URL or GitHub `SKILL.md` link into the [skill index](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skills) to check for an existing lesson. Contributors can also [check a candidate locally](ReadMe%20stuff/CONTRIBUTING.md#check-for-an-existing-lesson).
 
@@ -24,17 +35,17 @@ Paste a 21st.dev component URL or GitHub `SKILL.md` link into the [skill index](
 
 The reader groups the 21 source guides into eight skill chapters. The ninth chapter is a field checklist for shipping a change. These links open the Markdown sources directly on GitHub.
 
-| Chapter | Inside | Source pages |
-| --- | --- | --- |
-| 01 · UI Design | Choose a visual direction, compare components, and try a message composer or progress display. | [UI design](ReadMe%20stuff/guides/ui-design.md) · [Exercises](ReadMe%20stuff/guides/field-ui-design.md) |
-| 02 · User Experience | Review a workflow, plan recovery from mistakes, and provide keyboard and touch alternatives. | [UX and accessibility](ReadMe%20stuff/guides/ux-design.md) · [Exercises](ReadMe%20stuff/guides/field-ux-design.md) |
-| 03 · Frontend & Motion | Build responsive pages and explore timing, animation, and spatial interaction. | [Frontend](ReadMe%20stuff/guides/frontend.md) · [Motion and 3D](ReadMe%20stuff/guides/motion-and-3d.md) · [Exercises](ReadMe%20stuff/guides/field-frontend.md) |
-| 04 · Backend & APIs | Design a contract, process a request, and check access to each resource. | [Backend](ReadMe%20stuff/guides/backend.md) · [Identity](ReadMe%20stuff/guides/identity.md) · [Exercises](ReadMe%20stuff/guides/field-backend.md) |
-| 05 · Databases & Data | Write queries, model records, and prepare datasets and pipelines. | [Databases](ReadMe%20stuff/guides/databases.md) · [Data engineering](ReadMe%20stuff/guides/data-and-ml.md#data-pipelines) · [Exercises](ReadMe%20stuff/guides/field-databases.md) |
-| 06 · AI & Data Science | Integrate models, retrieve supporting documents, and evaluate predictions. | [AI features](ReadMe%20stuff/guides/ai-features.md) · [Model development](ReadMe%20stuff/guides/data-and-ml.md) · [Exercises](ReadMe%20stuff/guides/field-ai.md) |
-| 07 · Tools & Workflows | Choose a language, brief a coding assistant, and deliver a change with a team. | [Tools](ReadMe%20stuff/guides/developer-tools.md) · [Workflows](ReadMe%20stuff/guides/workflows.md) · [Exercises](ReadMe%20stuff/guides/field-tools.md) |
-| 08 · Testing & Release | Test critical behaviour, package services, and plan a deployment. | [Testing](ReadMe%20stuff/guides/testing.md) · [Cloud and deployment](ReadMe%20stuff/guides/cloud-and-deployment.md) · [Exercises](ReadMe%20stuff/guides/field-deployment.md) |
-| 09 · Production Rules | Check performance, UX, security, scale, and operations. Each rule includes a reason, implementation steps, a prompt, and a way to verify the result. | [Production checklist](ReadMe%20stuff/checklists/production-readiness.md) |
+| Chapter | Count | Inside | Source pages |
+| --- | ---: | --- | --- |
+| 01 · UI Design | 25 skills | Choose a visual direction, compare components, and try a message composer or progress display. | [UI design](ReadMe%20stuff/guides/ui-design.md) · [Exercises](ReadMe%20stuff/guides/field-ui-design.md) |
+| 02 · User Experience | 17 skills | Review a workflow, plan recovery from mistakes, and provide keyboard and touch alternatives. | [UX and accessibility](ReadMe%20stuff/guides/ux-design.md) · [Exercises](ReadMe%20stuff/guides/field-ux-design.md) |
+| 03 · Frontend & Motion | 55 skills | Build responsive pages in React, Vue and Svelte, then explore motion and 3D. | [Frontend](ReadMe%20stuff/guides/frontend.md) · [Motion and 3D](ReadMe%20stuff/guides/motion-and-3d.md) · [Exercises](ReadMe%20stuff/guides/field-frontend.md) |
+| 04 · Backend & APIs | 45 skills | Design an API, check who can read data and plan a test checkout. | [Backend](ReadMe%20stuff/guides/backend.md) · [Identity](ReadMe%20stuff/guides/identity.md) · [Exercises](ReadMe%20stuff/guides/field-backend.md) |
+| 05 · Databases & Data | 38 skills | Write queries, explore Redis, Neon, Prisma and Firestore, and prepare data pipelines. | [Databases](ReadMe%20stuff/guides/databases.md) · [Data engineering](ReadMe%20stuff/guides/data-and-ml.md#data-pipelines) · [Exercises](ReadMe%20stuff/guides/field-databases.md) |
+| 06 · AI & Data Science | 40 skills | Integrate models, retrieve supporting documents, and evaluate predictions. | [AI features](ReadMe%20stuff/guides/ai-features.md) · [Model development](ReadMe%20stuff/guides/data-and-ml.md) · [Exercises](ReadMe%20stuff/guides/field-ai.md) |
+| 07 · Tools & Workflows | 57 skills | Choose a language, brief a coding assistant, and deliver a change with a team. | [Tools](ReadMe%20stuff/guides/developer-tools.md) · [Workflows](ReadMe%20stuff/guides/workflows.md) · [Exercises](ReadMe%20stuff/guides/field-tools.md) |
+| 08 · Testing & Release | 46 skills | Test critical behaviour, package services, try staged rollouts and interpret crash reports. | [Testing](ReadMe%20stuff/guides/testing.md) · [Cloud and deployment](ReadMe%20stuff/guides/cloud-and-deployment.md) · [Exercises](ReadMe%20stuff/guides/field-deployment.md) |
+| 09 · Production Rules | 32 rules | Check performance, UX, security, scale, and operations. Each rule includes a reason, implementation steps, a prompt, and a way to verify the result. | [Production checklist](ReadMe%20stuff/checklists/production-readiness.md) |
 
 ### Practical walkthroughs
 
@@ -45,12 +56,14 @@ The reader groups the 21 source guides into eight skill chapters. The ninth chap
 
 ## Try the examples
 
-[Browse the illustrated gallery](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/examples) in grid or list view. Each of the 284 skills and nine of the production rules has an interactive example.
+[Browse the illustrated gallery](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/examples) in grid or list view. Each of the 323 skills and nine of the production rules has an interactive example.
 
 - **Open a title** to try the example inside the article. Read its plain-language explanation or expand **Technical details** for the terminology.
 - **Try example** in the gallery opens the larger view. **Expand** on an article moves your current example into that view and keeps your work when you return. Switch between full and phone widths on larger screens. **Reset preview** restores the starting state.
-- **Download example** gives you a React project with source, styles and a README. Extract it, open the folder and run `npm install` followed by `npm run dev`. The ZIP contains the version you see in the browser. Use the article’s **Code & prompt** for project-specific integration.
+- **Download example** is optional. The handbook builds one ZIP from its own React source for each preview. Only the example you choose downloads to your device. Each ZIP includes styles, a README and a small project you can run with `npm install` and `npm run dev` after extracting it.
 - **Local simulation** means you can change inputs and see what would happen with sample data. The example makes no real bookings, sends no messages and runs no external services.
+
+The GitHub lessons also include a standalone Node.js sample under **Code**. Running that sample is separate from installing the linked agent skill. The optional installation command is commented out. Read the upstream instructions, scripts and licence before using it.
 
 Try adjusting [a file import](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/progress-ring), switching [a 3D display](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/display-modes), or handling [a double booking](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/fastapi).
 
@@ -96,7 +109,7 @@ npm run build
 npm run preview
 ```
 
-The production build is a static `dist/` folder. Relative assets support a project subdirectory. The preview command serves the build on your machine.
+The production build creates the static `dist/` folder and the downloadable examples from [the preview builder](scripts/preview-projects.mjs). Relative assets support a project subdirectory. The preview command serves the build on your machine. When you open an article, the reader loads the code samples for that section. Articles in the same section share the file. If a file fails to load, the article offers a direct link to the Markdown on GitHub.
 
 Run these checks from the repository root. The browser tests serve the production build at `/ai-assisted-development-handbook/`. They use installed Chrome on Windows if available. For other setups, install Playwright’s browser with `npx playwright install chromium` or set `BROWSER_CHANNEL` to an installed Chrome channel.
 
@@ -118,10 +131,10 @@ The Python examples require Python 3.10 or newer. Their tests use a local cache 
 ## Add to the handbook
 
 1. Follow the [contribution guide](ReadMe%20stuff/CONTRIBUTING.md). The Markdown inside [ReadMe stuff](ReadMe%20stuff/) is the source of the articles. The [content reader](scripts/handbook.mjs) assigns each entry to a chapter at build time.
-2. Give each skill a short plain-language introduction, a concrete explanation, a hands-on example and a way to check it. For a visual example, add an [instruction](src/demos/catalog.js) and register the component in [registry.js](src/demos/registry.js). For a local simulation, add a [case](src/demos/cases/) and [workflow steps](src/flows.js). Check the [download builder](scripts/preview-projects.mjs) includes every file your example needs.
+2. Give each skill a short plain-language introduction, a concrete explanation, a hands-on example and a way to check it. For a visual example, add an [instruction](src/demos/catalog.js) and register the component in [registry.js](src/demos/registry.js). For a GitHub skill, follow [the exercise guide](ReadMe%20stuff/CONTRIBUTING.md#add-a-github-skill-lesson). Other local simulations use a [case](src/demos/cases/) and [workflow steps](src/flows.js). Check the [download builder](scripts/preview-projects.mjs) includes every file your example needs.
 3. Keep production rule IDs stable. Follow the [Redis example](ReadMe%20stuff/checklists/production-readiness.md#perf-01-cache-repeated-reads-with-redis-when-justified) for the field names and headings.
 4. Add a matching entry to [commands and code](ReadMe%20stuff/starters/) using its stable page ID. Each entry needs a setup note, commands, a named file and an integration note. Include recovery steps for production rules and walkthroughs.
-5. Update the source indexes, collection counts, and expected totals in [the content tests](tests/content.test.mjs). Run the checks above before sending a change.
+5. Update the source indexes, collection counts, and expected totals in [the content tests](tests/content.test.mjs) and [the collection checks](tests/field.test.mjs). Run the checks above before sending a change.
 
 ## Credits and licences
 

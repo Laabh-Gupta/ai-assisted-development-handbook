@@ -8,7 +8,7 @@ Pick a title for its setup and original example. The second column opens the sam
 
 Review commands and adapt paths before running them. Some examples are standalone tests. Others need the framework, local assets, services or project files named in their setup. Use isolated data. Keep credentials out of prompts.
 
-The new GitHub lessons pair a standalone Node.js example with an optional [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) command. The command is commented out in the sample. Read the linked skill, scripts and licence before you choose to install anything. The example runs independently.
+The new GitHub lessons pair a standalone Node.js example with an optional [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) command. The command is commented out in the sample. Read the linked skill, scripts and licence before you choose to install anything. The example runs independently. The optional **Download example** button in the web reader packages the interactive React preview. Use **Code** for the standalone sample on the same topic.
 
 ## 01 UI Design
 
@@ -119,6 +119,8 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 | [Page performance budgets](field-frontend.md#page-performance-budgets) | [Open page-performance-budgets.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/page-performance-budgets) |
 | [Search engine visibility](field-frontend.md#search-engine-visibility) | [Open search-engine-visibility.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/search-engine-visibility) |
 | [Browser compatibility review](field-frontend.md#browser-compatibility-review) | [Open browser-compatibility-review.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/browser-compatibility-review) |
+| [Checking a Svelte component](field-frontend.md#checking-a-svelte-component) | [Open checking-a-svelte-component.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/checking-a-svelte-component) |
+| [Derived values in Svelte](field-frontend.md#derived-values-in-svelte) | [Open derived-values-in-svelte.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/derived-values-in-svelte) |
 
 ## 04 Backend & APIs
 
@@ -161,6 +163,14 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 | [Workers CPU profiling](field-backend.md#workers-cpu-profiling) | [Open workers-cpu-profiling.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/workers-cpu-profiling) |
 | [Wrangler environments](field-backend.md#wrangler-environments) | [Open wrangler-environments.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/wrangler-environments) |
 | [Cloudflare email routing](field-backend.md#cloudflare-email-routing) | [Open cloudflare-email-routing.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/cloudflare-email-routing) |
+| [Firebase sign-in state](field-backend.md#firebase-sign-in-state) | [Open firebase-sign-in-state.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/firebase-sign-in-state) |
+| [Firebase server rendering](field-backend.md#firebase-server-rendering) | [Open firebase-server-rendering.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/firebase-server-rendering) |
+| [Signing in with Neon Auth](field-backend.md#signing-in-with-neon-auth) | [Open signing-in-with-neon-auth.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/signing-in-with-neon-auth) |
+| [A first API with Neon Functions](field-backend.md#a-first-api-with-neon-functions) | [Open a-first-api-with-neon-functions.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/a-first-api-with-neon-functions) |
+| [Migrating a Firebase extension](field-backend.md#migrating-a-firebase-extension) | [Open migrating-a-firebase-extension.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/migrating-a-firebase-extension) |
+| [Stripe Dashboard extensions](field-backend.md#stripe-dashboard-extensions) | [Open stripe-dashboard-extensions.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/stripe-dashboard-extensions) |
+| [Stripe sandbox testing](field-backend.md#stripe-sandbox-testing) | [Open stripe-sandbox-testing.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/stripe-sandbox-testing) |
+| [Planning a Stripe checkout](field-backend.md#planning-a-stripe-checkout) | [Open planning-a-stripe-checkout.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/planning-a-stripe-checkout) |
 
 ## 05 Databases & Data
 
@@ -189,6 +199,21 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 | [dbt data transformations](field-databases.md#dbt-data-transformations) | [Open dbt-data-transformations.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/dbt-data-transformations) |
 | [Data quality checks](field-databases.md#data-quality-checks) | [Open data-quality-checks.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/data-quality-checks) |
 | [Spark partition tuning](field-databases.md#spark-partition-tuning) | [Open spark-partition-tuning.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/spark-partition-tuning) |
+| [Choosing a Redis data type](field-databases.md#choosing-a-redis-data-type) | [Open choosing-a-redis-data-type.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/choosing-a-redis-data-type) |
+| [Redis connection reuse and pipelining](field-databases.md#redis-connection-reuse-and-pipelining) | [Open redis-connection-reuse-and-pipelining.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/redis-connection-reuse-and-pipelining) |
+| [Redis Cluster key placement](field-databases.md#redis-cluster-key-placement) | [Open redis-cluster-key-placement.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/redis-cluster-key-placement) |
+| [Redis Search field types](field-databases.md#redis-search-field-types) | [Open redis-search-field-types.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/redis-search-field-types) |
+| [Monitoring Redis health](field-databases.md#monitoring-redis-health) | [Open monitoring-redis-health.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/monitoring-redis-health) |
+| [Neon database branches](field-databases.md#neon-database-branches) | [Open neon-database-branches.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/neon-database-branches) |
+| [Branched object storage](field-databases.md#branched-object-storage) | [Open branched-object-storage.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/branched-object-storage) |
+| [Live SQL query updates](field-databases.md#live-sql-query-updates) | [Open live-sql-query-updates.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/live-sql-query-updates) |
+| [Setting up Prisma ORM](field-databases.md#setting-up-prisma-orm) | [Open setting-up-prisma-orm.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/setting-up-prisma-orm) |
+| [Connecting to Prisma Postgres](field-databases.md#connecting-to-prisma-postgres) | [Open connecting-to-prisma-postgres.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/connecting-to-prisma-postgres) |
+| [Prisma CLI workflow](field-databases.md#prisma-cli-workflow) | [Open prisma-cli-workflow.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/prisma-cli-workflow) |
+| [Filtering with Prisma Client](field-databases.md#filtering-with-prisma-client) | [Open filtering-with-prisma-client.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/filtering-with-prisma-client) |
+| [Modelling Cloud Firestore documents](field-databases.md#modelling-cloud-firestore-documents) | [Open modelling-cloud-firestore-documents.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/modelling-cloud-firestore-documents) |
+| [Cloud Firestore access rules](field-databases.md#cloud-firestore-access-rules) | [Open cloud-firestore-access-rules.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/cloud-firestore-access-rules) |
+| [Firebase SQL Connect operations](field-databases.md#firebase-sql-connect-operations) | [Open firebase-sql-connect-operations.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/firebase-sql-connect-operations) |
 
 ## 06 AI & Data Science
 
@@ -227,6 +252,13 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 | [TypeScript MCP tools](field-ai.md#typescript-mcp-tools) | [Open typescript-mcp-tools.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/typescript-mcp-tools) |
 | [Stateful Cloudflare agents](field-ai.md#stateful-cloudflare-agents) | [Open stateful-cloudflare-agents.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/stateful-cloudflare-agents) |
 | [Authoring an agent skill](field-ai.md#authoring-an-agent-skill) | [Open authoring-an-agent-skill.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/authoring-an-agent-skill) |
+| [Redis agent memory](field-ai.md#redis-agent-memory) | [Open redis-agent-memory.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/redis-agent-memory) |
+| [Redis agent playbooks](field-ai.md#redis-agent-playbooks) | [Open redis-agent-playbooks.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/redis-agent-playbooks) |
+| [Routing a message by intent](field-ai.md#routing-a-message-by-intent) | [Open routing-a-message-by-intent.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/routing-a-message-by-intent) |
+| [MCP tool access through a gateway](field-ai.md#mcp-tool-access-through-a-gateway) | [Open mcp-tool-access-through-a-gateway.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/mcp-tool-access-through-a-gateway) |
+| [Semantic caching with Redis](field-ai.md#semantic-caching-with-redis) | [Open semantic-caching-with-redis.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/semantic-caching-with-redis) |
+| [Choosing an AI gateway route](field-ai.md#choosing-an-ai-gateway-route) | [Open choosing-an-ai-gateway-route.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/choosing-an-ai-gateway-route) |
+| [Firebase AI Logic responses](field-ai.md#firebase-ai-logic-responses) | [Open firebase-ai-logic-responses.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/firebase-ai-logic-responses) |
 
 ## 07 Tools & Workflows
 
@@ -287,6 +319,8 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 | [Profiling Python performance](field-tools.md#profiling-python-performance) | [Open profiling-python-performance.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/profiling-python-performance) |
 | [Reliable Bash scripts](field-tools.md#reliable-bash-scripts) | [Open reliable-bash-scripts.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/reliable-bash-scripts) |
 | [ShellCheck configuration](field-tools.md#shellcheck-configuration) | [Open shellcheck-configuration.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/shellcheck-configuration) |
+| [Finding Redis documentation with MCP](field-tools.md#finding-redis-documentation-with-mcp) | [Open finding-redis-documentation-with-mcp.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/finding-redis-documentation-with-mcp) |
+| [Adding Swift packages in Xcode](field-tools.md#adding-swift-packages-in-xcode) | [Open adding-swift-packages-in-xcode.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/adding-swift-packages-in-xcode) |
 
 ## 08 Testing & Release
 
@@ -333,6 +367,11 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 | [Incident response runbooks](field-deployment.md#incident-response-runbooks) | [Open incident-response-runbooks.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/incident-response-runbooks) |
 | [On-call shift handover](field-deployment.md#on-call-shift-handover) | [Open on-call-shift-handover.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/on-call-shift-handover) |
 | [Blameless postmortems](field-deployment.md#blameless-postmortems) | [Open blameless-postmortems.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/blameless-postmortems) |
+| [Static sites on Firebase Hosting](field-deployment.md#static-sites-on-firebase-hosting) | [Open static-sites-on-firebase-hosting.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/static-sites-on-firebase-hosting) |
+| [Firebase App Hosting for server rendering](field-deployment.md#firebase-app-hosting-for-server-rendering) | [Open firebase-app-hosting-for-server-rendering.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/firebase-app-hosting-for-server-rendering) |
+| [Releasing features with Firebase Remote Config](field-deployment.md#releasing-features-with-firebase-remote-config) | [Open releasing-features-with-firebase-remote-config.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/releasing-features-with-firebase-remote-config) |
+| [Analytics events in Firebase](field-deployment.md#analytics-events-in-firebase) | [Open analytics-events-in-firebase.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/analytics-events-in-firebase) |
+| [Reading Firebase Crashlytics reports](field-deployment.md#reading-firebase-crashlytics-reports) | [Open reading-firebase-crashlytics-reports.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/reading-firebase-crashlytics-reports) |
 
 ## 09 Production Rules
 
