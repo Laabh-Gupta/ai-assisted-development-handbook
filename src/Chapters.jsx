@@ -17,6 +17,7 @@ import {
   pageURL,
   count,
   firstLine,
+  findPages,
   number,
   items,
   recipes,
@@ -64,7 +65,7 @@ function ViewSwitch({ grid, setGrid }) {
   )
 }
 
-function Entry({ item, index, showGroup = false, grid = false, eager = false }) {
+function Entry({ item, snippet, index, showGroup = false, grid = false, eager = false }) {
   const { read } = useReader()
   const done = read.includes(item.id)
   const label = item.code || (item.chapter ? number(index) : '')
@@ -89,7 +90,7 @@ function Entry({ item, index, showGroup = false, grid = false, eager = false }) 
             {item.title}
             {done && <Check className="checkmark" aria-label="Read" size={18} />}
           </h3>
-          <p>{firstLine(item.description)}</p>
+          <p>{snippet || firstLine(item.description)}</p>
         </div>
       </a>
       <div className="entry-tools">
@@ -103,11 +104,11 @@ function Entry({ item, index, showGroup = false, grid = false, eager = false }) 
 function FilterBar({ query, change, placeholder, children }) {
   return (
     <div className="filter-bar">
-      <label className="filter-input">
+      <div className="filter-input">
         <Search size={17} />
         <input
           aria-label={placeholder}
-          placeholder={placeholder}
+          placeholder={placeholder.replace('…', ' or describe it…')}
           value={query}
           onChange={(e) => change(e.target.value)}
         />
@@ -116,27 +117,57 @@ function FilterBar({ query, change, placeholder, children }) {
             <X size={15} />
           </IconButton>
         )}
-      </label>
+      </div>
       {children}
     </div>
   )
 }
-const matches = (item, q) =>
-  [
-    item.title,
-    item.code,
-    item.description,
-    item.technical,
-    item.explanation,
-    item.type,
-    item.group,
-    item.example,
-    item.why,
-  ]
-    .filter(Boolean)
-    .join(' ')
-    .toLowerCase()
-    .includes(q.trim().toLowerCase())
+function SearchNotice({ query, total, noun, showCount = true }) {
+  const { openSearch } = useReader()
+  return (
+    <div className="scoped-search">
+      {showCount && <span role="status">{count(total, noun)}</span>}
+      <button type="button" onClick={() => openSearch(query)}>
+        Search whole handbook <ArrowRight size={15} aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
+
+// Map preserves ranking and keeps the matched sentence with the correct page.
+function rankedItems(ids, query) {
+  const ranked = new Map()
+  const related = []
+  if (query.trim()) {
+    for (const result of findPages(query, { ids: new Set(ids) })) {
+      if (result.related) related.push(result)
+      else ranked.set(result.id, result.snippet)
+    }
+  }
+  return { ranked, related }
+}
+
+function RelatedResults({ results }) {
+  if (!results.length) return null
+  return (
+    <section className="search-related" aria-label="Related topics">
+      <h2 className="mono">Related topics</h2>
+      <div>
+        {results.map(({ id, url, detail, title, snippet }) => (
+          <a key={id} href={url} className="reading-link">
+            <span>
+              <small className="mono">{detail}</small>
+              {title}
+              <span className="related-description">{snippet}</span>
+            </span>
+            <ChevronRight size={17} aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export function Chapter({ chapter: ch }) {
   const { read } = useReader()
   const rules = ch.id === 'production'
@@ -160,22 +191,31 @@ export function Chapter({ chapter: ch }) {
     setQuery('')
     setMode('all')
   }
-  const groups = ch.groups
+  const sections = ch.groups
     .filter((g) => selected === 'all' || selected === g.title)
     .map((g) => ({
       ...g,
       ids: g.ids.filter(
         (id) =>
-          matches(byId[id], query) &&
-          (mode === 'all' ||
-            (mode === 'demo' && demos[id]) ||
-            (mode === 'interactive' && !simulations.has(id)) ||
-            (mode === 'simulation' && simulations.has(id)) ||
-            (mode === 'unread' && !read.includes(id)) ||
-            byId[id].type === mode),
+          mode === 'all' ||
+          (mode === 'demo' && demos[id]) ||
+          (mode === 'interactive' && !simulations.has(id)) ||
+          (mode === 'simulation' && simulations.has(id)) ||
+          (mode === 'unread' && !read.includes(id)) ||
+          byId[id].type === mode,
       ),
     }))
     .filter((g) => g.ids.length)
+  const searching = Boolean(query.trim())
+  const { ranked, related } = rankedItems(
+    sections.flatMap((g) => g.ids),
+    query,
+  )
+  const groups = searching
+    ? ranked.size
+      ? [{ title: 'matches', ids: [...ranked.keys()] }]
+      : []
+    : sections
   const next = chapters[Number(ch.number)]
   return (
     <div className="container chapter-page" data-ink={ch.id}>
@@ -280,14 +320,20 @@ export function Chapter({ chapter: ch }) {
             </select>
             {!rules && <ViewSwitch grid={grid} setGrid={setGrid} />}
           </FilterBar>
+          {searching && (
+            <SearchNotice query={query} total={ranked.size} noun={rules ? 'rule' : 'skill'} />
+          )}
           {groups.map((g, groupIndex) => (
-            <section className="entry-group" key={g.title}>
-              <h2>{g.label}</h2>
+            <section className={searching ? 'ranked-entries' : 'entry-group'} key={g.title}>
+              <h2 className={searching ? 'visually-hidden' : undefined}>
+                {g.label || 'Search results'}
+              </h2>
               <div className={grid ? 'example-grid' : undefined}>
                 {g.ids.map((id, i) => (
                   <Entry
                     key={id}
                     item={byId[id]}
+                    snippet={ranked.get(id)}
                     index={ch.ids.indexOf(id) + 1}
                     grid={grid}
                     eager={groupIndex === 0 && i < 4}
@@ -296,6 +342,7 @@ export function Chapter({ chapter: ch }) {
               </div>
             </section>
           ))}
+          <RelatedResults results={related} />
           {!groups.length && (
             <Blank onReset={clear} heading="No matching entries">
               Try a different section or remove a filter.
@@ -341,10 +388,12 @@ export function Collection({ kind }) {
   const [group, setGroup] = useFilter('group', 'all')
   const all = bookmarks ? saved.map((id) => byId[id]) : index ? skills : examples
   const available = chapters.filter((ch) => all.some((item) => item.chapter === ch.id))
-  const shown = all.filter(
-    (item) =>
-      matches(item, query) && (group === 'all' || (item.chapter || 'walkthroughs') === group),
+  const scoped = all.filter((item) => group === 'all' || (item.chapter || 'walkthroughs') === group)
+  const { ranked, related } = rankedItems(
+    scoped.map((item) => item.id),
+    query,
   )
+  const shown = query.trim() ? [...ranked.keys()].map((id) => byId[id]) : scoped
   const title = bookmarks ? 'Bookmarks' : index ? 'Skill index' : 'Interactive examples'
   return (
     <div className={'container collection' + (grid ? ' illustrated' : '')}>
@@ -388,14 +437,25 @@ export function Collection({ kind }) {
             </select>
             {!bookmarks && <ViewSwitch grid={grid} setGrid={setGrid} />}
           </FilterBar>
-          <h2 className="collection-count" role="status">
-            {count(shown.length, bookmarks ? 'bookmark' : index ? 'skill' : 'example')}
-          </h2>
+          <div className="collection-count">
+            <h2 role="status">
+              {count(shown.length, bookmarks ? 'bookmark' : index ? 'skill' : 'example')}
+            </h2>
+            {query.trim() && <SearchNotice query={query} showCount={false} />}
+          </div>
           <div className={grid ? 'example-grid' : undefined}>
             {shown.map((item, i) => (
-              <Entry key={item.id} item={item} showGroup grid={grid} eager={i < 6} />
+              <Entry
+                key={item.id}
+                item={item}
+                snippet={ranked.get(item.id)}
+                showGroup
+                grid={grid}
+                eager={i < 6}
+              />
             ))}
           </div>
+          <RelatedResults results={related} />
           {!shown.length && (
             <Blank
               heading="No matches"

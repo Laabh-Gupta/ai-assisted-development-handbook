@@ -67,7 +67,9 @@ npm run dev
 Open the local URL printed by Vite. The app runs entirely in the browser. It needs no backend, API keys, or cloud account.
 
 - **Change reading mode** using the header button. New readers start in dark mode. Cycle through light, paper and dark. The browser remembers your choice.
-- **Find a page** with `/`, `Ctrl K` or `⌘ K`. Move through the results with the arrow keys and open a page with Enter.
+- **Find a page** with `/`, `Ctrl K` or `⌘ K`. Describe the problem in your own words, such as “stop charging a customer twice” or “cards that glow under the mouse”. You can also enter a name or a rule code like `SEC 5`.
+- **Narrow the results** to skills, rules or walkthroughs. Use the arrow keys and Enter to open a match. Related topics appear below close matches. From a chapter or collection, **Search whole handbook** keeps your question and widens the search.
+- **Search runs in your browser.** It uses the handbook text, everyday descriptions and spelling matches. Your questions stay on your device.
 - **Press Escape** to leave a full-size example and return to the page.
 - **Save your place** with bookmarks and “Mark as read”. The browser stores your progress, last page, and display preferences locally.
 - **Share a page** with “Copy link”. The router uses fragments, so a shared page can open directly on a static host.

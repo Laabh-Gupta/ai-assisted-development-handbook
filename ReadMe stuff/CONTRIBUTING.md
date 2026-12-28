@@ -67,6 +67,12 @@ Every skill, rule and walkthrough has an entry in [starters](starters/README.md)
 - Write **Apply** for the project-specific decisions. Include **Recovery** for rules and walkthroughs. Keep each prose field on one line.
 - Add both links to the [starter index](starters/README.md). The reader combines these fields with the original guide or checklist when building the prompt. Test copying from each tab and check that the prompt can stand alone.
 
+## Help readers find a page
+
+For a new page, add at least two short, plain-language examples of what a reader might want to do. Use the page ID in [skill descriptions](../src/search/skillTasks.js) or [rule and walkthrough descriptions](../src/search/ruleTasks.js). Each sentence can appear under a search result. For example, someone looking for idempotency might ask how to stop a customer being charged twice.
+
+Link closely related pages in [related topics](../src/search/nearby.js) where helpful. Run `node --test tests/search.test.mjs` and try a question phrased differently from your examples. When fixing a missed result, add the question to the test.
+
 ## Review before sending a pull request
 
 - [ ] I opened the changed Markdown in a preview and followed the contents links, source links and image paths.

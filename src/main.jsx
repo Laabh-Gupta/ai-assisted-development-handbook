@@ -2,7 +2,8 @@ import { StrictMode, Suspense, lazy, useLayoutEffect, useRef, useState } from 'r
 import { createRoot } from 'react-dom/client'
 import { resolvePage, bookName } from './book'
 import { ReaderContext, Blank, useStored } from './shared'
-import { Header, SearchBox } from './Header'
+import { Header } from './Header'
+import SearchBox from './SearchBox'
 import { Home, Footer } from './Home'
 import { Chapter, Collection } from './Chapters'
 import { Article } from './Article'
@@ -50,7 +51,7 @@ function App() {
   const [read, setRead, canRead] = useStored('read', [])
   const [saved, setSaved, canSave] = useStored('bookmarks', [])
   const [last, setLast] = useStored('last', '')
-  const [search, setSearch] = useState(false)
+  const [search, setSearch] = useState(null)
   const [demo, openDemo] = useState(null)
   const positions = useRef(new Map())
   const previous = useRef(route)
@@ -72,7 +73,7 @@ function App() {
     history.scrollRestoration = 'manual'
     const navigate = () => {
       positions.current.set(previous.current, window.scrollY)
-      setSearch(false)
+      setSearch(null)
       closeDemo()
       setRoute(location.hash)
     }
@@ -84,7 +85,7 @@ function App() {
         ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')
       ) {
         e.preventDefault()
-        setSearch(true)
+        setSearch('')
       }
     }
     window.addEventListener('hashchange', navigate)
@@ -114,7 +115,9 @@ function App() {
     }
   }, [route, page.item, page.kind, page.title])
   return (
-    <ReaderContext.Provider value={{ read, setRead, saved, setSaved, last, openDemo }}>
+    <ReaderContext.Provider
+      value={{ read, setRead, saved, setSaved, last, openDemo, openSearch: setSearch }}
+    >
       <a
         className="skip"
         href="#main"
@@ -125,7 +128,7 @@ function App() {
       >
         Skip to content
       </a>
-      <Header page={page} theme={theme} setTheme={chooseTheme} openSearch={() => setSearch(true)} />
+      <Header page={page} theme={theme} setTheme={chooseTheme} openSearch={() => setSearch('')} />
       {(!canRead || !canSave) && (
         <p className="container" role="status">
           Storage is unavailable. Bookmarks and progress will last until you reload.
@@ -137,7 +140,7 @@ function App() {
         </Suspense>
       </main>
       <Footer />
-      {search && <SearchBox close={() => setSearch(false)} />}
+      {search !== null && <SearchBox initialQuery={search} close={() => setSearch(null)} />}
       {demo && <Preview item={demo} close={closeDemo} />}
     </ReaderContext.Provider>
   )

@@ -1,20 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
-import {
-  Search,
-  Sun,
-  Moon,
-  BookOpen,
-  Bookmark,
-  ArrowRight,
-  Menu,
-  ChevronRight,
-  X,
-  ArrowUp,
-  ArrowDown,
-  CornerDownLeft,
-} from 'lucide-react'
+import { useState } from 'react'
+import { Search, Sun, Moon, BookOpen, Bookmark, Menu, ChevronRight } from 'lucide-react'
 import { Dialog, IconButton, CloseButton } from './shared'
-import { findPages, chapterURL, repoURL } from './book'
+import { chapterURL, repoURL } from './book'
 
 function GitHubIcon() {
   return (
@@ -120,96 +107,5 @@ export function Header({ page, theme, setTheme, openSearch }) {
         </Dialog>
       )}
     </header>
-  )
-}
-export function SearchBox({ close }) {
-  const [query, setQuery] = useState('')
-  const [index, setIndex] = useState(0)
-  const list = useRef(null)
-  const input = useRef(null)
-  const results = findPages(query)
-  useEffect(() => {
-    list.current.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' })
-  }, [index, query])
-  function handleKey(e) {
-    if (e.isComposing || !results.length) return
-    if (e.key === 'Enter') {
-      e.preventDefault()
-      location.hash = results[index].url
-      close()
-    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault()
-      setIndex((i) => (i + (e.key === 'ArrowUp' ? -1 : 1) + results.length) % results.length)
-    }
-  }
-  const change = (value) => {
-    setQuery(value)
-    setIndex(0)
-  }
-  return (
-    <Dialog label="Search the handbook" close={close} className="search-modal">
-      <div className="search-line">
-        <Search size={21} />
-        <input
-          type="text"
-          data-initial
-          value={query}
-          onChange={(e) => change(e.target.value)}
-          onKeyDown={handleKey}
-          ref={input}
-          role="combobox"
-          aria-expanded="true"
-          aria-label="Search chapters, skills and rules"
-          autoComplete="off"
-          aria-autocomplete="list"
-          aria-controls="matches"
-          aria-activedescendant={results.length ? 'match-' + index : undefined}
-          placeholder="Search chapters, skills, and rules…"
-        />
-        {query && (
-          <IconButton
-            label="Clear search"
-            onClick={() => {
-              change('')
-              input.current.focus()
-            }}
-          >
-            <X size={17} />
-          </IconButton>
-        )}
-        <button className="esc" onClick={close} aria-label="Close search">
-          Esc
-        </button>
-      </div>
-      <p className="mono result-summary" role="status">
-        {query.trim() ? results.length + ' results' : 'Browse chapters'}
-      </p>
-      <div id="matches" role="listbox" aria-label="Search results" ref={list}>
-        {results.map((result, i) => (
-          <a
-            key={result.url}
-            tabIndex={-1}
-            href={result.url}
-            id={'match-' + i}
-            role="option"
-            onClick={close}
-            aria-selected={i === index}
-          >
-            <span>
-              {result.title}
-              <small>{result.detail}</small>
-            </span>
-            <ArrowRight size={17} />
-          </a>
-        ))}
-      </div>
-      {!results.length && (
-        <p className="nothing-found">Try a shorter term, such as “cache” or “tabs”.</p>
-      )}
-      <div className="search-tips">
-        <ArrowUp size={13} />
-        <ArrowDown size={13} /> Navigate <CornerDownLeft size={14} /> Open page
-      </div>
-    </Dialog>
   )
 }
