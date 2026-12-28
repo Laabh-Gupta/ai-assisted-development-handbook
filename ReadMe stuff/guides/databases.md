@@ -21,7 +21,11 @@ Begin with the records that must stay correct when two writers act at the same t
 
 ### SQL
 
-**Database language** · SQL describes data selection and changes in relational databases. Define the grain of a result before joining tables so a one-to-many join does not silently multiply counts.
+**Database language** · Ask a database a precise question about the information it holds.
+
+**How it works** · Suppose you want yesterday’s sales. Pick the right orders, add up the items in each and then combine the totals. If an order has two payments, joining every payment to every item can count the same sale twice. Compare both results on a few orders you can add up by hand.
+
+**Technical detail** · SQL describes data selection and changes in relational databases. Define the grain of a result before joining tables so a one-to-many join does not silently multiply counts.
 
 **Example** · For a daily sales report, total line items per order before joining them to payment records. Bind date-range values through the database driver.
 
@@ -33,7 +37,11 @@ Begin with the records that must stay correct when two writers act at the same t
 
 ### PostgreSQL
 
-**Relational database** · PostgreSQL supports transactions, constraints and indexes. Put shared invariants in the database when multiple clients might write the same records concurrently.
+**Relational database** · Keep related records in tables and give the database rules that must hold even when people act at the same time.
+
+**How it works** · Two people can try to book the same seat a moment apart. A rule in the database can allow only one booking for a seat at a given show. One person gets the seat and the other gets a clear message asking them to choose another.
+
+**Technical detail** · PostgreSQL supports transactions, constraints and indexes. Put shared invariants in the database when multiple clients might write the same records concurrently.
 
 **Example** · Reserve one numbered seat per performance using a unique constraint on performance and seat. Return a clear conflict if another buyer reserves it first.
 
@@ -43,7 +51,11 @@ Begin with the records that must stay correct when two writers act at the same t
 
 ### Supabase
 
-**Backend platform** · Supabase provides PostgreSQL alongside services such as authentication and storage. Row-level security policies can restrict the rows available through client-facing database access.
+**Backend platform** · Give an app a hosted database, sign-in and storage with rules about the records each person can see.
+
+**How it works** · A shared expenses app might keep purchases for many households in one table. A rule can check whether you belong to the household on each row. Switch between two members and a guest, then compare which purchases each can see and which ones they can change.
+
+**Technical detail** · Supabase provides PostgreSQL alongside services such as authentication and storage. Row-level security policies can restrict the rows available through client-facing database access.
 
 **Example** · A shared expenses app lets people read purchases for households they belong to. Derive access from membership and apply policies to reads and writes.
 
@@ -53,7 +65,11 @@ Begin with the records that must stay correct when two writers act at the same t
 
 ### MySQL
 
-**Relational database** · MySQL is a relational database commonly used for transactional web applications. Use indexes that match frequent filters and sort orders, then check them against realistic data.
+**Relational database** · Organise information in linked tables and find the right records quickly as a collection grows.
+
+**How it works** · To show one shopper their latest orders, a store could look through every receipt. An index works like a sorted list pointing to the right receipts. Putting the customer and date together can save work. Compare how many rows the database examines before and after the change.
+
+**Technical detail** · MySQL is a relational database commonly used for transactional web applications. Use indexes that match frequent filters and sort orders, then check them against realistic data.
 
 **Example** · A shop lists one customer’s orders newest first. Evaluate an index that starts with customer ID and then the ordering columns.
 
@@ -63,7 +79,11 @@ Begin with the records that must stay correct when two writers act at the same t
 
 ### MongoDB
 
-**Document database** · MongoDB stores documents whose structure can follow the application’s access patterns. Embed small related values read together and consider references for unbounded collections or independently changing data.
+**Document database** · Store related details together in a record called a document.
+
+**How it works** · A delivered order needs the address that was used at checkout, even if the customer moves. Keeping a copy in the order preserves that history. A tracking log can grow for a long time, so store its entries separately and link each one to the order.
+
+**Technical detail** · MongoDB stores documents whose structure can follow the application’s access patterns. Embed small related values read together and consider references for unbounded collections or independently changing data.
 
 **Example** · Store an order with a snapshot of its delivery address. Keep the growing delivery event history in a separate collection keyed by order ID.
 

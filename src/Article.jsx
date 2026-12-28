@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react'
-import { ArrowLeft, ArrowRight, Check, ChevronRight, FileCode2, MousePointer2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronRight, FileCode2 } from 'lucide-react'
 import { chapterURL, number, byId, pageURL, chapters, items } from './book'
 import {
   Inline,
   Crumbs,
-  DemoButton,
   CopyButton,
   Save,
   Prompt,
@@ -13,9 +12,9 @@ import {
   ReadingLink,
   useReader,
 } from './shared'
-import { demos } from './demos/catalog'
+import { demos, caseHints } from './demos/catalog'
 import { flows } from './flows'
-import ChapterArt from './ChapterArt'
+import Preview from './Preview'
 
 function ChapterNav({ item, chapter }) {
   const { read } = useReader()
@@ -77,29 +76,24 @@ export function ArticleHeader({ item, eyebrow }) {
     </>
   )
 }
-function TryExample({ item }) {
-  return (
-    <div className="try-box">
-      <div>
-        <span className="mono">
-          <MousePointer2 size={14} />
-          Interactive example
-        </span>
-        <p>{demos[item.id]}</p>
-        <DemoButton item={item} primary />
-      </div>
-      <ChapterArt id={item.chapter} />
-    </div>
-  )
-}
 function Skill({ item }) {
-  const flow = flows[item.id]
+  const flow = !caseHints[item.id] && flows[item.id]
   return (
     <>
       <p className="lead">
         <Inline>{item.description}</Inline>
       </p>
-      {demos[item.id] && <TryExample item={item} />}
+      {demos[item.id] && <Preview item={item} />}
+      <h2>How it works</h2>
+      <p>
+        <Inline>{item.explanation}</Inline>
+      </p>
+      <details className="technical-detail">
+        <summary>Technical details</summary>
+        <p>
+          <Inline>{item.technical}</Inline>
+        </p>
+      </details>
       <h2>In practice</h2>
       <p>
         <Inline>{item.example}</Inline>
@@ -134,6 +128,7 @@ function Rule({ item }) {
       <p>
         <Inline>{item.why}</Inline>
       </p>
+      {demos[item.id] && <Preview item={item} />}
       <h2>How to implement</h2>
       <ol className="steps">
         {item.steps.map((s) => (
@@ -147,7 +142,6 @@ function Rule({ item }) {
       <p>
         <Inline>{item.example}</Inline>
       </p>
-      {demos[item.id] && <TryExample item={item} />}
       {item.recipe && <ReadingLink item={byId[item.recipe]} />}
       <h2>How to verify</h2>
       <p>

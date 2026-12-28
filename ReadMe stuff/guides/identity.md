@@ -23,7 +23,11 @@ For review criteria, use the [OWASP authentication](https://cheatsheetseries.owa
 
 ### Better Auth
 
-**Authentication framework** · Better Auth provides authentication and session handling for TypeScript applications. An authenticated session identifies a caller. The application still decides which resources the caller may access.
+**Authentication framework** · Let people sign in and keep track of who is using the app as they move between pages.
+
+**How it works** · After sign-in the app can recognise the visitor through a session, a temporary record of their visit. Opening a private notebook still needs another check. Is that person a member of this notebook? Sign out and the next request should ask them to sign in again.
+
+**Technical detail** · Better Auth provides authentication and session handling for TypeScript applications. An authenticated session identifies a caller. The application still decides which resources the caller may access.
 
 **Example** · After sign-in, a shared notebook looks up the current session on the server and checks notebook membership before returning private notes.
 
@@ -33,7 +37,11 @@ For review criteria, use the [OWASP authentication](https://cheatsheetseries.owa
 
 ### Spring Security
 
-**Java security framework** · Spring Security supports authentication and access decisions at the request and method levels. Define both broad permissions and the resource-specific rules needed by the domain.
+**Java security framework** · Set rules in a Java app for who can open a page or carry out a particular action.
+
+**How it works** · A writer can read a draft while an editor can approve it. Even an editor may work for only one publication. Check both the person’s role and the publication that owns the draft before saving changes. Keep the rule in the service so it applies however the request arrives.
+
+**Technical detail** · Spring Security supports authentication and access decisions at the request and method levels. Define both broad permissions and the resource-specific rules needed by the domain.
 
 **Example** · An editor may update posts belonging to their publication. Require the editing permission and check publication membership before saving.
 
@@ -45,7 +53,11 @@ For review criteria, use the [OWASP authentication](https://cheatsheetseries.owa
 
 ### JWT
 
-**Token format** · JSON Web Tokens carry claims between systems. For signed tokens, use a maintained verifier with an explicit algorithm policy, trusted keys and the expected issuer, audience and validity window. Signed claims may be readable.
+**Token format** · Pass a signed set of statements between services so the receiving app can check who issued it and who it was meant for.
+
+**How it works** · Think of an event pass with a venue, an organiser and an expiry time. A trusted verifier checks the signature and those details. Your app still decides which reports this person may open. A signature alone leaves the contents readable, so private information needs separate protection.
+
+**Technical detail** · JSON Web Tokens carry claims between systems. For signed tokens, use a maintained verifier with an explicit algorithm policy, trusted keys and the expected issuer, audience and validity window. Signed claims may be readable.
 
 **Example** · A reporting API accepts an access token intended for that API. After verification, it checks whether the subject may read the requested report.
 

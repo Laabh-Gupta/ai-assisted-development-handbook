@@ -1,0 +1,208 @@
+.case-study {
+  width: min(100%, 1050px);
+  background: var(--sheet);
+  border-radius: 17px;
+  box-shadow:
+    0 15px 35px #10132710,
+    0 1px 0 #0001;
+  border: 1px solid var(--line);
+  overflow: clip;
+}
+.case-path {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 16px clamp(14px, 2.8cqi, 32px);
+  gap: 16px;
+  font-size: 0.86rem;
+  font-weight: 520;
+  color: var(--body);
+  border-bottom: 1px solid var(--line);
+}
+.case-path > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.case-path svg {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.step-digit {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--ink) 10%, var(--sheet));
+  color: var(--ink);
+  font: 500 0.78rem/1 var(--mono);
+}
+.case-work {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+}
+.case-controls,
+.case-result {
+  min-width: 0;
+  padding: clamp(22px, 3.2cqi, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.case-controls h3 {
+  font: 630 clamp(1.24rem, 2.45cqi, 1.8rem) / 1.2 var(--sans);
+  letter-spacing: -0.04em;
+}
+.case-select {
+  display: grid;
+  gap: 7px;
+}
+.case-select > span {
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+.case-select .switcher {
+  width: 100%;
+  background: var(--soft);
+  border-color: var(--line);
+}
+.case-select .switcher button {
+  padding-inline: 9px;
+}
+.case-select .switcher button[aria-pressed='true'] {
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 1px 6px #10131c22;
+}
+.case-controls .slider b {
+  font: 500 0.86rem var(--mono);
+  color: var(--ink);
+}
+.case-controls .slider input,
+.case-controls .toggle input {
+  accent-color: var(--ink);
+}
+.case-controls .toggle {
+  align-items: flex-start;
+}
+.case-controls .toggle input {
+  margin-block-start: 2px;
+}
+.case-result {
+  background: color-mix(in srgb, var(--ink) 5%, var(--sheet));
+  border-left: 1px solid var(--line);
+  gap: 14px;
+}
+.case-caption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--success);
+}
+.case-result.held {
+  background: color-mix(in srgb, var(--error) 4%, var(--sheet));
+}
+.case-result.held .case-caption {
+  color: var(--error);
+}
+.case-result strong {
+  display: block;
+  font-size: clamp(1.14rem, 2.3cqi, 1.64rem);
+  letter-spacing: -0.042em;
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+.case-result p {
+  margin-top: 7px;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--body);
+}
+.case-result dl {
+  margin: 0;
+}
+.case-result dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line-dark);
+}
+.case-result dt {
+  color: var(--body);
+  font-size: 0.84rem;
+}
+.case-result dd {
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  max-width: 65%;
+}
+.case-result code {
+  white-space: pre-wrap;
+  background: var(--sheet);
+  font-size: 0.8rem;
+}
+.case-bars {
+  display: grid;
+  gap: 8px;
+}
+.case-bars > div {
+  display: grid;
+  grid-template-columns: 30% 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+}
+.case-bars div div {
+  height: 9px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.case-bars i {
+  border-radius: 2px;
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.24s;
+}
+.case-bars span:last-child {
+  text-align: right;
+}
+@container screen (max-width: 665px) {
+  .case-work {
+    grid-template-columns: 1fr;
+  }
+  .case-controls,
+  .case-result {
+    padding: 18px;
+    gap: 14px;
+  }
+  .case-result {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .case-path {
+    padding: 12px 16px;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    font-size: 0.82rem;
+  }
+  .case-path svg {
+    display: none;
+  }
+  .step-digit {
+    height: 20px;
+    width: 20px;
+  }
+  .case-result.held {
+    border-top-color: color-mix(in srgb, var(--error) 35%, var(--line));
+  }
+}

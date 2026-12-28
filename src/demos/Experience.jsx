@@ -1,5 +1,16 @@
-import { useState, useRef } from 'react'
-import { ChevronDown, ArrowUp, ArrowLeft, MoreHorizontal } from 'lucide-react'
+import { useId, useState, useRef } from 'react'
+import {
+  ChevronDown,
+  ArrowUp,
+  ArrowLeft,
+  MoreHorizontal,
+  Layers3,
+  FileCode2,
+  FolderOpen,
+  History,
+  LayoutGrid,
+  CircleCheck,
+} from 'lucide-react'
 import { Toggle, Options, Camera, Notice, Owl } from './Controls'
 
 export function Review() {
@@ -50,6 +61,7 @@ export function Review() {
   )
 }
 export function Address({ shipping = false }) {
+  const hint = useId()
   const [locale, choose] = useState('English')
   const [street, setStreet] = useState('12 Garden Road')
   const [postal, setPostal] = useState('')
@@ -110,10 +122,10 @@ export function Address({ shipping = false }) {
             inputMode="numeric"
             placeholder="10115"
             aria-invalid={state === 'error'}
-            aria-describedby="postcode-hint"
+            aria-describedby={hint}
           />
         </label>
-        <small id="postcode-hint" className={state === 'error' ? 'bad' : ''}>
+        <small id={hint} className={state === 'error' ? 'bad' : ''}>
           {de ? 'Bitte fünf Ziffern eingeben.' : 'Use exactly five digits for this sample address.'}
         </small>
         <button type="submit" className="btn primary">
@@ -230,16 +242,26 @@ export function Queue() {
 }
 
 export function Tabs() {
+  const uid = useId()
   const [index, select] = useState(0)
   const tabs = useRef([])
   const labels = ['Overview', 'Files', 'Activity']
   return (
     <section className="sample tabs">
-      <strong>Atlas · Design system</strong>
+      <div className="project-intro">
+        <span>
+          <Layers3 size={23} />
+        </span>
+        <div>
+          <small>Studio project</small>
+          <strong>Atlas · Design system</strong>
+        </div>
+        <span className="version">v1.0</span>
+      </div>
       <div role="tablist" aria-label="Project view" className="tab-list">
         {labels.map((label, i) => (
           <button
-            id={'tab-' + i}
+            id={uid + '-tab-' + i}
             key={label}
             ref={(el) => {
               tabs.current[i] = el
@@ -247,7 +269,7 @@ export function Tabs() {
             role="tab"
             tabIndex={i === index ? 0 : -1}
             aria-selected={i === index}
-            aria-controls={'panel-' + i}
+            aria-controls={uid + '-panel-' + i}
             onKeyDown={(e) => {
               const goto = { ArrowRight: (i + 1) % 3, ArrowLeft: (i + 2) % 3, Home: 0, End: 2 }[
                 e.key
@@ -260,6 +282,13 @@ export function Tabs() {
             }}
             onClick={() => select(i)}
           >
+            {i === 0 ? (
+              <LayoutGrid size={16} />
+            ) : i === 1 ? (
+              <FolderOpen size={16} />
+            ) : (
+              <History size={16} />
+            )}
             {label}
           </button>
         ))}
@@ -273,13 +302,40 @@ export function Tabs() {
         <div
           tabIndex="0"
           role="tabpanel"
-          aria-labelledby={'tab-' + i}
-          id={'panel-' + i}
+          aria-labelledby={uid + '-tab-' + i}
+          id={uid + '-panel-' + i}
           hidden={i !== index}
           key={i}
         >
           <small>{['Project brief', '3 files', 'Today'][i]}</small>
-          <p>{body}</p>
+          {i === 0 ? (
+            <>
+              <p>{body}</p>
+              <div className="token-strip" aria-label="Colour palette" role="img">
+                {['#dcead2', '#92c89a', '#378571', '#195952', '#17293a', '#b2a0f8', '#e8d2a1'].map(
+                  (colour) => (
+                    <span key={colour} style={{ background: colour }} />
+                  ),
+                )}
+              </div>
+            </>
+          ) : i === 1 ? (
+            <div className="files-view">
+              {body.split(' · ').map((file) => (
+                <div key={file}>
+                  <FileCode2 size={16} /> {file}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="files-view">
+              {body.split('. ').map((event) => (
+                <div key={event}>
+                  <CircleCheck size={16} /> {event}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       ))}
     </section>
@@ -295,6 +351,7 @@ const sections = [
   ],
 ]
 export function Pill() {
+  const panel = useId()
   const [index, select] = useState(1)
   const [open, expand] = useState(false)
   const trigger = useRef(),
@@ -314,14 +371,14 @@ export function Pill() {
       <div className="pill-nav">
         <button
           aria-expanded={open}
-          aria-controls="sections"
+          aria-controls={panel}
           ref={trigger}
           onClick={() => expand(!open)}
         >
           {sections[index][0]}
           <ChevronDown size={16} />
         </button>
-        <div id="sections" hidden={!open}>
+        <div id={panel} hidden={!open}>
           {sections.map(([label], i) => (
             <button
               key={label}

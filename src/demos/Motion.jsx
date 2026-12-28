@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+import { useId, useEffect, useState, useRef } from 'react'
 import { ArrowRight, Play, Pause } from 'lucide-react'
 import ChapterArt from '../ChapterArt'
 import { Slider, Notice, Owl, Toggle, useReducedMotion } from './Controls'
@@ -141,6 +141,7 @@ export function MagneticArrow() {
   )
 }
 export function Avatar({ id }) {
+  const panel = useId()
   const portrait = id === 'illustrated-avatar'
   const floating = id === 'floating-avatar'
   const [size, setSize] = useState(104)
@@ -208,7 +209,7 @@ export function Avatar({ id }) {
     >
       <div className="lab-row">
         <Magnet
-          aria-controls="guide-prefs"
+          aria-controls={panel}
           aria-expanded={open}
           aria-label="Guide preferences"
           onClick={() => expand(!open)}
@@ -220,7 +221,7 @@ export function Avatar({ id }) {
           <small>Choose the owl to open preferences</small>
         </div>
       </div>
-      <div id="guide-prefs" hidden={!open}>
+      <div id={panel} hidden={!open}>
         <Toggle checked={mono} set={change}>
           Show reading tips
         </Toggle>

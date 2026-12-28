@@ -1,5 +1,14 @@
 import { useState, useRef } from 'react'
-import { ArrowRight, Check, ChevronRight, Search, ArrowUpRight, X } from 'lucide-react'
+import {
+  ArrowRight,
+  Check,
+  ChevronRight,
+  Search,
+  ArrowUpRight,
+  X,
+  LayoutGrid,
+  List,
+} from 'lucide-react'
 import {
   chapters,
   byId,
@@ -14,7 +23,9 @@ import {
   skills,
 } from './book'
 import { Blank, Crumbs, DemoButton, Save, ReadingLink, useReader, IconButton } from './shared'
-import { demos } from './demos/catalog'
+import { demos, simulations } from './demos/catalog'
+import { ExamplePoster } from './Preview'
+import './styles/gallery.css'
 import ChapterArt from './ChapterArt'
 
 // Retain a filter only on its browser history entry, so Back restores the list.
@@ -30,20 +41,48 @@ function useFilter(key, initial) {
     },
   ]
 }
-function Entry({ item, index, showGroup = false }) {
+function ViewSwitch({ grid, setGrid }) {
+  return (
+    <div className="layout-group" role="group" aria-label="Example layout">
+      <IconButton
+        label="Grid view"
+        title="Grid view"
+        aria-pressed={grid}
+        onClick={() => setGrid(true)}
+      >
+        <LayoutGrid size={17} />
+      </IconButton>
+      <IconButton
+        label="List view"
+        title="List view"
+        aria-pressed={!grid}
+        onClick={() => setGrid(false)}
+      >
+        <List size={19} />
+      </IconButton>
+    </div>
+  )
+}
+
+function Entry({ item, index, showGroup = false, grid = false, eager = false }) {
   const { read } = useReader()
   const done = read.includes(item.id)
   const label = item.code || (item.chapter ? number(index) : '')
   return (
-    <div className="entry">
+    <div
+      className={grid ? 'entry example-card' : 'entry'}
+      data-ink={grid ? item.chapter : undefined}
+    >
+      {grid && <ExamplePoster id={item.id} eager={eager} />}
       <a className="entry-main" href={pageURL(item)}>
-        {!showGroup && (
+        {!showGroup && !grid && (
           <span className={'mono entry-no' + (item.code ? ' code-no' : '')}>{label}</span>
         )}
         <div>
-          {showGroup && (
+          {(showGroup || grid) && (
             <span className="entry-source mono">
-              {item.code || chapterById[item.chapter]?.title || 'Walkthrough'}
+              {showGroup ? item.code || chapterById[item.chapter]?.title || 'Walkthrough' : label}
+              {grid && (simulations.has(item.id) ? ' · Local simulation' : ' · Live preview')}
             </span>
           )}
           <h3>
@@ -56,7 +95,7 @@ function Entry({ item, index, showGroup = false }) {
       <div className="entry-tools">
         <DemoButton item={item} />
         <Save item={item} />
-        <ChevronRight size={19} aria-hidden="true" className="entry-chevron" />
+        {!grid && <ChevronRight size={19} aria-hidden="true" className="entry-chevron" />}
       </div>
     </div>
   )
@@ -83,7 +122,17 @@ function FilterBar({ query, change, placeholder, children }) {
   )
 }
 const matches = (item, q) =>
-  [item.title, item.code, item.description, item.type, item.group, item.example, item.why]
+  [
+    item.title,
+    item.code,
+    item.description,
+    item.technical,
+    item.explanation,
+    item.type,
+    item.group,
+    item.example,
+    item.why,
+  ]
     .filter(Boolean)
     .join(' ')
     .toLowerCase()
@@ -91,6 +140,10 @@ const matches = (item, q) =>
 export function Chapter({ chapter: ch }) {
   const { read } = useReader()
   const rules = ch.id === 'production'
+  const [grid, setGrid] = useFilter('grid', ['ui-design', 'ux-design', 'frontend'].includes(ch.id))
+  const hasBothKinds =
+    ch.ids.some((id) => simulations.has(id)) &&
+    ch.ids.some((id) => !simulations.has(id) && demos[id])
   const [query, setQuery] = useFilter('query', '')
   const [mode, setMode] = useFilter('mode', 'all')
   const [selected, setSelected] = useFilter('section', 'all')
@@ -116,6 +169,8 @@ export function Chapter({ chapter: ch }) {
           matches(byId[id], query) &&
           (mode === 'all' ||
             (mode === 'demo' && demos[id]) ||
+            (mode === 'interactive' && !simulations.has(id)) ||
+            (mode === 'simulation' && simulations.has(id)) ||
             (mode === 'unread' && !read.includes(id)) ||
             byId[id].type === mode),
       ),
@@ -208,7 +263,13 @@ export function Chapter({ chapter: ch }) {
               aria-label="Filter entries"
             >
               <option value="all">{rules ? 'All rules' : 'All skills'}</option>
-              {numDemos > 0 && <option value="demo">With demos</option>}
+              {rules && numDemos > 0 && <option value="demo">With demos</option>}
+              {hasBothKinds && (
+                <>
+                  <option value="interactive">Live previews</option>
+                  <option value="simulation">Local simulations</option>
+                </>
+              )}
               {rules && (
                 <>
                   <option value="Check">Checks</option>
@@ -217,13 +278,22 @@ export function Chapter({ chapter: ch }) {
               )}
               <option value="unread">Unread</option>
             </select>
+            {!rules && <ViewSwitch grid={grid} setGrid={setGrid} />}
           </FilterBar>
-          {groups.map((g) => (
+          {groups.map((g, groupIndex) => (
             <section className="entry-group" key={g.title}>
               <h2>{g.label}</h2>
-              {g.ids.map((id) => (
-                <Entry key={id} item={byId[id]} index={ch.ids.indexOf(id) + 1} />
-              ))}
+              <div className={grid ? 'example-grid' : undefined}>
+                {g.ids.map((id, i) => (
+                  <Entry
+                    key={id}
+                    item={byId[id]}
+                    index={ch.ids.indexOf(id) + 1}
+                    grid={grid}
+                    eager={groupIndex === 0 && i < 4}
+                  />
+                ))}
+              </div>
             </section>
           ))}
           {!groups.length && (
@@ -248,17 +318,28 @@ export function Chapter({ chapter: ch }) {
     </div>
   )
 }
+// Show the range of interactions first. Keep the book's order in chapters and the skill index.
+const featured = [
+  'progress-ring',
+  'glowcard',
+  'ai-input',
+  'animated-tabs',
+  'display-modes',
+  'activity-heatmap',
+]
+const examples = [
+  ...featured.map((id) => byId[id]),
+  ...items.filter((item) => demos[item.id] && !featured.includes(item.id)),
+]
+
 export function Collection({ kind }) {
   const bookmarks = kind === 'bookmarks'
   const index = kind === 'skills'
+  const [grid, setGrid] = useFilter('grid', kind === 'examples')
   const { saved } = useReader()
   const [query, setQuery] = useFilter('query', '')
   const [group, setGroup] = useFilter('group', 'all')
-  const all = bookmarks
-    ? saved.map((id) => byId[id])
-    : index
-      ? skills
-      : items.filter((item) => demos[item.id])
+  const all = bookmarks ? saved.map((id) => byId[id]) : index ? skills : examples
   const available = chapters.filter((ch) => all.some((item) => item.chapter === ch.id))
   const shown = all.filter(
     (item) =>
@@ -266,7 +347,7 @@ export function Collection({ kind }) {
   )
   const title = bookmarks ? 'Bookmarks' : index ? 'Skill index' : 'Interactive examples'
   return (
-    <div className="container collection">
+    <div className={'container collection' + (grid ? ' illustrated' : '')}>
       <Crumbs leaf={title} />
       <div className="collection-head">
         <div className="eyebrow mono">
@@ -278,7 +359,7 @@ export function Collection({ kind }) {
             ? 'Your saved skills, rules, and walkthroughs live in this browser.'
             : index
               ? 'Explore the complete collection of design patterns, AI skills, tools, and engineering practices. Choose a topic to see its example and verification steps.'
-              : 'Try one pattern at a time, then open its page to see how it works. These original examples use local sample data. They run without third-party agents or services.'}
+              : 'Open a title to try it as you read, or choose Try example for a larger view. Local simulations use sample data and never contact an outside service.'}
         </p>
       </div>
       {!all.length ? (
@@ -305,13 +386,16 @@ export function Collection({ kind }) {
                 <option value="walkthroughs">Walkthroughs</option>
               )}
             </select>
+            {!bookmarks && <ViewSwitch grid={grid} setGrid={setGrid} />}
           </FilterBar>
           <h2 className="collection-count" role="status">
             {count(shown.length, bookmarks ? 'bookmark' : index ? 'skill' : 'example')}
           </h2>
-          {shown.map((item) => (
-            <Entry key={item.id} item={item} showGroup />
-          ))}
+          <div className={grid ? 'example-grid' : undefined}>
+            {shown.map((item, i) => (
+              <Entry key={item.id} item={item} showGroup grid={grid} eager={i < 6} />
+            ))}
+          </div>
           {!shown.length && (
             <Blank
               heading="No matches"

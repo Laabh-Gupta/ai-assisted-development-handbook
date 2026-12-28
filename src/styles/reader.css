@@ -59,7 +59,7 @@
 .entry,
 .entry-main,
 .entry-tools,
-.entry h3,
+.entry-main h3,
 .side-filter button,
 .next-chapter,
 .side-recipes a,
@@ -193,7 +193,7 @@
 .entry-group {
   margin-top: 40px;
 }
-.entry-group h2 {
+.entry-group > h2 {
   font-size: 1.9rem;
   font-weight: 550;
   letter-spacing: -0.035em;
@@ -228,7 +228,7 @@
 .entry-no.code-no {
   min-width: 67px;
 }
-.entry h3 {
+.entry-main h3 {
   font: 630 1.095rem/1.42 var(--sans);
   letter-spacing: -0.023em;
   gap: 7px;
@@ -238,7 +238,7 @@
 .entry-main:focus-visible h3 {
   color: var(--ink);
 }
-.entry p {
+.entry-main p {
   font-size: 0.94rem;
   line-height: 1.55;
   color: var(--body);
@@ -320,8 +320,8 @@
   margin: 10px 0 22px;
 }
 .reading-layout {
-  grid-template-columns: 260px minmax(0, 775px);
-  gap: clamp(48px, 7vw, 108px);
+  grid-template-columns: 238px minmax(0, 1fr);
+  gap: clamp(38px, 4.5vw, 74px);
 }
 .reader-side {
   padding: 6px 19px 0 0;
@@ -370,7 +370,7 @@
 }
 .article h1,
 .article h2,
-.article h3 {
+.article > h3 {
   color: var(--text);
 }
 .article h1 {
@@ -380,11 +380,17 @@
   letter-spacing: -0.045em;
   margin: 18px 0 16px;
 }
-.article h2 {
+.article > h2,
+.article .references h2,
+.recipe h2 {
   font-size: 1.9rem;
   letter-spacing: -0.03em;
   font-weight: 570;
   margin: 35px 0 11px;
+}
+.article > p,
+.article > .steps {
+  max-width: 74ch;
 }
 .article .lead {
   font-size: 1.16rem;
@@ -415,33 +421,22 @@
 .article-actions .btn {
   font-size: 0.85rem;
 }
-.try-box {
-  margin-top: 28px;
-  border: 1px solid color-mix(in srgb, var(--ink) 22%, var(--line));
-  border-radius: 13px;
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  justify-content: space-between;
-  padding: 23px 30px;
-  background: color-mix(in srgb, var(--ink) 5%, var(--sheet));
+.technical-detail {
+  max-width: 74ch;
+  border-left: 2px solid var(--line-dark);
+  padding: 2px 0 2px 15px;
+  margin-top: 19px;
+  font-size: 0.965rem;
+  color: var(--body);
 }
-.try-box .mono {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+.technical-detail summary {
+  font-size: 0.93rem;
+  font-weight: 590;
   color: var(--ink);
+  cursor: pointer;
 }
-.try-box p {
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--text);
-  max-width: 450px;
-  margin: 10px 0 18px;
-}
-.try-box .chapter-art {
-  width: 136px;
-  margin-right: 16px;
+.technical-detail[open] summary {
+  margin-bottom: 6px;
 }
 .flow {
   position: relative;
@@ -653,13 +648,6 @@
     margin-right: 2%;
     width: 165px;
   }
-  .try-box {
-    padding: 23px;
-  }
-  .try-box .chapter-art {
-    width: 110px;
-    margin: 0;
-  }
   .entry-tools {
     gap: 4px;
   }
@@ -687,7 +675,7 @@
     width: 139px;
   }
   .article {
-    max-width: 715px;
+    max-width: 825px;
     margin-inline: auto;
   }
   .crumbs {
@@ -753,10 +741,10 @@
   .code-no + div {
     padding-top: 26px;
   }
-  .entry h3 {
+  .entry-main h3 {
     font-size: 1.06rem;
   }
-  .entry p {
+  .entry-main p {
     font-size: 0.92rem;
   }
   .entry-tools .icon-btn {
@@ -765,7 +753,7 @@
   .entry-group {
     margin-top: 30px;
   }
-  .entry-group h2 {
+  .entry-group > h2 {
     font-size: 1.57rem;
     padding-bottom: 10px;
   }
@@ -818,22 +806,11 @@
   .article .lead {
     font-size: 1.06rem;
   }
-  .article h2 {
+  .article > h2,
+  .article .references h2,
+  .recipe h2 {
     font-size: 1.63rem;
     margin-top: 28px;
-  }
-  .try-box {
-    padding: 19px;
-    position: relative;
-  }
-  .try-box .chapter-art {
-    position: absolute;
-    bottom: 13px;
-    right: 14px;
-    width: 72px;
-  }
-  .try-box p {
-    margin-bottom: 22px;
   }
   .flow {
     grid-template-columns: 1fr;

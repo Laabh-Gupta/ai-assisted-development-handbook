@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { previewProjects } from './scripts/preview-projects.mjs'
 import { readBook } from './scripts/handbook.mjs'
 
 const moduleId = 'virtual:handbook'
@@ -35,6 +36,18 @@ const content = {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), content],
-  build: { assetsInlineLimit: 0, license: { fileName: 'third-party-notices.md' } },
+  plugins: [react(), content, previewProjects],
+  build: {
+    assetsInlineLimit: 0,
+    license: { fileName: 'third-party-notices.md' },
+    rollupOptions: {
+      output: {
+        // Keep the reader, React and the book text independently cacheable between releases.
+        manualChunks(id) {
+          if (id === '\0' + moduleId) return 'handbook'
+          if (/\/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react'
+        },
+      },
+    },
+  },
 })

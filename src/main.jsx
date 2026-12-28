@@ -1,18 +1,17 @@
 import { StrictMode, Suspense, lazy, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { pageURL, resolvePage, bookName } from './book'
-import { ReaderContext, CloseButton, Dialog, Blank, useStored } from './shared'
+import { resolvePage, bookName } from './book'
+import { ReaderContext, Blank, useStored } from './shared'
 import { Header, SearchBox } from './Header'
 import { Home, Footer } from './Home'
 import { Chapter, Collection } from './Chapters'
 import { Article } from './Article'
-import { demos } from './demos/catalog'
+import Preview from './Preview'
 import './styles/base.css'
 import './styles/home.css'
 import './styles/reader.css'
 import './styles/dialog.css'
 
-const Demo = lazy(() => import('./demos/Demo'))
 const Recipe = lazy(() => import('./Recipe'))
 const loading = (
   <p className="loading" role="status">
@@ -139,29 +138,7 @@ function App() {
       </main>
       <Footer />
       {search && <SearchBox close={() => setSearch(false)} />}
-      {demo && (
-        <Dialog label={demo.title + ' example'} close={closeDemo} className="demo-modal">
-          <div className="modal-bar">
-            <span className="mono">Interactive example</span>
-            <CloseButton onClick={closeDemo} />
-          </div>
-          <div className="demo-body">
-            <h2>{demo.title}</h2>
-            <p>{demos[demo.id]}</p>
-            <Suspense fallback={loading}>
-              <Demo id={demo.id} />
-            </Suspense>
-          </div>
-          <div className="demo-foot">
-            <span>Local example · Sample data</span>
-            {page.item !== demo && (
-              <a href={pageURL(demo)} onClick={closeDemo}>
-                Read {demo.code ? 'rule' : 'skill'} →
-              </a>
-            )}
-          </div>
-        </Dialog>
-      )}
+      {demo && <Preview item={demo} close={closeDemo} />}
     </ReaderContext.Provider>
   )
 }

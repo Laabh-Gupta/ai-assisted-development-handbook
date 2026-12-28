@@ -1,5 +1,22 @@
 import { useState, useEffect, useRef } from 'react'
-import { Check, PackageOpen, CalendarDays, Send } from 'lucide-react'
+import {
+  Check,
+  PackageOpen,
+  CalendarDays,
+  Send,
+  ArrowUp,
+  Sparkles,
+  Undo2,
+  Globe2,
+  PenLine,
+  FileText,
+  ListChecks,
+  Search,
+  Clock,
+  ArrowUpRight,
+  Truck,
+  MapPin,
+} from 'lucide-react'
 import { Options, Toggle, Notice, Camera } from './Controls'
 
 const places = [
@@ -19,8 +36,7 @@ const places = [
 export function Selectors() {
   const [pattern, setPattern] = useState('Searchable list')
   const [query, setQuery] = useState('')
-  const [place, setPlace] = useState('')
-  const [compact, setCompact] = useState(false)
+  const [place, setPlace] = useState('Japan')
   const results = places.filter((name) => name.toLowerCase().includes(query.trim().toLowerCase()))
   return (
     <>
@@ -30,54 +46,105 @@ export function Selectors() {
         selected={pattern}
         choose={setPattern}
       />
-      <section className={'sample ' + (compact ? 'sample-narrow' : '')}>
-        <strong>Delivery country</strong>
-        {pattern === 'Searchable list' ? (
-          <>
-            <input
-              aria-label="Filter countries"
-              placeholder="Filter countries…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            <div className="country-list">
-              {results.map((p) => (
-                <button
-                  className="line-action"
-                  key={p}
-                  aria-pressed={p === place}
-                  onClick={() => setPlace(p)}
-                >
-                  {p}
-                  {p === place && <Check size={15} />}
-                </button>
+      <section className="sample destination">
+        <div className="travel-label">
+          <div className="lab-between">
+            <Globe2 size={27} /> <span>PARCEL / 084</span>
+          </div>
+          <div className="stamp-orbit" aria-hidden="true">
+            <svg viewBox="-104 -104 208 208" fill="none" stroke="currentColor" strokeWidth="1.2">
+              <circle r="97" />
+              {Array.from({ length: 9 }, (_, i) => (
+                <ellipse key={i} rx={11 * i} ry="97" />
               ))}
-              {results.length === 0 && (
-                <button className="line-action" onClick={() => setQuery('')}>
-                  No matches. Clear search
-                </button>
-              )}
-            </div>
-          </>
-        ) : (
-          <select
-            aria-label="Delivery country"
-            value={place}
-            onChange={(e) => setPlace(e.target.value)}
-          >
-            <option value="">Choose a country</option>
-            {places.map((p) => (
-              <option key={p}>{p}</option>
-            ))}
-          </select>
-        )}
-        <Notice>
-          {place ? 'Deliver to ' + place : 'Choose one country from the sample list.'}
-        </Notice>
+              {Array.from({ length: 9 }, (_, i) => {
+                const offset = (i - 4) * 20,
+                  width = Math.sqrt(97 ** 2 - offset ** 2)
+                return (
+                  <path
+                    key={i}
+                    d={
+                      'M-' +
+                      width +
+                      ' ' +
+                      offset +
+                      ' Q0 ' +
+                      (offset + 16) +
+                      ' ' +
+                      width +
+                      ' ' +
+                      offset
+                    }
+                  />
+                )
+              })}
+              <ellipse rx="111" ry="30" transform="rotate(-46)" strokeWidth="3" />
+              <circle cx="77" cy="-78" r="6" fill="currentColor" />
+            </svg>
+          </div>
+          <div role="status">
+            <span>Deliver to</span>
+            <b>{place || 'Choose a country'}</b>
+          </div>
+        </div>
+        <div className="destination-form">
+          <strong>Delivery country</strong>
+          {pattern === 'Searchable list' ? (
+            <>
+              <div className="country-search">
+                <Search size={17} />
+                <input
+                  aria-label="Filter countries"
+                  placeholder="Filter countries…"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+              </div>
+              <div className="country-list">
+                {results.map((p) => (
+                  <button
+                    className="line-action"
+                    key={p}
+                    aria-pressed={p === place}
+                    onClick={() => setPlace(p)}
+                  >
+                    <span className="country-code" aria-hidden="true">
+                      {
+                        ['AR', 'BA', 'CA', 'CI', 'CZ', 'IN', 'ID', 'JP', 'NZ', 'ZA', 'GB', 'VN'][
+                          places.indexOf(p)
+                        ]
+                      }
+                    </span>
+                    <span>{p}</span>
+                    {p === place && <Check size={15} />}
+                  </button>
+                ))}
+                {results.length === 0 && (
+                  <button className="line-action" onClick={() => setQuery('')}>
+                    No matches. Clear search
+                  </button>
+                )}
+              </div>
+            </>
+          ) : (
+            <select
+              aria-label="Delivery country"
+              value={place}
+              onChange={(e) => setPlace(e.target.value)}
+            >
+              <option value="">Choose a country</option>
+              {places.map((p) => (
+                <option key={p}>{p}</option>
+              ))}
+            </select>
+          )}
+          <small>
+            {pattern === 'Searchable list'
+              ? results.length + ' of ' + places.length + ' destinations'
+              : 'Choose a destination to see the shipping label.'}
+          </small>
+        </div>
       </section>
-      <Toggle checked={compact} set={setCompact}>
-        Preview a narrow form
-      </Toggle>
     </>
   )
 }
@@ -100,7 +167,7 @@ export function Layout() {
         selected={order}
         choose={setOrder}
       />
-      <div className="sample">
+      <div className="sample order-demo">
         {order === 'History first' && history}
         <div className="lab-row">
           <PackageOpen size={30} />
@@ -108,6 +175,21 @@ export function Layout() {
             <small>Standard delivery</small>
             <h3>{late ? 'Delayed until 15 June' : 'Arriving 12 June'}</h3>
           </div>
+        </div>
+        <div
+          className={'parcel-progress' + (late ? ' delayed' : '')}
+          aria-label={late ? 'Delivery delayed' : 'On the way'}
+          role="group"
+        >
+          <span>
+            <Check size={16} /> Ordered
+          </span>
+          <span>
+            <Truck size={18} /> {late ? 'Delayed' : 'On the way'}
+          </span>
+          <span>
+            <MapPin size={16} /> Delivery
+          </span>
         </div>
         <button className="btn primary" onClick={() => show(!details)} aria-expanded={details}>
           {details ? 'Hide details' : late ? 'View delivery options' : 'Track order'}
@@ -135,7 +217,6 @@ export function Layout() {
 }
 export function Booking() {
   const [mode, setMode] = useState('Next booking')
-  const [compact, setCompact] = useState(false)
   const [detail, setDetail] = useState(false)
   const total = mode === 'Empty' ? 0 : mode === 'Full day' ? 8 : 3
   return (
@@ -149,24 +230,44 @@ export function Booking() {
           setDetail(false)
         }}
       />
-      <div className={'sample booking ' + (compact ? 'sample-narrow' : '')}>
+      <div className="sample booking">
         <div className="lab-between">
-          <strong>Studio schedule</strong>
-          <CalendarDays size={20} />
+          <div className="lab-row">
+            <CalendarDays size={19} />
+            <strong>Studio schedule</strong>
+          </div>
+          <small>West Wing · London</small>
+        </div>
+        <div className="week-days" aria-label="Week of 8 June" role="group">
+          {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, i) => (
+            <div key={day} aria-current={i === 1 ? 'date' : undefined}>
+              <span>{day}</span>
+              <b>{i + 8}</b>
+            </div>
+          ))}
         </div>
         <div className="booking-body">
           <div>
-            <small>Tuesday · 9 June</small>
+            <small className="lab-row">
+              <Clock size={14} />
+              {total ? 'Up next · Studio 3' : 'Tuesday · 9 June'}
+            </small>
             <h3>{total ? '10:30 · Portrait session' : 'No bookings today'}</h3>
-            <p>{total ? 'The West Wing Photography Studio, London' : 'Your calendar is open.'}</p>
+            <p>{total ? '60 min · Editorial photography' : 'Your calendar is open.'}</p>
           </div>
           <div className="big-metric">
             <strong>{total}/8</strong>
             <small>Slots booked</small>
+            <div className="slot-ledger" aria-hidden="true">
+              {Array.from({ length: 8 }, (_, i) => (
+                <i key={i} className={i < total ? 'booked' : ''} />
+              ))}
+            </div>
           </div>
         </div>
         <button className="btn" aria-expanded={detail} onClick={() => setDetail(!detail)}>
-          {detail ? 'Hide details' : total ? 'View appointment' : 'View availability'}
+          {detail ? 'Hide details' : total ? 'View appointment' : 'View availability'}{' '}
+          <ArrowUpRight size={16} />
         </button>
         {detail && (
           <Notice>
@@ -176,9 +277,6 @@ export function Booking() {
           </Notice>
         )}
       </div>
-      <Toggle checked={compact} set={setCompact}>
-        Preview phone width
-      </Toggle>
     </>
   )
 }
@@ -233,6 +331,7 @@ export function BrandDemo() {
         <div>
           <small>Archive Rentals</small>
           <h3>35mm camera</h3>
+          <div className="rental-specs">Manual focus · 50 mm lens</div>
           <p>$24 per day · $100 deposit</p>
           <button className="btn primary" aria-pressed={held} onClick={() => toggle(!held)}>
             {held ? 'Release reservation' : 'Reserve camera'}
@@ -331,7 +430,23 @@ export function ChangeSummary() {
     <>
       <div className="sample usage">
         <small>Storage this month</small>
-        <strong>{now} GB</strong>
+        <div className="usage-history">
+          {[
+            ['Previous', missing ? null : before],
+            ['Current', now],
+          ].map(([caption, n]) => (
+            <div key={caption}>
+              <span>{caption}</span>
+              <div>
+                <i
+                  style={{ width: ((n || 0) / Math.max(now, missing ? 0 : before, 1)) * 100 + '%' }}
+                />
+              </div>
+              <b>{n === null ? '—' : n + ' GB'}</b>
+            </div>
+          ))}
+        </div>
+
         <p role="status">
           {missing
             ? 'No previous reading'
@@ -373,49 +488,100 @@ export function ChangeSummary() {
 }
 export function Composer() {
   const [draft, setDraft] = useState('')
-  const [failure, simulate] = useState(true)
+  const [failure, simulate] = useState(false)
   const [status, report] = useState('')
+  const [last, setLast] = useState('')
   const ref = useRef(null)
   useEffect(() => {
-    ref.current.style.height = 'auto'
-    ref.current.style.height = Math.min(175, ref.current.scrollHeight + 3) + 'px'
+    const field = ref.current
+    const resize = () => {
+      field.style.height = 'auto'
+      field.style.height = Math.min(175, field.scrollHeight + 3) + 'px'
+    }
+    resize()
+    const observer = new ResizeObserver(resize)
+    observer.observe(field.parentElement)
+    return () => observer.disconnect()
   }, [draft])
+  function send(event) {
+    event.preventDefault()
+    if (!draft.trim()) return
+    if (failure) {
+      report('Send failed. Your draft is safe. Turn off the simulated failure and retry.')
+      return
+    }
+    setLast(draft)
+    setDraft('')
+    report('Sent in this example. The message stayed on this page.')
+    ref.current.focus()
+  }
+  function fill(text) {
+    setDraft(text)
+    report('')
+    ref.current.focus()
+  }
   return (
-    <>
-      <form
-        className="sample"
-        onSubmit={(e) => {
-          e.preventDefault()
-          if (!draft.trim()) return
-          if (failure) {
-            report('Send failed. Draft retained. Turn off the simulated failure and retry.')
-            return
-          }
-          setDraft('')
-          report('Sample message sent. No data left this browser.')
-        }}
-      >
-        <strong>Support request</strong>
+    <div className="composer-demo">
+      <div className="composer-title">
+        <Sparkles size={27} aria-hidden="true" />
+        <h3>What are we working on?</h3>
+      </div>
+      {last && (
+        <div className="last-sent">
+          <p>{last}</p>
+          <button type="button" disabled={!!draft} onClick={() => fill(last)}>
+            <Undo2 size={14} /> Reuse
+          </button>
+        </div>
+      )}
+      <form className="ask-form" onSubmit={send}>
         <textarea
           rows="2"
           aria-label="Support message"
-          placeholder="Paste a sample report or type a few lines…"
           ref={ref}
+          placeholder="Type a message or pick an idea below…"
           value={draft}
-          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing)
+              send(event)
+          }}
+          onChange={(e) => {
+            setDraft(e.target.value)
+            report('')
+          }}
         />
         <div className="lab-between">
-          <small>{draft.length} characters</small>
-          <button className="btn primary" disabled={!draft.trim()}>
-            <Send size={16} />
-            Send
+          <small>{draft ? draft.length + ' characters' : 'Shift + Enter for a new line'}</small>
+          <button className="btn primary" disabled={!draft.trim()} type="submit">
+            Send <ArrowUp size={17} />
           </button>
         </div>
-        {status && <Notice bad={status.includes('failed')}>{status}</Notice>}
       </form>
+      {status && <Notice bad={status.includes('failed')}>{status}</Notice>}
+      {!draft && !last && (
+        <div className="suggestions">
+          {[
+            [
+              PenLine,
+              'Rewrite',
+              'Make this clearer for a customer.\nWe are investigating a delay with your delivery.',
+            ],
+            [
+              FileText,
+              'Summarise',
+              'Summarise our product notes.\nFaster search, saved filters and a new mobile layout.',
+            ],
+            [ListChecks, 'Plan a launch', 'Create a short checklist for releasing a new website.'],
+          ].map(([Icon, name, text]) => (
+            <button key={name} type="button" onClick={() => fill(text)}>
+              <Icon size={15} /> {name}
+            </button>
+          ))}
+        </div>
+      )}
       <Toggle checked={failure} set={simulate}>
         Simulate send failure
       </Toggle>
-    </>
+    </div>
   )
 }

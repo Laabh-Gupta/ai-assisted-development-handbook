@@ -21,7 +21,11 @@ Start with native elements and a working layout. Add state for user interactions
 
 ### HTML
 
-**Markup language** · HTML gives documents structure and controls their native behaviour. A form with labels, field groups and a real submit button provides a foundation that works before client-side enhancements load.
+**Markup language** · HTML tells the browser what each part of a page is, from a heading to a button.
+
+**How it works** · A shipping form makes a good example. A label tells you which box is for your postcode. A group of choices lets you pick a delivery method. Using the browser’s built-in elements gives people familiar ways to type, move between fields and submit the form.
+
+**Technical detail** · HTML gives documents structure and controls their native behaviour. A form with labels, field groups and a real submit button provides a foundation that works before client-side enhancements load.
 
 **Example** · Build a shipping form with a fieldset for delivery options, labelled address inputs and a button. Put the expected postcode format next to its field.
 
@@ -31,7 +35,11 @@ Start with native elements and a working layout. Add state for user interactions
 
 ### CSS
 
-**Style language** · CSS controls layout, typography and interaction states. Grid suits two-dimensional layouts, while flexbox handles a row or column whose elements need to share space.
+**Style language** · CSS controls how a page looks and how its layout changes with the available space.
+
+**How it works** · A gallery might have four pictures across on a laptop and just one on a phone. Give the browser a minimum useful width for each picture. When the row gets too crowded it can move the next picture down. Try narrowing the gallery and watch the same items find new places.
+
+**Technical detail** · CSS controls layout, typography and interaction states. Grid suits two-dimensional layouts, while flexbox handles a row or column whose elements need to share space.
 
 **Example** · Use a grid for a product gallery and a wrapping flex row for filter chips. Reserve an aspect ratio for images before they arrive.
 
@@ -43,7 +51,11 @@ Start with native elements and a working layout. Add state for user interactions
 
 ### React.js
 
-**UI library** · React.js renders component trees from props and state. Keep editable values in one owner and calculate derived values during rendering where possible.
+**UI library** · React builds a page from reusable pieces that update when the information behind them changes.
+
+**How it works** · A shopping basket has buttons, quantities and a total. When you add another book, React can use the new quantity to redraw both the row and the total. Keeping one record of the quantity avoids a common mistake where the row says two books but the bill still charges for one.
+
+**Technical detail** · React.js renders component trees from props and state. Keep editable values in one owner and calculate derived values during rendering where possible.
 
 **Example** · A basket owns product quantities. Its line items and subtotal read the same state, so removing a row updates both without another network call.
 
@@ -53,7 +65,11 @@ Start with native elements and a working layout. Add state for user interactions
 
 ### Vite
 
-**Development and build tool** · Vite serves modules during development and produces deployable assets for a production build. Check production output when a feature relies on a development proxy or a particular base path.
+**Development and build tool** · Vite lets you see changes while you work and prepares the files visitors will download.
+
+**How it works** · A website needs directions to find its pictures, scripts and styles. Those directions can change when you publish under a folder such as /handbook/. Try changing the address in the example. You can see why an image that worked on your laptop might disappear after publishing.
+
+**Technical detail** · Vite serves modules during development and produces deployable assets for a production build. Check production output when a feature relies on a development proxy or a particular base path.
 
 **Example** · A documentation site works at the domain root locally but deploys under a subdirectory. Configure the asset base and inspect generated links.
 
@@ -63,7 +79,11 @@ Start with native elements and a working layout. Add state for user interactions
 
 ### Tailwind CSS
 
-**Utility CSS framework** · Tailwind CSS composes styles from utility classes and shared design values. Named variants help repeated components keep spacing, focus styles and colours consistent.
+**Utility CSS framework** · Tailwind lets you style an element by combining small, named choices for spacing, colour and layout.
+
+**How it works** · Take a plain button. Pick a background, add space around the words and round the corners. A small set of these choices can make every Save button look alike. Try a quieter style for Cancel and check that a disabled action still makes sense without relying on colour alone.
+
+**Technical detail** · Tailwind CSS composes styles from utility classes and shared design values. Named variants help repeated components keep spacing, focus styles and colours consistent.
 
 **Example** · Create a button with primary, quiet and destructive variants. Map each variant to a complete set of classes so the build can detect them.
 
@@ -73,7 +93,11 @@ Start with native elements and a working layout. Add state for user interactions
 
 ### Streamlit
 
-**Python application framework** · Streamlit builds interactive data applications from Python scripts. Widgets trigger reruns, so decide which values belong to a session and which expensive calculations can safely be reused.
+**Python application framework** · Streamlit turns a Python analysis into a small web app that other people can explore.
+
+**How it works** · An analyst might normally run a script each time a manager asks about a different region. A menu lets the manager pick a region instead. The script runs again with that choice and updates the table, chart and download. Everyone can work from the same set of rows.
+
+**Technical detail** · Streamlit builds interactive data applications from Python scripts. Widgets trigger reruns, so decide which values belong to a session and which expensive calculations can safely be reused.
 
 **Example** · Let an analyst load a sample spreadsheet, filter one region and download the filtered table. Preserve the chosen region while a chart changes.
 

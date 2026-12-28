@@ -93,6 +93,8 @@ function guide(name) {
       type,
       description,
       group,
+      explanation: field(block, 'How it works'),
+      technical: field(block, 'Technical detail'),
       example: field(block, 'Example'),
       verify: field(block, 'Verify'),
       sources: external(block),
@@ -166,6 +168,7 @@ export function readBook() {
         !entry.example ||
         !entry.verify ||
         !entry.group ||
+        (!entry.code && (!entry.explanation || !entry.technical)) ||
         (entry.code && (!entry.why || !entry.prompt || entry.steps.length < 2))
       ) {
         throw Error('Incomplete handbook entry: ' + entry.title)

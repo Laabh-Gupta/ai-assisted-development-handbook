@@ -7,13 +7,17 @@ import { buildPrompt } from '../src/prompts.js'
 
 const book = readBook()
 function expectedPrompt(id) {
-  return buildPrompt(book.items.find((item) => item.id === id), starters.get(id))
+  return buildPrompt(
+    book.items.find((item) => item.id === id),
+    starters.get(id),
+  )
 }
-const capture = (page) => page.addInitScript(() => {
-  Object.defineProperty(navigator, 'clipboard', {
-    value: { writeText: async (text) => (window.testCopy = text) },
+const capture = (page) =>
+  page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async (text) => (window.testCopy = text) },
+    })
   })
-})
 const path = (item) =>
   './#/' + (item.code ? 'rule' : item.chapter ? 'skill' : 'recipe') + '/' + item.id
 const heading = (page) => page.getByRole('heading', { level: 1 })
@@ -40,7 +44,10 @@ test('each chapter, skill, rule and recipe has a working direct link', async ({ 
     await page.goto(path(item))
     await expect(heading(page)).toHaveText(item.title)
     await expect(page.getByRole('button', { name: 'Copy prompt' })).toHaveCount(1)
-    await expect(demoButtons(page)).toHaveCount(demos[item.id] ? 1 : 0)
+    await expect(page.getByRole('button', { name: /Expand preview for/ })).toHaveCount(
+      demos[item.id] ? 1 : 0,
+    )
+    if (demos[item.id]) await expect(page.locator('.preview-window .lab')).toBeVisible()
     if (item.code) {
       await expect(page.locator('ol.steps li')).toHaveCount(item.steps.length)
       await expect(page.locator('.prompt-preview')).toContainText(item.prompt)
@@ -78,9 +85,9 @@ test('every interactive example opens, fits a small phone, and returns focus on 
     await button.click()
     await expect(dialog(page)).toBeVisible()
     await expect(dialog(page).locator('h2')).toHaveText(item.title)
-    await expect(page.locator('.lab').first()).toBeVisible()
+    await expect(dialog(page).locator('.lab')).toBeVisible()
     const overflow = await page
-      .locator('dialog,.lab,.lab .sample')
+      .locator('dialog,dialog .lab,dialog .lab .sample')
       .evaluateAll((els) =>
         els.filter((el) => el.scrollWidth > el.clientWidth + 2).map((el) => el.className),
       )
@@ -131,9 +138,7 @@ test('search supports normal text, a rule code, keyboard navigation and copy', a
   await search.press('Enter')
   await expect(page).toHaveURL(/#\/rule\/perf-01$/)
   await page.getByRole('button', { name: 'Copy prompt' }).click()
-  expect(await page.evaluate(() => window.testCopy)).toBe(
-    expectedPrompt('perf-01'),
-  )
+  expect(await page.evaluate(() => window.testCopy)).toBe(expectedPrompt('perf-01'))
   await page.getByRole('button', { name: 'Copy link' }).click()
   expect(await page.evaluate(() => window.testCopy)).toEqual(page.url())
   await page.keyboard.press('Control+k')
@@ -247,7 +252,8 @@ test('the cover credits Laabh Gupta and links to the portfolio', async ({ page }
   const credit = page.locator('.publication')
   await expect(credit).toContainText('By Laabh Gupta')
   await expect(credit.getByRole('link', { name: 'Laabh Gupta' })).toHaveAttribute(
-    'href', 'https://laabh-portfolio.netlify.app/',
+    'href',
+    'https://laabh-portfolio.netlify.app/',
   )
   await expect(page.locator('footer').getByRole('link', { name: 'Laabh Gupta' })).toBeVisible()
 })
@@ -266,7 +272,7 @@ test('copy commands, code or the complete prompt with page-local context', async
   await page.getByRole('tab', { name: 'Commands' }).click()
   await page.getByRole('button', { name: 'Copy commands' }).click()
   expect(await page.evaluate(() => window.testCopy)).toBe(starter.commands)
-  const tab = name => page.getByRole('tab', { name, exact: true })
+  const tab = (name) => page.getByRole('tab', { name, exact: true })
   await tab('Commands').press('ArrowRight')
   await expect(tab('Code')).toBeFocused()
   await page.getByRole('button', { name: 'Copy code' }).click()
@@ -292,12 +298,18 @@ test('copy commands, code or the complete prompt with page-local context', async
 
 test('saved themes are honoured and unrecognised values fall back to dark', async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('handbook:theme', JSON.stringify(new URL(location.href).searchParams.get('theme')))
+    localStorage.setItem(
+      'handbook:theme',
+      JSON.stringify(new URL(location.href).searchParams.get('theme')),
+    )
   })
   for (const saved of ['light', 'paper', 'old-theme']) {
     await page.goto('./?theme=' + saved)
     await expect(heading(page)).toBeVisible()
-    await expect(page.locator('html')).toHaveAttribute('data-theme', saved === 'old-theme' ? 'dark' : saved)
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-theme',
+      saved === 'old-theme' ? 'dark' : saved,
+    )
   }
 })
 
@@ -315,7 +327,9 @@ test('paper and light remain readable on narrow screens in every prompt tab', as
       if (route) {
         for (const name of ['Commands', 'Code', 'Prompt']) {
           await page.getByRole('tab', { name, exact: true }).click()
-          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+          expect(
+            await page.evaluate(() => document.documentElement.scrollWidth),
+          ).toBeLessThanOrEqual(360)
         }
         await page.locator('.add-context summary').click()
       }
@@ -323,7 +337,12 @@ test('paper and light remain readable on narrow screens in every prompt tab', as
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze()
       for (const v of result.violations)
-        issues.push([mode, route, v.id, v.nodes.slice(0, 3).map(n => [n.target, n.failureSummary])])
+        issues.push([
+          mode,
+          route,
+          v.id,
+          v.nodes.slice(0, 3).map((n) => [n.target, n.failureSummary]),
+        ])
     }
   }
   expect(issues).toEqual([])

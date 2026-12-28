@@ -29,6 +29,10 @@ test('each page has one matching original starter and a complete, self-contained
     }
     assert.match(prompt, /## Acceptance checks/)
     assert.ok(!prompt.includes('](../'), item.id)
+    if (!item.code && item.chapter) {
+      includes(prompt, item.explanation, item.id)
+      includes(prompt, item.technical, item.id)
+    }
     if (item.chapter) {
       includes(prompt, item.example, item.id)
       includes(prompt, item.verify, item.id)
@@ -60,8 +64,16 @@ test('project context is opt-in, scoped to the supplied prompt and trimmed', () 
 test('starter parser rejects a missing block, duplicate ID and malformed code', () => {
   assert.throws(() => parseStarters({ a: 'No examples' }), /Missing entry/)
   const block = [
-    '<!-- entry: sample -->', '**Setup** · Local', '```sh', 'node x.js', '```',
-    '**File** · `x.js`', '```js', 'console.log(1)', '```', '**Apply** · Test',
+    '<!-- entry: sample -->',
+    '**Setup** · Local',
+    '```sh',
+    'node x.js',
+    '```',
+    '**File** · `x.js`',
+    '```js',
+    'console.log(1)',
+    '```',
+    '**Apply** · Test',
   ].join('\n')
   assert.throws(() => parseStarters({ a: block, b: block }), /Duplicate/)
   assert.throws(() => parseStarters({ a: block.replace('**Apply**', '') }), /Incomplete/)

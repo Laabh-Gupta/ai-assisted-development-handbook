@@ -1,0 +1,110 @@
+.studio-demo {
+  display: grid;
+  grid-template-columns: 1.24fr 1fr;
+  max-width: 980px;
+  width: 100%;
+  border-radius: 19px;
+  overflow: clip;
+  background: var(--sheet);
+  box-shadow:
+    0 14px 38px #080e2517,
+    0 1px 0 var(--line);
+  border: 1px solid var(--line);
+}
+.studio-display,
+.studio-settings {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(20px, 3cqi, 38px);
+  min-width: 0;
+  gap: 16px;
+}
+.studio-settings p {
+  font-size: 0.93rem;
+  color: var(--body);
+}
+.studio-settings h3,
+.studio-display h3 {
+  font: 640 clamp(1.3rem, 2.7cqi, 1.95rem) / 1.13 var(--sans);
+  letter-spacing: -0.045em;
+  text-wrap: pretty;
+}
+.studio-display {
+  background: color-mix(in srgb, var(--ink) 6%, var(--sheet));
+  align-items: center;
+  min-height: 280px;
+}
+.studio-display > strong {
+  font-size: 1.22rem;
+  letter-spacing: -0.04em;
+}
+.studio-display code {
+  background: var(--sheet);
+}
+.studio-display.lamp {
+  background: radial-gradient(ellipse 90% 180% at 60% 0, #31474e, #0b1a25);
+  padding: 12px;
+}
+.lamp svg {
+  max-width: 100%;
+  max-height: 390px;
+  width: 100%;
+}
+.lamp small {
+  color: #e3eeeb;
+  font-size: 0.81rem;
+}
+.sculpture {
+  padding-bottom: 20px;
+}
+.sculpture svg {
+  max-height: 340px;
+}
+.address-strip {
+  padding: 8px 14px;
+  background: var(--sheet);
+  border-radius: 24px;
+  width: 100%;
+  font-size: 0.85rem;
+}
+.path-display svg {
+  color: var(--ink);
+}
+.sales-table {
+  width: 100%;
+  text-align: left;
+  border-spacing: 0 6px;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+.sales-table td:last-child {
+  width: 48%;
+}
+.sales-table span {
+  display: block;
+  padding: 2px 6px;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--ink) 23%, transparent) var(--share),
+    transparent var(--share)
+  );
+  border-radius: 5px;
+}
+@container screen (max-width: 705px) {
+  .studio-demo {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+  .studio-display {
+    min-height: 170px;
+  }
+  .studio-display.lamp svg {
+    max-height: 245px;
+  }
+  .studio-settings,
+  .studio-display {
+    padding: 18px;
+    gap: 12px;
+  }
+}

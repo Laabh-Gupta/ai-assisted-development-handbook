@@ -2,18 +2,24 @@
   --panel: var(--sheet);
   position: relative;
   isolation: isolate;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 23px;
+  flex: 1;
+  min-height: clamp(345px, 42cqi, 510px);
+  justify-content: center;
+  padding: clamp(22px, 4.4cqi, 58px);
   background:
     radial-gradient(
-        circle at center,
-        color-mix(in srgb, var(--muted) 13%, transparent) 0.85px,
+      ellipse 80% 95% at 45% 10%,
+      color-mix(in srgb, var(--ink) 9%, transparent),
+      transparent
+    ),
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--muted) 14%, transparent) 0.75px,
         transparent 1px
       )
-      center/14px 14px,
+      0 0 / 17px 17px,
     var(--soft);
-  font-size: 0.94rem;
+  font-size: clamp(0.94rem, 1.6cqi, 1.04rem);
   line-height: 1.48;
   overflow-wrap: anywhere;
   display: flex;
@@ -27,11 +33,13 @@
 }
 .lab .sample {
   background: var(--panel);
-  padding: 21px;
+  padding: clamp(20px, 3.3cqi, 38px);
   width: 100%;
-  max-width: 465px;
+  max-width: 710px;
   border-radius: 12px;
-  box-shadow: var(--shadow);
+  box-shadow:
+    0 12px 42px #07112d12,
+    0 2px 6px #07112d0a;
   border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
@@ -144,7 +152,7 @@
 .lab label:not(.toggle) {
   display: flex;
   width: 100%;
-  max-width: 465px;
+  max-width: 630px;
   flex-direction: column;
   gap: 6px;
   line-height: 1.45;
@@ -885,7 +893,7 @@
     background-position: -200% 0;
   }
 }
-@media (max-width: 600px) {
+@container screen (max-width: 600px) {
   .lab {
     padding: 14px;
     gap: 13px;
@@ -961,7 +969,7 @@
     gap: 3px;
   }
 }
-@media (max-width: 385px) {
+@container screen (max-width: 385px) {
   .lab {
     padding: 10px;
   }

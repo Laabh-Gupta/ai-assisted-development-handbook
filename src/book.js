@@ -67,7 +67,16 @@ const searchRows = [
       : item.chapter
         ? chapterById[item.chapter].title
         : 'Walkthrough',
-    body: [item.description, item.group, item.example, item.type, item.why, item.guide]
+    body: [
+      item.description,
+      item.technical,
+      item.explanation,
+      item.group,
+      item.example,
+      item.type,
+      item.why,
+      item.guide,
+    ]
       .filter(Boolean)
       .join(' '),
   })),

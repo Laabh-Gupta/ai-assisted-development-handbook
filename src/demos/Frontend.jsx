@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useId, useState, useRef } from 'react'
 import { Minus, Plus, SlidersHorizontal } from 'lucide-react'
 import { Slider, Options, Notice, Reset } from './Controls'
 import ChapterArt from '../ChapterArt'
@@ -69,6 +69,7 @@ export function Basket() {
   )
 }
 export function Easing() {
+  const panel = useId()
   const [duration, setDuration] = useState('180 ms')
   const [open, toggle] = useState(false)
   const [filter, setFilter] = useState('All')
@@ -100,7 +101,7 @@ export function Easing() {
           <button
             className="btn"
             ref={button}
-            aria-controls="book-filters"
+            aria-controls={panel}
             aria-expanded={open}
             onClick={() => toggle(!open)}
           >
@@ -108,7 +109,7 @@ export function Easing() {
             Filters
           </button>
         </div>
-        <div id="book-filters" className={'book-filters ' + (open ? 'expanded' : '')} inert={!open}>
+        <div id={panel} className={'book-filters ' + (open ? 'expanded' : '')} inert={!open}>
           <div>
             <Options
               label="Book status"

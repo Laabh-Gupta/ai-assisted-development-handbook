@@ -23,7 +23,11 @@ Use a descriptive heading. Preserve the upstream name of a tool or skill so read
 ```markdown
 ### Resource name
 
-**Resource type** · Explain what it does, when it helps and one limit.
+**Resource type** · Describe what someone can do with it in one plain sentence.
+
+**How it works** · Walk through an everyday task. Say what changes, what the reader sees and why that helps.
+
+**Technical detail** · Name the underlying technique, requirements and important limits.
 
 **Example** · Describe a real task with inputs and an observable outcome.
 
@@ -33,6 +37,12 @@ Use a descriptive heading. Preserve the upstream name of a tool or skill so read
 ```
 
 Add the heading to the guide’s contents table. Include the upstream source where one exists. Use an original illustration with meaningful alternative text when a visual explains the idea better. Identify any installation or external access a reader would need before running a workflow.
+
+## Add an interactive example
+
+Use the entry’s page ID throughout. The [example catalogue](../src/demos/catalog.js) supplies one short instruction describing what to change and what to watch. Provide a React example through the [registry](../src/demos/registry.js) or a [local simulation](../src/demos/cases/). Label simulations and use fictional inputs. Every new skill needs an example. Include a production example only when a reader can meaningfully explore the rule.
+
+Check the gallery, article and expanded view on a phone and a desktop. Confirm keyboard access, reset and the three reading modes. Scope control and label IDs to each instance with React’s `useId` so thumbnails can sit beside an open example. Check the [project packager](../scripts/preview-projects.mjs) and build the downloaded ZIP outside the handbook.
 
 ## Add a production item
 

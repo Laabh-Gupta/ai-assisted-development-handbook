@@ -1,0 +1,117 @@
+.collection.illustrated {
+  max-width: var(--page);
+}
+
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: clamp(16px, 1.7vw, 24px);
+  padding-top: 20px;
+}
+.entry.example-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 0;
+  gap: 0;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s;
+}
+.example-card:has(.entry-main:hover) {
+  border-color: color-mix(in srgb, var(--ink) 52%, var(--line));
+}
+.example-card .entry-main {
+  padding: 18px 20px 14px;
+}
+.example-card .entry-main::after {
+  border-radius: 15px;
+}
+.example-card .entry-main:focus-visible {
+  outline: 0;
+}
+.example-card .entry-main:focus-visible::after {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+.example-card .entry-source {
+  font-size: 0.68rem;
+  letter-spacing: 0.045em;
+  color: var(--ink);
+}
+.example-card .entry-main h3 {
+  font-size: 1.15rem;
+  line-height: 1.26;
+}
+.example-card .entry-main p {
+  margin-top: 7px;
+  font-size: 0.92rem;
+  line-height: 1.48;
+}
+.example-card .entry-tools {
+  padding: 0 16px 16px 20px;
+  justify-content: space-between;
+}
+.example-card .entry-tools .btn.demo-trigger {
+  border-color: var(--line-dark);
+  min-height: 37px;
+  font-size: 0.85rem;
+}
+.example-poster {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background:
+    radial-gradient(
+      ellipse 80% 95% at 45% 10%,
+      color-mix(in srgb, var(--ink) 10%, transparent),
+      transparent
+    ),
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--muted) 14%, transparent) 0.65px,
+        transparent 0.8px
+      )
+      0 0 / 10px 10px,
+    var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+.example-poster .preview-device {
+  position: absolute;
+  width: 760px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(var(--scale, 0));
+}
+.example-poster .preview-device .lab {
+  min-height: 468px;
+  background: transparent;
+  padding: 30px;
+}
+.example-poster *,
+.example-poster *::before,
+.example-poster *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (max-width: 895px) {
+  .filter-bar:has(.layout-group) {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .filter-bar:has(.layout-group) .filter-input {
+    flex: 1 1 calc(100% - 95px);
+  }
+  .filter-bar:has(.layout-group) select {
+    order: 1;
+    flex: 1 1 44%;
+    min-width: 0;
+    max-width: 100%;
+  }
+}

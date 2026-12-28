@@ -22,7 +22,11 @@ Describe the workload, data lifetime, recovery needs and operating budget before
 
 ### Docker
 
-**Container tooling** · Docker packages an application and its runtime dependencies into an image. Separate immutable image contents from configuration and persistent data supplied at runtime.
+**Container tooling** · Package a program with the files and tools it needs so it can run the same way in different places.
+
+**How it works** · An image is the packaged version. A container is a running copy of it. A team can test the same package it plans to release and give each copy its own settings when it starts. Keep passwords and files that must survive a restart outside the package.
+
+**Technical detail** · Docker packages an application and its runtime dependencies into an image. Separate immutable image contents from configuration and persistent data supplied at runtime.
 
 **Example** · Build a report worker once, then run the same image in a test environment and production with different queue endpoints.
 
@@ -32,7 +36,11 @@ Describe the workload, data lifetime, recovery needs and operating budget before
 
 ### Kubernetes
 
-**Container orchestration platform** · Kubernetes reconciles the workloads running on a cluster with declared state. Consider it when scheduling, service discovery or coordinated rollouts justify maintaining a cluster.
+**Container orchestration platform** · Keep several copies of a service running and replace them when they fail or need an update.
+
+**How it works** · Suppose a shop needs three copies of its checkout service. One can start a new version while the others keep serving customers. A readiness check tells the system when that new copy can take traffic. Watch how many copies are actually available while the update is happening.
+
+**Technical detail** · Kubernetes reconciles the workloads running on a cluster with declared state. Consider it when scheduling, service discovery or coordinated rollouts justify maintaining a cluster.
 
 **Example** · Run several API replicas behind a Service. Use readiness checks so a replacement receives traffic only when it can handle requests.
 
@@ -42,7 +50,11 @@ Describe the workload, data lifetime, recovery needs and operating budget before
 
 ### CI/CD
 
-**Delivery practice** · Continuous integration checks changes as they are combined. Continuous delivery keeps a tested build ready for release. Continuous deployment also promotes passing builds automatically.
+**Delivery practice** · Run checks after code changes and prepare a tested version that can be released reliably.
+
+**How it works** · A change can move through tests, packaging and a practice environment before it reaches customers. Stop at the first failed check and keep the working version online. Once the team is satisfied, release the same package that passed those checks.
+
+**Technical detail** · Continuous integration checks changes as they are combined. Continuous delivery keeps a tested build ready for release. Continuous deployment also promotes passing builds automatically.
 
 **Example** · Build one versioned artefact after checks pass, deploy it to staging and promote that same artefact after a smoke test and any required review.
 
@@ -52,7 +64,11 @@ Describe the workload, data lifetime, recovery needs and operating budget before
 
 ### GitHub Actions
 
-**Workflow automation service** · GitHub Actions runs repository workflows in response to events. Declare minimal permissions for each job and isolate work that needs trusted credentials from untrusted contributions.
+**Workflow automation service** · Tell GitHub which jobs to run when something happens in a repository.
+
+**How it works** · Opening a pull request can start a link check. Updating the main branch can start a separate job that publishes the site. Each step produces a result you can inspect. Give a checking job only what it needs to read the files and keep publishing permissions with the release job.
+
+**Technical detail** · GitHub Actions runs repository workflows in response to events. Declare minimal permissions for each job and isolate work that needs trusted credentials from untrusted contributions.
 
 **Example** · On a documentation change, run a local link check in a read-only pull request job. Reserve publishing for an approved release from a trusted branch.
 
@@ -64,7 +80,11 @@ Describe the workload, data lifetime, recovery needs and operating budget before
 
 ### AWS EC2
 
-**Virtual machines** · Amazon EC2 provides virtual machines with configurable compute, storage and networking. The team takes responsibility for the operating system, runtime and replacement process.
+**Virtual machines** · Rent a computer in the cloud when you need to control its operating system and installed software.
+
+**How it works** · A file converter may need a particular system library. Prepare a repeatable setup so a replacement machine can do the same work. Keep files you need later in separate storage and decide who will apply updates, watch capacity and retire machines you no longer need.
+
+**Technical detail** · Amazon EC2 provides virtual machines with configurable compute, storage and networking. The team takes responsibility for the operating system, runtime and replacement process.
 
 **Example** · Run a conversion service that needs a particular native library. Build a repeatable machine image and keep input files in separate storage.
 
@@ -74,7 +94,11 @@ Describe the workload, data lifetime, recovery needs and operating budget before
 
 ### AWS S3
 
-**Object storage** · Amazon S3 stores objects under keys in buckets. It fits durable files, exports and media. Store relational queries and shared state in a suitable database.
+**Object storage** · Store files online so different parts of your app can save and retrieve them by name.
+
+**How it works** · A background job can save a report in a private container called a bucket. Each report has its own name, called a key. After checking the person has access, the app can give them a temporary download link. Treat that link like a key to the file while it works.
+
+**Technical detail** · Amazon S3 stores objects under keys in buckets. It fits durable files, exports and media. Store relational queries and shared state in a suitable database.
 
 **Example** · A reporting job writes a private export using a job-specific key. After checking ownership, the app issues a short-lived download link.
 
@@ -84,7 +108,11 @@ Describe the workload, data lifetime, recovery needs and operating budget before
 
 ### VPC
 
-**Network architecture** · A virtual private cloud defines a network boundary for resources. Subnets, routes and access rules determine which components can communicate. A network boundary alone cannot authorise a user.
+**Network architecture** · Give your cloud resources a private network and decide which parts can talk to one another.
+
+**How it works** · An online shop may need a public entrance, a group of app servers and a private database. Draw the path a visitor’s request should take. Set the routes and access rules so the app can reach the database while a visitor cannot connect to it directly.
+
+**Technical detail** · A virtual private cloud defines a network boundary for resources. Subnets, routes and access rules determine which components can communicate. A network boundary alone cannot authorise a user.
 
 **Example** · A public load balancer forwards traffic to application instances. The database accepts the required connection only from the application tier.
 
@@ -94,7 +122,11 @@ Describe the workload, data lifetime, recovery needs and operating budget before
 
 ### Load balancers
 
-**Traffic distribution** · Load balancers route requests to available backends. Health checks, draining and timeouts determine how traffic behaves as an instance joins or leaves.
+**Traffic distribution** · Share incoming requests among working copies of a service.
+
+**How it works** · A busy website can have several copies handling orders. When one needs an update, stop sending new work to it and let current downloads finish. Once its replacement has passed a readiness check, it can take a share of the new requests.
+
+**Technical detail** · Load balancers route requests to available backends. Health checks, draining and timeouts determine how traffic behaves as an instance joins or leaves.
 
 **Example** · During a release, stop new traffic to an old instance while allowing its existing downloads to finish. Add the replacement after readiness succeeds.
 
@@ -104,7 +136,11 @@ Describe the workload, data lifetime, recovery needs and operating budget before
 
 ### NGINX
 
-**Web server and reverse proxy** · NGINX can serve static files and forward application requests to upstream services. Routing, buffering and cache rules should reflect the needs of each route.
+**Web server and reverse proxy** · Put one entrance in front of a website and direct each request to the right place.
+
+**How it works** · A request for a logo can be answered from a file. A request for a customer’s latest order needs the application. A live feed needs each update passed through promptly. Try one address of each kind and follow the different paths behind the same domain.
+
+**Technical detail** · NGINX can serve static files and forward application requests to upstream services. Routing, buffering and cache rules should reflect the needs of each route.
 
 **Example** · Serve versioned assets directly, forward API requests to the application and configure the live feed so chunks arrive incrementally.
 
@@ -116,7 +152,11 @@ Describe the workload, data lifetime, recovery needs and operating budget before
 
 ### Netlify
 
-**Hosting platform** · Netlify builds and deploys web projects and can create previews for proposed changes. It is useful for reviewing content or layout with the target build pipeline.
+**Hosting platform** · Publish a website from a Git repository and preview proposed changes at their own addresses.
+
+**How it works** · When you push a change, Netlify can check out the code, run your build command and serve the folder it produces. A preview lets you see work in progress without replacing the public site. Check which branch is allowed to publish the version everyone sees.
+
+**Technical detail** · Netlify builds and deploys web projects and can create previews for proposed changes. It is useful for reviewing content or layout with the target build pipeline.
 
 **Example** · Publish a documentation preview for a pull request with sample data. Keep the preview’s configuration separate from production credentials.
 
@@ -126,7 +166,11 @@ Describe the workload, data lifetime, recovery needs and operating budget before
 
 ### Render
 
-**Application hosting platform** · Render hosts web services, background workers and other managed resources. Define the start command, network port, health check and persistent storage requirements explicitly.
+**Application hosting platform** · Run the part of an app that answers web requests or works through jobs in the background.
+
+**How it works** · A report can take several minutes. The web service can accept the request and give the visitor a job number immediately. A worker prepares the file separately and saves it somewhere that survives restarts. The visitor can use the number to check when the report is ready.
+
+**Technical detail** · Render hosts web services, background workers and other managed resources. Define the start command, network port, health check and persistent storage requirements explicitly.
 
 **Example** · Deploy a web endpoint that accepts a report request and a worker that processes the associated job. Put the finished file in durable storage.
 

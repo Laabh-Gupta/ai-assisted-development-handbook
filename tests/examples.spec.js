@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 async function open(page, id) {
   await page.goto('./#/' + id)
-  await page.getByRole('button', { name: /Try example for/ }).click()
+  await page.getByRole('button', { name: /Expand preview for/ }).click()
   const demo = page.getByRole('dialog')
   await expect(demo.locator('.lab')).toBeVisible()
   return demo
@@ -33,7 +33,7 @@ test('tabs have one active tab and support keyboard navigation', async ({ page }
 })
 test('Escape closes the inner navigation before dismissing the example', async ({ page }) => {
   const demo = await open(page, 'skill/pillbase')
-  const trigger = demo.locator('[aria-controls=sections]')
+  const trigger = demo.locator('.pill-nav button[aria-controls]')
   await trigger.click()
   await page.keyboard.press('Escape')
   await expect(trigger).toBeFocused()
@@ -44,6 +44,7 @@ test('Escape closes the inner navigation before dismissing the example', async (
 })
 test('sending fails safely and remembers the draft until a successful retry', async ({ page }) => {
   const demo = await open(page, 'skill/ai-input')
+  await demo.getByLabel('Simulate send failure').check()
   const draft = demo.getByRole('textbox')
   await draft.fill('Line one\nLine two')
   await demo.getByRole('button', { name: 'Send' }).click()
@@ -61,7 +62,7 @@ test('rotation survives mode changes and remains keyboard accessible', async ({ 
   await demo.getByRole('button', { name: 'Points' }).click()
   await expect(model.locator('circle')).toHaveCount(336)
   await expect(model).toHaveAttribute('aria-valuenow', '30')
-  await demo.getByRole('button', { name: 'Reset' }).click()
+  await demo.getByRole('button', { name: 'Reset', exact: true }).click()
   await expect(model).toHaveAttribute('aria-valuenow', '0')
 })
 test('cache reads, invalidation and outage use the model shown on the page', async ({ page }) => {

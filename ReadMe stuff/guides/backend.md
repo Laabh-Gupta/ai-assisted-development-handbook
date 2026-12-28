@@ -23,7 +23,11 @@ Define a request and its observable outcome before selecting a runtime or framew
 
 ### MVC architecture
 
-**Architecture pattern** · Model–view–controller separates domain rules, presentation and request coordination. Put a business rule where every entry point can reuse it.
+**Architecture pattern** · Separate what the app knows, what it shows and how it handles a request.
+
+**How it works** · Suppose a reader wants to keep a library book for another week. The controller takes the request, the model checks the library’s rules, and the view shows a new due date or explains the refusal. You can redesign that message without changing who can renew a book.
+
+**Technical detail** · Model–view–controller separates domain rules, presentation and request coordination. Put a business rule where every entry point can reuse it.
 
 **Example** · A library system checks renewal eligibility in its domain model. A controller handles the request and a view explains the new due date or refusal.
 
@@ -33,7 +37,11 @@ Define a request and its observable outcome before selecting a runtime or framew
 
 ### REST APIs
 
-**API design approach** · REST organises an interface around resources and standard HTTP semantics. Define identifiers, status codes, list ordering, pagination and error shapes as part of the contract.
+**API design approach** · Give apps a predictable way to ask for information or make a change.
+
+**How it works** · Think of the pages in a support inbox. Your browser asks the server for a few tickets, then asks for the next batch using a marker that came with the first reply. Open one ticket and the browser uses its own address to request the details.
+
+**Technical detail** · REST organises an interface around resources and standard HTTP semantics. Define identifiers, status codes, list ordering, pagination and error shapes as part of the contract.
 
 **Example** · A ticket list accepts an opaque cursor and a bounded page size. The response includes a next cursor when more results exist. The detail endpoint returns one ticket.
 
@@ -45,7 +53,11 @@ Define a request and its observable outcome before selecting a runtime or framew
 
 ### Node.js
 
-**JavaScript runtime** · Node.js handles asynchronous I/O on an event loop. Long synchronous computation delays unrelated requests, so move heavy CPU work to a worker when measurement justifies it.
+**JavaScript runtime** · Run JavaScript on a server so it can handle requests, work with files and talk to other services.
+
+**How it works** · Imagine several people uploading large documents. While one upload waits for storage, the server can help someone else. A job that needs lots of calculations can still block other work. Giving that part to a separate worker helps keep the upload page responsive.
+
+**Technical detail** · Node.js handles asynchronous I/O on an event loop. Long synchronous computation delays unrelated requests, so move heavy CPU work to a worker when measurement justifies it.
 
 **Example** · A document service streams uploads to storage and returns a job ID for thumbnail generation. A separate worker performs the conversion.
 
@@ -55,7 +67,11 @@ Define a request and its observable outcome before selecting a runtime or framew
 
 ### Fastify
 
-**Node.js framework** · Fastify groups routes and plugins and supports schemas for validation and response serialisation. Explicit response schemas can narrow the fields an endpoint returns.
+**Node.js framework** · Build a web service in JavaScript and define exactly what each request and reply should contain.
+
+**How it works** · A writer’s account may contain a private email address as well as a public name. For the public profile, write down which fields can go out and what a valid author number looks like. Try an unknown number and make the reply easy for the app to recognise.
+
+**Technical detail** · Fastify groups routes and plugins and supports schemas for validation and response serialisation. Explicit response schemas can narrow the fields an endpoint returns.
 
 **Example** · A public author endpoint returns only a display name and biography. Validate the path parameter and provide a schema for missing authors.
 
@@ -65,7 +81,11 @@ Define a request and its observable outcome before selecting a runtime or framew
 
 ### Express.js
 
-**Node.js framework** · Express.js connects requests to handlers through ordered middleware. Keep parsing, authentication, route-specific permissions and error handling explicit so their order is easy to review.
+**Node.js framework** · Arrange the steps a web request goes through before your JavaScript app responds.
+
+**How it works** · Think of adding a note to a shared workspace. One step reads the request, another checks who sent it and another checks their access to this workspace. Each step can stop with a helpful error. Only requests that pass all of them reach the step that saves the note.
+
+**Technical detail** · Express.js connects requests to handlers through ordered middleware. Keep parsing, authentication, route-specific permissions and error handling explicit so their order is easy to review.
 
 **Example** · A team workspace parses JSON with a size limit, identifies the caller, verifies membership and creates a note. A final error handler formats failures.
 
@@ -75,7 +95,11 @@ Define a request and its observable outcome before selecting a runtime or framew
 
 ### FastAPI
 
-**Python API framework** · FastAPI uses Python types and models to describe inputs, outputs and an OpenAPI contract. Validation handles structure, while business logic decides whether a valid operation is allowed.
+**Python API framework** · Turn Python functions into web services and catch bad input before it reaches your main code.
+
+**How it works** · A booking form needs a start and an end time. You can describe how those values must look so the service can spot a missing or unreadable time. Your own rules still need to check that the booking ends after it starts and that a place is available.
+
+**Technical detail** · FastAPI uses Python types and models to describe inputs, outputs and an OpenAPI contract. Validation handles structure, while business logic decides whether a valid operation is allowed.
 
 **Example** · Accept a reservation with a start and end time. Validate their types, require the end to follow the start and check capacity inside the booking transaction.
 
@@ -85,7 +109,11 @@ Define a request and its observable outcome before selecting a runtime or framew
 
 ### Uvicorn
 
-**ASGI server** · Uvicorn connects network traffic to Python applications using the ASGI interface. It can serve asynchronous HTTP endpoints and WebSocket connections when the application supports them.
+**ASGI server** · Connect a Python web app to visitors who want quick replies or a stream of updates.
+
+**How it works** · A visitor can open a live event feed and leave it running while someone else checks the event schedule. Uvicorn passes both requests to the app. When the first visitor leaves, the app should stop preparing updates for that connection so it can use the space for others.
+
+**Technical detail** · Uvicorn connects network traffic to Python applications using the ASGI interface. It can serve asynchronous HTTP endpoints and WebSocket connections when the application supports them.
 
 **Example** · Run an event dashboard with a normal status route and a live feed. Release each feed subscription when its client disconnects.
 
@@ -95,7 +123,11 @@ Define a request and its observable outcome before selecting a runtime or framew
 
 ### Spring Boot
 
-**Java application framework** · Spring Boot combines Spring configuration, dependency management and application startup conventions. It suits services whose teams want established patterns for configuration, web handlers and persistence.
+**Java application framework** · Set up a Java web service with common pieces already connected.
+
+**How it works** · Consider a shop that accepts returns for a limited time. Spring Boot helps connect the page that receives the request, the code that checks the sale date and the database that records the decision. You supply the shop’s policy and test the last day a return is allowed.
+
+**Technical detail** · Spring Boot combines Spring configuration, dependency management and application startup conventions. It suits services whose teams want established patterns for configuration, web handlers and persistence.
 
 **Example** · A returns service maps an HTTP request to a service method that applies a return window and records the result in one transaction.
 
@@ -105,7 +137,11 @@ Define a request and its observable outcome before selecting a runtime or framew
 
 ### Gunicorn
 
-**Python application server** · Gunicorn runs Python web applications with a master process and workers. Worker type, memory use and timeouts influence how much concurrency the service can handle.
+**Python application server** · Give a Python web app several workers to handle visitors at the same time.
+
+**How it works** · Imagine a counter with three people serving customers. If each person takes on a long report, the next customer must wait. Try moving slow work into a queue and leaving the counter free for short requests. The useful number of workers depends on the work and the available memory.
+
+**Technical detail** · Gunicorn runs Python web applications with a master process and workers. Worker type, memory use and timeouts influence how much concurrency the service can handle.
 
 **Example** · Deploy a WSGI reporting application with a small worker pool. Queue unusually long report generation so it does not occupy every worker.
 

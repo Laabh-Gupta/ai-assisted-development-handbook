@@ -23,7 +23,11 @@ Choose the smallest test that can catch a particular failure. A fast calculation
 
 ### Unit testing
 
-**Testing method** · A unit test checks one small behaviour in isolation. Use it for deterministic rules with boundaries that are easy to miss in a manual review.
+**Testing method** · Check one small rule with inputs whose answers you already know.
+
+**How it works** · If shipping is free from 50 dollars, try one cent below the limit, exactly 50 dollars and one cent above. Changing “at least” to “more than” would break only the middle case. The failing example tells you precisely which part of the rule changed.
+
+**Technical detail** · A unit test checks one small behaviour in isolation. Use it for deterministic rules with boundaries that are easy to miss in a manual review.
 
 **Example** · A shipping calculator waives delivery charges at 5,000 cents. Test 4,999, 5,000 and 5,001 cents using integer amounts.
 
@@ -33,7 +37,11 @@ Choose the smallest test that can catch a particular failure. A fast calculation
 
 ### Integration testing
 
-**Testing method** · An integration test exercises the agreement between real components such as an API handler and a database. It can reveal constraints, transactions and serialisation issues hidden by mocks.
+**Testing method** · Check that the parts of an app still do the right thing when they work together.
+
+**How it works** · A booking screen might look correct even if a second click creates another reservation. Send the same request twice to a test service connected to a separate database. Look at both the replies and the saved rows. There should still be only one booking.
+
+**Technical detail** · An integration test exercises the agreement between real components such as an API handler and a database. It can reveal constraints, transactions and serialisation issues hidden by mocks.
 
 **Example** · Send a booking request to a test API backed by an isolated database. Repeat the request with the same operation key.
 
@@ -45,7 +53,11 @@ Choose the smallest test that can catch a particular failure. A fast calculation
 
 ### Playwright
 
-**Browser automation toolkit** · Playwright drives a browser through user-visible interactions and supports assertions that wait for expected interface states. Prefer accessible names and roles over CSS tied to layout.
+**Browser automation toolkit** · Have a real browser repeat a visitor’s steps and check what they can see along the way.
+
+**How it works** · Choose a filter, open a result and go back. The test can check whether the same filter and page are still selected. Find controls by the names people see and wait for the expected result so the test also works when the page takes a little longer.
+
+**Technical detail** · Playwright drives a browser through user-visible interactions and supports assertions that wait for expected interface states. Prefer accessible names and roles over CSS tied to layout.
 
 **Example** · Sign in with a disposable account, apply a filter, open a record and return. Confirm the filter and selected page survive navigation.
 

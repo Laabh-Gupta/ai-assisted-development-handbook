@@ -4,7 +4,7 @@ By [Laabh Gupta](https://laabh-portfolio.netlify.app/)
 
 A practical, illustrated guide to building software with AI. Read a chapter, try a working example, then take a prompt and a verification step back to your project.
 
-**9 chapters** · **116 skills** · **52 interactive examples** · **32 production rules** · **4 walkthroughs**
+**9 chapters** · **116 skills** · **125 interactive examples** · **32 production rules** · **4 walkthroughs**
 
 **[Read online on GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/)** · [Open the Netlify app](https://ai-assisted-development-handbook.netlify.app/)
 
@@ -35,6 +35,17 @@ The reader groups the 13 source guides into eight skill chapters. The ninth chap
 - [Run a background job](ReadMe%20stuff/recipes/background-jobs.md) and check what happens after a lost acknowledgement.
 - [Test a database restore](ReadMe%20stuff/recipes/database-backups.md) and record time to recovery.
 
+## Try the examples
+
+[Browse the illustrated gallery](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/examples) in grid or list view. Each of the 116 skills and nine of the production rules has an interactive example.
+
+- **Open a title** to try the example inside the article. Read its plain-language explanation or expand **Technical details** for the terminology.
+- **Try example** in the gallery opens the larger view. **Expand** on an article moves your current example into that view and keeps your work when you return. Switch between full and phone widths on larger screens. **Reset preview** restores the starting state.
+- **Download example** gives you a React project with source, styles and a README. Extract it, open the folder and run `npm install` followed by `npm run dev`. The ZIP contains the version you see in the browser. Use the article’s **Code & prompt** for project-specific integration.
+- **Local simulation** means you can change inputs and see what would happen with sample data. The example makes no real bookings, sends no messages and runs no external services.
+
+Try adjusting [a file import](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/progress-ring), switching [a 3D display](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/display-modes), or handling [a double booking](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/fastapi).
+
 ## Take a prompt back to your project
 
 The [example index](ReadMe%20stuff/starters/README.md) pairs every skill, production rule and walkthrough with its commands and sample file. Open [Progress Ring](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/progress-ring) for a component or [Redis caching](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/perf-01) for a production decision.
@@ -57,7 +68,7 @@ Open the local URL printed by Vite. The app runs entirely in the browser. It nee
 
 - **Change reading mode** using the header button. New readers start in dark mode. Cycle through light, paper and dark. The browser remembers your choice.
 - **Find a page** with `/`, `Ctrl K` or `⌘ K`. Move through the results with the arrow keys and open a page with Enter.
-- **Try an example** to open a focused interactive demonstration. Press Escape to return to the page. The examples use synthetic data. Simulations of model, database and network behaviour make no live calls.
+- **Press Escape** to leave a full-size example and return to the page.
 - **Save your place** with bookmarks and “Mark as read”. The browser stores your progress, last page, and display preferences locally.
 - **Share a page** with “Copy link”. The router uses fragments, so a shared page can open directly on a static host.
 
@@ -97,7 +108,7 @@ The Python examples require Python 3.10 or newer. Their tests use a local cache 
 ## Add to the handbook
 
 1. Follow the [contribution guide](ReadMe%20stuff/CONTRIBUTING.md). The Markdown inside [ReadMe stuff](ReadMe%20stuff/) is the source of the articles. The [content reader](scripts/handbook.mjs) assigns each entry to a chapter at build time.
-2. Give a new skill an example and a way to check it. For a visual idea, add a short [demo description](src/demos/catalog.js) and register its React component in [Demo.jsx](src/demos/Demo.jsx). For an idea best explained as a process, add three meaningful steps to [flows.js](src/flows.js).
+2. Give each skill a short plain-language introduction, a concrete explanation, a hands-on example and a way to check it. For a visual example, add an [instruction](src/demos/catalog.js) and register the component in [registry.js](src/demos/registry.js). For a local simulation, add a [case](src/demos/cases/) and [workflow steps](src/flows.js). Check the [download builder](scripts/preview-projects.mjs) includes every file your example needs.
 3. Keep production rule IDs stable. Follow the [Redis example](ReadMe%20stuff/checklists/production-readiness.md#perf-01-cache-repeated-reads-with-redis-when-justified) for the field names and headings.
 4. Add a matching entry to [commands and code](ReadMe%20stuff/starters/) using its stable page ID. Each entry needs a setup note, commands, a named file and an integration note. Include recovery steps for production rules and walkthroughs.
 5. Update the source indexes, collection counts, and expected totals in [the content tests](tests/content.test.mjs). Run the checks above before sending a change.
