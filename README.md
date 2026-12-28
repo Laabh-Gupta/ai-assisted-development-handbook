@@ -4,6 +4,8 @@ A practical, illustrated guide to building software with AI. Read a chapter, try
 
 **9 chapters** · **116 skills** · **52 interactive examples** · **32 production rules** · **4 walkthroughs**
 
+**[Read online on GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/)** · [Open the Netlify app](https://ai-assisted-development-handbook.netlify.app/)
+
 [Read the Markdown edition](ReadMe%20stuff/README.md) · [Open the production checklist](ReadMe%20stuff/checklists/production-readiness.md) · [Run the website](#run-the-website) · [Contribute](#add-to-the-handbook)
 
 ![The handbook’s illustrated cover, search bar, and chapter cards](ReadMe%20stuff/assets/website.webp)
@@ -73,6 +75,12 @@ python -m unittest discover -s "ReadMe stuff/examples" -v
 ```
 
 The Python examples require Python 3.10 or newer. Their tests use a local cache double and SQLite in memory.
+
+## Publishing
+
+[GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/) builds the reader from `main`. The [Pages workflow](.github/workflows/pages.yml) checks the content and examples before it uploads the static `dist/` output. The project uses relative asset URLs and hash-based navigation for both hosting paths.
+
+The [Netlify deployment](https://ai-assisted-development-handbook.netlify.app/) serves the same frontend at the site root. The [Netlify configuration](netlify.toml) defines the build command and publish directory. For a manual update from a checkout linked to this Netlify project, verify the selected site with `netlify status`, run the build and tests, and then run `netlify deploy --prod --no-build --dir dist`. No backend deployment or API credentials are needed for the reader.
 
 ## Add to the handbook
 
