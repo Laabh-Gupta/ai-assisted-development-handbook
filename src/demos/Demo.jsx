@@ -1,3 +1,5 @@
+import * as Compare from './Compare'
+import * as Practice from './Practice'
 import * as Design from './Design'
 import * as Visuals from './Visuals'
 import * as Experience from './Experience'
@@ -13,6 +15,8 @@ import './lab.css'
 import './showcase.css'
 
 const groups = {
+  Compare,
+  Practice,
   Design,
   Visuals,
   Experience,

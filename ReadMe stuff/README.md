@@ -4,7 +4,7 @@ Practical guides for **building and shipping apps with an AI coding assistant**.
 
 ![Describe the change, choose a pattern, test the failure path and verify the release.](assets/handbook.svg)
 
-[116 entries in 13 guides](#topic-guides) · [32 production checks](checklists/production-readiness.md) · [4 worked recipes](#implementation-recipes) · [Commands and code](starters/README.md) · [Run the examples](#run-the-examples) · [Licence](#licence)
+[284 entries in 21 guides](#topic-guides) · [New skills](#new-skills) · [32 production checks](checklists/production-readiness.md) · [4 worked recipes](#implementation-recipes) · [Commands and code](starters/README.md) · [Run the examples](#run-the-examples) · [Licence](#licence)
 
 [Find the commands, example file and full prompt for any page](starters/README.md). In the web reader, **Copy prompt** includes the setup and code as well as the task and acceptance checks.
 
@@ -38,6 +38,42 @@ Every entry includes a description, an example and a verification step. The coll
 | [Cloud Infrastructure and Deployment](guides/cloud-and-deployment.md) | 11 | Containers, hosting, networks and automated releases |
 | [Testing and Quality](guides/testing.md) | 3 | Unit, integration and browser tests |
 | [Languages and Developer Tools](guides/developer-tools.md) | 11 | Languages, version control, runtimes and editors |
+
+## New skills
+
+[Browse by chapter or source](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/new) or jump into any section below. These guides add 168 lessons to the first 116. Each lesson has a local exercise, source reference and a link to commands, example code and a prompt.
+
+| Chapter | Lessons | Inside |
+| --- | ---: | --- |
+| [UI Design](guides/field-ui-design.md) | 12 | Before and after · Visual systems · Design briefs and handoff |
+| [User Experience](guides/field-ux-design.md) | 8 | Accessibility in practice · Interface reviews and feedback |
+| [Frontend & Motion](guides/field-frontend.md) | 32 | React and layout · Vue applications · Mobile interfaces · Expo projects · Loading and discovery |
+| [Backend & APIs](guides/field-backend.md) | 25 | API design and documentation · Services and event flows · Concurrent work and cleanup · Cloudflare services |
+| [Databases & Data](guides/field-databases.md) | 12 | Postgres and query planning · Changes and dependencies · Pipelines and data quality |
+| [AI & Data Science](guides/field-ai.md) | 14 | Search and ranking · Model quality and evaluation · Assistant instructions and tools |
+| [Tools & Workflows](guides/field-tools.md) | 38 | From idea to plan · Code structure and maintenance · Working with coding assistants · Branches and code reviews · Project documentation · Build tools and scripts |
+| [Testing & Release](guides/field-deployment.md) | 27 | Testing strategy · Framework tests · Pipelines and infrastructure · Mobile delivery · Production insights · Incident response |
+
+The [Image Comparison Slider](guides/field-ui-design.md#image-comparison-slider) uses an original illustration and implementation inspired by [Le Thanh on 21st.dev](https://21st.dev/@minhxthanh/components/image-comparison-slider). Try it with a mouse, a touch screen or arrow keys.
+
+### GitHub skill sources
+
+These 167 lessons teach a concrete idea from each skill. Their exercises use original examples with fictional data. Each link below opens the revision reviewed for this edition. Individual guides link directly to the corresponding `SKILL.md` and licence. The authors of the linked projects retain their rights. Separate tools and services can have their own costs.
+
+| Project | Skills | Topics | Upstream licence |
+| --- | ---: | --- | --- |
+| [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00) | 6 | Accessibility, performance and search visibility | MIT |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97) | 6 | React, mobile development and interface reviews | MIT |
+| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills/tree/5f0a59a4b58fd4e1eac60b95447bfb8005412902) | 6 | From a design brief to interface components | Apache-2.0 |
+| [cloudflare/skills](https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad) | 7 | Edge services, state and agents | Apache-2.0 |
+| [supabase/agent-skills](https://github.com/supabase/agent-skills/tree/c9be0e931b7930f7d02126d04774d904c381e7d7) | 1 | Postgres query and schema checks | MIT |
+| [obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) | 11 | Planning, testing, debugging and review | MIT |
+| [mattpocock/skills](https://github.com/mattpocock/skills/tree/a4351dd7ce7ab86cc94a183efb05abaccbae2470) | 12 | Architecture, research, specifications and handoffs | MIT |
+| [expo/skills](https://github.com/expo/skills/tree/759923e0f388dbdab41d014a47fbf87a74bf6621) | 14 | Native design, Expo and app delivery | MIT |
+| [vuejs-ai/skills](https://github.com/vuejs-ai/skills/tree/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78) | 6 | Vue components, state and testing | MIT |
+| [getsentry/skills](https://github.com/getsentry/skills/tree/6bc9c0e69772c3511c424a063e78f396566927dd) | 8 | Project instructions, code review and prompts | Apache-2.0 |
+| [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/72b50b3a8e3730d0d4f715cb8202740894414f74) | 16 | Documentation, testing, interfaces and tooling | MIT |
+| [wshobson/agents](https://github.com/wshobson/agents/tree/6bd882757248cbe78282d8625b61fec169bf3045) | 74 | Backend design, data, AI, delivery and reliability | MIT |
 
 ## A brief you can reuse
 

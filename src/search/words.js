@@ -1,6 +1,11 @@
 // Collapse spelling variants and common ways of describing the same thing.
 // Keep distinct intents (for example, payments and permissions) separate.
 const families = [
+  'beginner beginners novice novices newcomers newcomer',
+  'flaky flakey intermittent intermittently',
+  'handoff handover handoffs handovers',
+  'diagram diagrams diagramming',
+  'homepage homepages',
   'api apis',
   'ai chatgpt llm llms',
   'website webpage webpages site sites websites',

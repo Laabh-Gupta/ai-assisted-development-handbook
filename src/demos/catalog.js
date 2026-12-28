@@ -1,3 +1,4 @@
+import { practiceHints } from './practiceHints.js'
 // A button appears only when there is a local, interactive example.
 export const caseHints = {
   'integration-testing':
@@ -98,6 +99,9 @@ export const caseHints = {
 
 export const demos = {
   ...caseHints,
+  ...practiceHints,
+  'image-comparison-slider':
+    'Drag the divider, use the arrow keys or choose a view to compare the same mountain lake by day and night.',
   vite: 'Change the base to ./ and follow the cover URL from the local build to the published folder.',
   'tailwind-css':
     'Change the button’s job, spacing and corners. Watch the list of style names update.',
@@ -183,6 +187,7 @@ export const demos = {
 // Simulations run on fixed local data. They never call an external service.
 export const simulations = new Set([
   ...Object.keys(caseHints),
+  ...Object.keys(practiceHints),
   'vite',
   'tailwind-css',
   'streamlit',

@@ -81,7 +81,7 @@ test('the booking exercise distinguishes bad times and a full room without a net
 })
 
 test('all inline examples fit a 320 pixel screen and load in the reader', async ({ page }) => {
-  test.setTimeout(150000)
+  test.setTimeout(Math.max(150000, pages.length * 1000))
   await page.setViewportSize({ width: 320, height: 720 })
   const problems = []
   page.on('pageerror', (error) => problems.push(error.message))
@@ -91,7 +91,7 @@ test('all inline examples fit a 320 pixel screen and load in the reader', async 
     await expect(stage(page)).toBeVisible()
     const issue = await page
       .locator(
-        'html,.preview-window,.preview-bar,.preview-bed,.lab,.lab .sample,.case-study,.studio-demo,.case-work',
+        'html,.preview-window,.preview-bar,.preview-bed,.lab,.lab .sample,.case-study,.studio-demo,.case-work,.practice,.practice-input,.practice-output,.compare-demo,.skill-figure',
       )
       .evaluateAll((els) =>
         els
@@ -112,7 +112,7 @@ for (const mode of ['dark', 'light', 'paper']) {
         (mode) => localStorage.setItem('handbook:theme', JSON.stringify(mode)),
         mode,
       )
-      test.setTimeout(240000)
+      test.setTimeout(Math.max(240000, pages.length * 1650))
       const violations = []
       await page.setViewportSize({ width: 1080, height: 880 })
       for (const item of pages) {

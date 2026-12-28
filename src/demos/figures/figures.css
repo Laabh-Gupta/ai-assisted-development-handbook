@@ -1,0 +1,307 @@
+.skill-figure {
+  --fig-accent: var(--blue);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--sheet);
+  border: 1px solid var(--line-dark);
+  border-radius: 13px;
+  padding: clamp(12px, 3.5cqi, 21px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.skill-figure svg {
+  flex: none;
+}
+.fig-row,
+.fig-action,
+.fig-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fig-row > span:last-child:not(:first-child) {
+  margin-inline-start: auto;
+}
+.fig-action {
+  display: inline-flex;
+  align-self: flex-start;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #234a9b;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.fig-action.quiet,
+.fig-input,
+.fig-quote,
+.fig-chip {
+  background: var(--soft);
+  color: var(--text);
+  border: 1px solid var(--line-dark);
+}
+.fig-action.is-focused {
+  outline: 2px solid var(--fig-accent);
+  outline-offset: 2px;
+}
+.fig-dialog,
+.fig-plot,
+.fig-page,
+.figure-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fig-dialog > strong {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.fig-input,
+.fig-quote {
+  padding: 9px 12px;
+  border-radius: 7px;
+}
+.fig-quote {
+  border-inline-start: 3px solid var(--fig-accent);
+}
+.fig-muted {
+  font-size: 0.79rem;
+  color: var(--body);
+}
+.fig-orphan {
+  border-top: 1px dashed var(--muted);
+  padding-top: 17px;
+  margin-top: 8px;
+}
+.fig-booking {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.fig-booking .fig-action {
+  font-size: inherit;
+  max-width: 100%;
+  gap: 4px;
+  padding-inline: 9px;
+}
+.fig-page.is-serif strong {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+.fig-page.is-serif {
+  gap: 19px;
+}
+.fig-page .fig-row {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+.fig-page.is-raised .fig-row {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 10px;
+  box-shadow: 0 5px 12px #0d183018;
+}
+.fig-paint {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 32px;
+  height: 37px;
+  background: linear-gradient(155deg, #ffc884 35%, #e87b4a 35% 56%, #673638 56%);
+  border-radius: 5px;
+}
+.fig-paint.style-1 {
+  background: linear-gradient(39deg, #154338 0 38%, #388172 38% 60%, #f6d891 60%);
+}
+.fig-paint.style-2 {
+  background: linear-gradient(25deg, #3e446e 0 35%, #9a99cc 35% 58%, #f7d3c2 58%);
+}
+.fig-paint.style-3 {
+  background: linear-gradient(150deg, #f8c6af 35%, #de5349 35% 56%, #812c3a 56%);
+}
+.fig-paint.fig-large {
+  width: 74px;
+  height: 82px;
+}
+.fig-catalog {
+  display: grid;
+  gap: 9px;
+}
+.fig-catalog.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fig-catalog.grid .fig-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.fig-catalog.grid .fig-paint {
+  width: 100%;
+}
+.figure-rail {
+  gap: 9px;
+}
+.figure-rail .fig-row {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.figure-rail .fig-row strong:last-child {
+  margin-left: auto;
+}
+.figure-rail.stacked {
+  max-width: 184px;
+  width: 100%;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 12px;
+}
+.figure-rail.stacked .fig-action {
+  align-self: stretch;
+}
+.figure-rail.stacked .fig-row strong:last-child {
+  margin-left: 0;
+}
+.fig-chip {
+  border-radius: 5px;
+  padding: 4px 7px;
+}
+.fig-row .fig-chip:last-child:not(:first-child) {
+  margin: 0;
+}
+.fig-chip.picked {
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+.fig-device {
+  display: grid;
+  margin: 0 auto;
+  max-width: 190px;
+  border: 1px solid var(--line-dark);
+  border-radius: 8px 8px 22px 22px;
+  overflow: hidden;
+}
+.fig-device > .fig-action {
+  margin: 15px 12px 0;
+}
+.fig-inset {
+  background: repeating-linear-gradient(135deg, var(--line-dark) 0 2px, var(--soft) 2px 6px);
+}
+.fig-switch {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2px;
+  width: 32px;
+  height: 19px;
+  border-radius: 18px;
+  background: #667189;
+}
+.fig-switch.is-on {
+  justify-content: flex-end;
+  background: #137656;
+}
+.fig-switch::before {
+  content: '';
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  background: #fff;
+}
+.fig-sheet {
+  position: relative;
+  isolation: isolate;
+  height: 162px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(150deg, #14354b 0 48%, #276961 48% 60%, #184b4b 60%);
+  padding: 10px;
+  color: white;
+}
+.fig-sheet > div {
+  position: absolute;
+  inset: auto 5px 0;
+  border-radius: 12px 12px 0 0;
+  padding: 10px 14px;
+  background: var(--sheet);
+  color: var(--text);
+  display: grid;
+  gap: 8px;
+}
+.fig-sheet i {
+  width: 32px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line-dark);
+  justify-self: center;
+}
+.fig-length {
+  height: 9px;
+  border-radius: 4px;
+  background: var(--blue);
+}
+.fig-plot > span {
+  font-size: 0.75rem;
+  color: var(--body);
+}
+.fig-plot b {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-weight: 500;
+}
+.fig-track {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--line);
+  margin-top: 5px;
+  overflow: hidden;
+}
+.fig-track i {
+  height: 100%;
+  display: block;
+  background: var(--fig-accent);
+  border-radius: inherit;
+}
+.fig-plot > div:first-of-type .fig-track i {
+  background: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fig-track i {
+    transition: width 0.18s ease-out;
+  }
+  .fig-moving {
+    transition: transform 0.4s cubic-bezier(0.3, 1.28, 0.4, 1);
+  }
+  .fig-fade {
+    animation: fig-appear 0.3s ease-out;
+  }
+  .fig-pop {
+    animation: fig-bounce 0.28s ease-out;
+  }
+  .fig-grow {
+    animation: fig-zoom 0.38s ease-out;
+  }
+  @keyframes fig-appear {
+    from {
+      opacity: 0.3;
+    }
+  }
+  @keyframes fig-bounce {
+    0% {
+      transform: scale(0.92);
+    }
+    65% {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes fig-zoom {
+    from {
+      transform: translateX(-38px) scale(0.44);
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { locateSource, skillSourceKey } from './sources.js'
 import { clean, tokenize, forms } from './words.js'
 import { ruleTasks } from './ruleTasks.js'
 import { skillTasks } from './skillTasks.js'
@@ -68,6 +69,17 @@ const destinations = new Map([
   ['ai', 'chapter-ai'],
   ['production', 'chapter-production'],
   ['demos', 'examples'],
+  ['new skills', 'new'],
+  ['github skills', 'new'],
+  ['containerize', 'docker'],
+  ['containerise', 'docker'],
+  ['continuous integration', 'cicd'],
+  ['continuous delivery', 'cicd'],
+  ['api endpoints', 'rest-apis'],
+  ['free github skills', 'new'],
+  ['new skill', 'new'],
+  ['newest skills', 'new'],
+  ['latest skills', 'new'],
   ['examples', 'examples'],
 ])
 const generic = new Set([
@@ -109,6 +121,8 @@ function pages({ chapters, items, recipes }) {
       detail: item.code || chapterNames[item.chapter] || 'Walkthrough',
       url: '#/' + kind + '/' + item.id,
       description: item.description,
+      sourceSkill: item.sourceSkill,
+      sourceOwner: item.sourceSkill ? item.sources[0]?.url.split('/')[3] : undefined,
       category: item.code ? item.group : '',
       tasks: skillTasks[item.id] || ruleTasks[item.id] || [],
       subject: [item.type, item.group, item.guide, chapterNames[item.chapter]],
@@ -140,6 +154,15 @@ function pages({ chapters, items, recipes }) {
       kind: 'index',
       description: 'Try working demos and download the example projects.',
     },
+    {
+      id: 'new',
+      title: 'New skills',
+      url: '#/new',
+      detail: 'Latest additions',
+      kind: 'index',
+      description: 'Explore recent GitHub skills and the featured 21st.dev component.',
+      tasks: ['Find the newest free GitHub skills and try a fresh example.'],
+    },
     ...chapters.map((ch) => ({
       id: 'chapter-' + ch.id,
       title: ch.title,
@@ -166,6 +189,7 @@ function indexPage(page) {
   if (key.length <= 26 && !weights.has(key)) weights.set(key, 1.6)
   const scenarios = (page.tasks || []).map((text) => ({ text, words: index(text, 1.35) }))
   index(page.description, 1.05)
+  if (page.sourceSkill) index(page.sourceSkill + ' ' + page.sourceOwner, 1.13)
   if (aliases[page.id]) index(aliases[page.id], 1.38)
   if (page.category) index(page.category, 0.78)
   if (page.kind === 'rule')
@@ -181,7 +205,15 @@ function indexPage(page) {
     )
   index((page.subject || []).filter(Boolean).join(' '), 0.63)
   index((page.body || []).filter(Boolean).join(' '), 0.56)
-  return { page, weights, key, slug: compact(page.id), title, scenarios }
+  return {
+    page,
+    weights,
+    key,
+    slug: compact(page.id),
+    sourceKey: page.sourceSkill ? compact(page.sourceSkill) : null,
+    title,
+    scenarios,
+  }
 }
 
 // Only allow a small edit distance. Swapping adjacent letters counts as one
@@ -330,6 +362,17 @@ export function createSearch(book) {
     const input = value.trim().slice(0, 640)
     if (!input) return browse
     // Index on the first search, not on the cover's initial render.
+    if (skillSourceKey(input)) {
+      const matches = new Set(locateSource(book.items, input).map((item) => item.id))
+      return catalog
+        .filter(
+          (page) =>
+            matches.has(page.id) &&
+            (kind === 'all' || kind === page.kind) &&
+            (!ids || ids.has(page.id)),
+        )
+        .map((page) => format({ page }, 'Source match · ' + page.description))
+    }
     if (!rows) {
       rows = catalog.map(indexPage)
       byId = new Map(rows.map((row) => [row.page.id, row]))
@@ -356,6 +399,7 @@ export function createSearch(book) {
       const { page } = row
       const exact =
         row.key === key ||
+        row.sourceKey === key ||
         page.id === codeId ||
         row.slug === key ||
         destinations.get(query) === page.id
@@ -363,6 +407,10 @@ export function createSearch(book) {
       const prefix = !group && !browseType && key.length >= 2 && row.key.startsWith(key)
       const found = score(row, terms, total)
       let rank = found.score
+      // A spelling correction that covers a whole name (e.g. Pythn → Python)
+      // is stronger than a matching word in several specialist titles.
+      if (terms.length === 1 && terms[0].quality < 1 && terms[0].choices.includes(row.key))
+        rank += 0.45
       if (browseType === page.kind) rank = 1.5
       else if (prefer === page.kind) rank *= 1.4
       if (page.category && page.category.toLowerCase().startsWith(query) && query.length >= 4)

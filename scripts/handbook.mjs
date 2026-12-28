@@ -93,6 +93,7 @@ function guide(name) {
       type,
       description,
       group,
+      sourceSkill: field(block, 'Source skill')?.replaceAll('`', ''),
       explanation: field(block, 'How it works'),
       technical: field(block, 'Technical detail'),
       example: field(block, 'Example'),
@@ -156,7 +157,7 @@ export function readBook() {
     const entries =
       id === 'production'
         ? rules()
-        : parts.flatMap((name) =>
+        : [...parts, 'field-' + id].flatMap((name) =>
             guides[name].filter(
               (item) =>
                 name !== 'data-and-ml' || dataTopics.includes(item.title) === (id === 'databases'),

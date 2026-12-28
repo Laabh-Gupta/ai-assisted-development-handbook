@@ -931,3 +931,65 @@
   color: var(--body);
   font-weight: 400;
 }
+
+.source-filters,
+.source-filters label,
+.source-filters a,
+.skill-attribution {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px 14px;
+  flex-wrap: wrap;
+  font: 550 0.9rem/1.5 var(--sans);
+  color: var(--body);
+}
+.source-filters {
+  margin: 0 0 16px;
+}
+.source-filters a,
+.skill-attribution .external {
+  color: var(--blue);
+}
+.source-filters a:hover,
+.skill-attribution .external:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.source-filters select {
+  color: var(--text);
+  padding: 8px 11px;
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  background: var(--sheet);
+  max-width: 100%;
+}
+.skill-attribution {
+  justify-content: flex-start;
+  margin-top: 16px;
+}
+.skill-attribution .external {
+  font-size: 0.91rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.skill-attribution > span {
+  color: var(--muted);
+  font: 500 0.76rem var(--mono);
+}
+
+.skill-attribution .btn {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+.skill-install-note {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  .skill-attribution .btn {
+    margin-inline-start: 0;
+  }
+}

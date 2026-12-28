@@ -10,6 +10,7 @@ export const ruleTasks = {
     'Avoid hitting a database multiple times for the same request.',
   ],
   'perf-02': [
+    'Stop a search field sending too many API requests as a person types.',
     'Stop sending an API request for every letter typed into a search box.',
     'Wait until someone stops typing before fetching suggestions.',
     'Reduce calls on each keystroke and ignore stale autocomplete results.',
@@ -71,6 +72,7 @@ export const ruleTasks = {
     'Acknowledge a click immediately and confirm the action in the background.',
   ],
   'ux-03': [
+    'Stop everything moving while a page loads and images appear.',
     'Stop the page jumping around when images or fonts load.',
     'Keep buttons from moving when new content appears.',
     'Fix unexpected layout shifts and reserve space for delayed content.',

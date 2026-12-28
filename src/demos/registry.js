@@ -1,5 +1,7 @@
+import { practiceHints } from './practiceHints.js'
 // Used for rendering and for generating the corresponding standalone React project.
 const components = {
+  'image-comparison-slider': ['Compare', 'Compare'],
   vite: ['Studio', 'Paths'],
   'tailwind-css': ['Studio', 'Variants'],
   streamlit: ['Studio', 'Sheet'],
@@ -62,5 +64,6 @@ const components = {
 }
 
 export function entryPoint(id) {
+  if (Object.hasOwn(practiceHints, id)) return ['Practice', 'Practice']
   return components[id] || ['CaseStudy', 'CaseStudy']
 }

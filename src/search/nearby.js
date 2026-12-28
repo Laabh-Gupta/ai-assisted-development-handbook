@@ -1,3 +1,4 @@
+import { fieldTopics } from './fieldTopics.js'
 // Group techniques that solve related problems. Only the strongest direct
 // match supplies suggestions, so longer searches stay focused.
 const topicGroups = [
@@ -67,7 +68,7 @@ const topicGroups = [
 ]
 
 export const nearby = new Map()
-for (const group of topicGroups) {
+for (const group of [...topicGroups, ...fieldTopics]) {
   for (const id of group) {
     if (!nearby.has(id)) nearby.set(id, new Set())
     for (const other of group) if (other !== id) nearby.get(id).add(other)

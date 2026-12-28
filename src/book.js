@@ -2,6 +2,7 @@ import book from 'virtual:handbook'
 import { createSearch } from './search/index.js'
 export const { chapters, items, recipes } = book
 export const skills = items.filter((item) => !item.code)
+export const additions = skills.filter((item) => item.guide.startsWith('field-'))
 export const rules = items.filter((item) => item.code)
 export const production = chapters.find((ch) => ch.id === 'production')
 export const byId = Object.fromEntries([...items, ...recipes].map((item) => [item.id, item]))
@@ -21,6 +22,7 @@ export function resolvePage(route) {
     return { kind: 'home', title: bookName }
   if (kind === 'bookmarks' && !id) return { kind, title: 'Bookmarks' }
   if (kind === 'examples' && !id) return { kind, title: 'Interactive examples' }
+  if (kind === 'new' && !id) return { kind, title: 'New skills' }
   if (kind === 'skills' && !id) return { kind, title: 'Skill index' }
   if (kind === 'chapter' && Object.hasOwn(chapterById, id)) {
     const chapter = chapterById[id]

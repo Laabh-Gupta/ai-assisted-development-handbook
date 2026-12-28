@@ -25,7 +25,7 @@ const demoButtons = (page) => page.getByRole('button', { name: /Try example for/
 const dialog = (page) => page.getByRole('dialog')
 
 test('each chapter, skill, rule and recipe has a working direct link', async ({ page }) => {
-  test.setTimeout(120000)
+  test.setTimeout(Math.max(120000, book.items.length * 1100))
   const failures = []
   await capture(page)
   page.on('pageerror', (error) => failures.push(error.message))
@@ -72,7 +72,7 @@ test('each chapter, skill, rule and recipe has a working direct link', async ({ 
 test('every interactive example opens, fits a small phone, and returns focus on Escape', async ({
   page,
 }) => {
-  test.setTimeout(120000)
+  test.setTimeout(Math.max(120000, book.items.length * 1100))
   const errors = []
   page.on('pageerror', (err) => errors.push(err.message))
   await page.setViewportSize({ width: 320, height: 690 })
@@ -211,7 +211,7 @@ test('reading stays available when storage and clipboard permissions are denied'
   )
 })
 test('common pages pass the automated WCAG A and AA checks', async ({ page }) => {
-  test.setTimeout(120000)
+  test.setTimeout(Math.max(120000, book.items.length * 1100))
   const problems = []
   for (const route of [
     '',
@@ -236,11 +236,14 @@ test('common pages pass the automated WCAG A and AA checks', async ({ page }) =>
 
 test('skill index and colophon links lead to working entries', async ({ page }) => {
   await page.goto('./')
-  await page.getByRole('link', { name: '116 skills' }).click()
+  const skills = book.items.filter((item) => !item.code)
+  await page.getByRole('link', { name: skills.length + ' skills' }).click()
   await expect(heading(page)).toHaveText('Skill index')
-  await expect(page.locator('.entry')).toHaveCount(116)
+  await expect(page.locator('.entry')).toHaveCount(skills.length)
   await page.getByLabel('Chapter', { exact: true }).selectOption('ui-design')
-  await expect(page.locator('.entry')).toHaveCount(13)
+  await expect(page.locator('.entry')).toHaveCount(
+    skills.filter((item) => item.chapter === 'ui-design').length,
+  )
   await page.goBack()
   await page.locator('.colophon summary').click()
   await page.getByRole('link', { name: 'GlowCard effect' }).click()
@@ -314,7 +317,7 @@ test('saved themes are honoured and unrecognised values fall back to dark', asyn
 })
 
 test('paper and light remain readable on narrow screens in every prompt tab', async ({ page }) => {
-  test.setTimeout(120000)
+  test.setTimeout(Math.max(120000, book.items.length * 1100))
   await page.setViewportSize({ width: 360, height: 800 })
   const issues = []
   await page.goto('./')

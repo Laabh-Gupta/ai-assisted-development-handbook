@@ -4,6 +4,27 @@
 
 A good contribution helps someone decide **when to use a technique, how to try it and what would count as success**. Use a small, reproducible example that works outside your project. A clear correction with a source is welcome too.
 
+## Check for an existing lesson
+
+Paste a 21st.dev component link or a GitHub `SKILL.md` URL into the [full skill index](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skills). To check a candidate from a local checkout, run one of these commands from the repository root.
+
+```sh
+npm run skills:check -- "https://21st.dev/@minhxthanh/components/image-comparison-slider"
+npm run skills:check -- "https://github.com/obra/superpowers/tree/main/skills/test-driven-development"
+npm run skills:check -- "Image Comparison Slider" "drag a line between two snapshots"
+```
+
+The checker looks up existing names, IDs, GitHub skill paths and 21st.dev component addresses in the local book. It also suggests related lessons to inspect. It ignores URL query strings, GitHub revisions and common 21st.dev preview suffixes. It never opens the URL, spends a copy, installs code or publishes changes. A missing exact match can still mean that another lesson already teaches the idea.
+
+For a new selection, look at recent or popular entries and choose one that solves a concrete problem missing from the book. Respect the service’s copy limits and each author’s licence. Credit the source and write original examples. If the terms are unclear, link to the source and avoid reproducing protected code or artwork.
+
+## Add a GitHub skill lesson
+
+1. Check the repository, licence, intended task and dependencies. Link the reviewed revision of its `SKILL.md` and licence. A downloadable file can include scripts that need separate review.
+2. Follow the [hybrid search entry](guides/field-ai.md#hybrid-search) and [its starter](starters/field-ai.md#hybrid-search). Use the exact upstream name in **Source skill** and a plain-language heading for readers. Keep installation optional.
+3. Write a small exercise with fictional inputs and a deterministic result. Register it under [exercises](../src/demos/exercises/), give it a [hint](../src/demos/practiceHints.js), and include the same worked calculation in the standalone sample. Use a dedicated component for ideas that call for a visual interaction.
+4. Add [search phrases](../src/search/fieldTasks.js), [related lessons](../src/search/fieldTopics.js), links in both indexes and the project in [the source table](README.md#github-skill-sources). Check the article, ZIP and copy buttons. Run the unit tests, production build and browser tests below.
+
 ## Choose a home
 
 | Contribution | Location | Example |
@@ -81,6 +102,8 @@ Link closely related pages in [related topics](../src/search/nearby.js) where he
 - [ ] My examples use fictional data. The change contains no private paths, tokens, customer data or copied third-party assets.
 - [ ] I included test instructions and checked both the expected result and a failure case.
 - [ ] I have permission to contribute this work under the [applicable licences](../LICENSE).
+
+For the reader, run `npm test`, `npm run build` and `npm run test:browser`. See [Build and verify](../README.md#build-and-verify) for prerequisites.
 
 For Python samples run `python -m unittest discover -s "ReadMe stuff/examples" -v` from the root. Include the command and result in the pull request. Describe any outside dependency you could not test. For a documentation-only change, describe how you checked the example and links.
 

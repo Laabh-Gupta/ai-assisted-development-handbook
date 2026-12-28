@@ -15,7 +15,9 @@ const recipeIds = book.recipes.map((r) => r.id)
 
 test('each skill and each rule has exactly one chapter and an address', () => {
   assert.equal(book.chapters.length, 9)
-  assert.equal(skills.length, 116)
+  // Retain the original catalogue while allowing new source guides to grow.
+  assert.equal(skills.filter((s) => !s.guide.startsWith('field-')).length, 116)
+  assert.ok(skills.length > 116)
   assert.equal(rules.length, 32)
   assert.equal(recipeIds.length, 4)
   assert.equal(new Set([...ids, ...recipeIds]).size, ids.length + recipeIds.length)

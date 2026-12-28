@@ -11,9 +11,50 @@ import {
 } from 'lucide-react'
 import ChapterArt from './ChapterArt'
 import { useReader, useStored, IconButton } from './shared'
-import { chapters, byId, skills, rules, chapterURL, count, pageURL, repoURL, recipes } from './book'
+import {
+  chapters,
+  byId,
+  skills,
+  additions,
+  rules,
+  chapterURL,
+  count,
+  pageURL,
+  repoURL,
+  recipes,
+} from './book'
 import { demos } from './demos/catalog'
 import { Brand } from './Header'
+import { SplitView } from './demos/Compare'
+import { useState } from 'react'
+
+function NewSkills() {
+  const [amount, setAmount] = useState(48)
+  const featured = byId['image-comparison-slider']
+  if (!featured) return null
+  return (
+    <section className="new-skills" aria-labelledby="new-title">
+      <div>
+        <span className="mono eyebrow">New in the handbook</span>
+        <h2 id="new-title">
+          <a href={pageURL(featured)}>
+            {featured.title}
+            <ArrowUpRight size={22} aria-hidden="true" />
+          </a>
+        </h2>
+        <p>
+          Drag the divider to compare two views of the same lake. Open the lesson for the React
+          code, or browse{' '}
+          {count(additions.filter((item) => item.sourceSkill).length, 'new GitHub skill')}.
+        </p>
+        <a className="new-link" href="#/new">
+          Browse all {additions.length} additions <ArrowRight size={17} aria-hidden="true" />
+        </a>
+      </div>
+      <SplitView amount={amount} setAmount={setAmount} />
+    </section>
+  )
+}
 
 function Byline() {
   return (
@@ -128,13 +169,18 @@ export function Home() {
           <h2 id="chapters" tabIndex="-1">
             Table of contents
           </h2>
-          <div className="layout-group" role="group" aria-label="Chapter view">
-            <IconButton label="Grid view" aria-pressed={!list} onClick={() => setLayout('grid')}>
-              <LayoutGrid size={17} />
-            </IconButton>
-            <IconButton label="List view" aria-pressed={list} onClick={() => setLayout('list')}>
-              <List size={19} />
-            </IconButton>
+          <div className="chapter-actions">
+            <a className="new-link" href="#/new">
+              New skills <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <div className="layout-group" role="group" aria-label="Chapter view">
+              <IconButton label="Grid view" aria-pressed={!list} onClick={() => setLayout('grid')}>
+                <LayoutGrid size={17} />
+              </IconButton>
+              <IconButton label="List view" aria-pressed={list} onClick={() => setLayout('list')}>
+                <List size={19} />
+              </IconButton>
+            </div>
           </div>
         </div>
         {last && Object.hasOwn(byId, last) && (
@@ -151,6 +197,7 @@ export function Home() {
           ))}
         </div>
       </section>
+      <NewSkills />
       <section className="home-recipes">
         <div className="section-heading">
           <h2>Practical walkthroughs</h2>

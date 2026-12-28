@@ -1,3 +1,4 @@
+import { exercises } from '../src/demos/exercises/index.js'
 import { readFileSync } from 'node:fs'
 import { zipSync, strToU8 } from 'fflate'
 import { entryPoint } from '../src/demos/registry.js'
@@ -34,6 +35,32 @@ export function exampleFiles(item) {
   if (['Frontend', 'Motion'].includes(file)) names.push('src/ChapterArt.jsx')
   if (file === 'Studio') names.push('src/demos/studio.css')
   if (file === 'Engineering') names.push('src/demos/logic.js')
+  if (file === 'Compare') names.push('src/demos/compare.css')
+  if (file === 'Practice') {
+    names.push('src/demos/practice.css', 'src/demos/figures/figures.css')
+    const groups = {
+      'ui-design': ['Design'],
+      'ux-design': ['Interaction'],
+      frontend: ['Applications', 'Measures'],
+    }[chapter] || ['Measures']
+    for (const file of groups) names.push('src/demos/figures/' + file + '.jsx')
+    files['src/demos/figures/index.js'] =
+      groups.map((group) => 'import ' + group + " from './" + group + "'").join('\n') +
+      '\nexport const figures = {' +
+      groups.map((group) => '...' + group).join(', ') +
+      '}\n'
+
+    // Include only the selected lesson and its original, pure teaching function.
+    const { run, ...lesson } = exercises[id]
+    files['src/demos/exercises/index.js'] =
+      'export const exercises = { ' +
+      JSON.stringify(id) +
+      ': { ...' +
+      json(lesson) +
+      ', run: ' +
+      run.toString() +
+      ' } }\n'
+  }
   if (file === 'CaseStudy') {
     const collection = Object.keys(collections).find((name) => Object.hasOwn(collections[name], id))
     if (!collection) throw Error('Missing exercise for ' + id)
@@ -140,7 +167,7 @@ Open the local address printed by Vite. For a production build, run \`npm run bu
 - Set \`data-theme\` in [index.html](index.html) to \`light\`, \`paper\` or \`dark\`.
 - [lab.css](src/demos/lab.css) sets the shared styles. Framework-specific starter code and integration steps appear in the [full lesson](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/${item.code ? 'rule' : 'skill'}/${id}).
 
-## Credits
+${item.sourceSkill ? '## Source skill\n\n[' + item.sourceSkill + '](' + item.sources[0].url + ') · [' + item.sources[1].name + '](' + item.sources[1].url + '). The local exercise is a teaching model and contains no upstream agent code.\n\n' : item.id === 'image-comparison-slider' ? '## Inspiration\n\n[Le Thanh’s Image Comparison Slider on 21st.dev](' + item.sources[0].url + '). The artwork and component in this example were created for the handbook.\n\n' : ''}## Credits
 
 By [Laabh Gupta](https://laabh-portfolio.netlify.app/) and contributors to [The AI-Assisted Development Handbook](${projectURL}). The included code uses MIT and the original text and illustrations use CC BY 4.0. See [LICENSE](LICENSE). Dependencies retain their own licences.
 `

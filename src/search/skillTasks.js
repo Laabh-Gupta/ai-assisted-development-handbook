@@ -1,6 +1,9 @@
+import { fieldTasks } from './fieldTasks.js'
 // Short descriptions readers might use. The closest one can appear under a result.
 export const skillTasks = {
+  ...fieldTasks,
   '21st-design-skill': [
+    'Find a library of good-looking components to try on a new page.',
     'Find ready-made UI components and compare designs before coding.',
     'Browse 21st.dev for inspiration and pick a component that fits the screen.',
     'Ask an AI designer for several versions of the same control.',
@@ -36,6 +39,7 @@ export const skillTasks = {
     'Build an AI chatbot with a message history and controls to stop streaming.',
   ],
   affectui: [
+    'Mark a number with a green up arrow or red down arrow to show a change.',
     'Show how much a metric has gone up or down since last week.',
     'Add trend arrows, percentage changes and KPI cards to an analytics dashboard.',
   ],
@@ -118,6 +122,7 @@ export const skillTasks = {
     'Respect the device setting that prevents moving effects.',
   ],
   html: [
+    'Describe the structure of a website with headings, links and sections.',
     'Give a web page structure with headings, links, forms and buttons.',
     'Use semantic markup and built-in browser validation.',
     'Connect input labels and form fields for screen readers.',
@@ -219,6 +224,7 @@ export const skillTasks = {
     'Separate business logic and stored data from what people see on screen.',
   ],
   'rest-apis': [
+    'Design web API endpoints for creating, reading and editing resources.',
     'Connect a frontend to a backend using HTTP endpoints and JSON.',
     'Design URLs, methods and status codes for creating, reading and updating records.',
     'Build a predictable API to fetch a list of items.',
@@ -237,6 +243,7 @@ export const skillTasks = {
     'Handle web requests in order and send errors to one place.',
   ],
   fastapi: [
+    'Build a Python backend API that checks the data it receives.',
     'Create a Python REST API with automatic documentation and input validation.',
     'Reject invalid booking requests before saving them in the database.',
   ],
@@ -338,6 +345,7 @@ export const skillTasks = {
     'Add speech to text for recorded conversations.',
   ],
   'llm-integration': [
+    'Use a language model to summarize articles or rewrite short messages.',
     'Connect an app to a large language model through an API.',
     'Add an AI assistant that summarises text or drafts a reply.',
     'Build a chatbot feature into an existing product.',
@@ -367,6 +375,8 @@ export const skillTasks = {
     'Choose what an autonomous agent can do without asking a human.',
   ],
   rag: [
+    'Answer questions using internal documents, with links to the original files.',
+    'Let a chatbot use my own data without having to train a model again.',
     'Let a chatbot answer questions using my own documents or PDF files.',
     'Search a knowledge base and cite sources to reduce made-up answers.',
     'Find relevant passages by meaning before sending them to a language model.',
@@ -408,6 +418,7 @@ export const skillTasks = {
     'Scale a prediction service using containers.',
   ],
   'model-deployment-and-monitoring': [
+    'Check if a model is still accurate as the data changes.',
     'Deploy a machine learning model and monitor prediction quality over time.',
     'Detect data drift and changes in production model accuracy.',
   ],
@@ -470,6 +481,7 @@ export const skillTasks = {
     'Compare versions and undo changes using version control.',
   ],
   github: [
+    'Ask for a pull request review and discuss the changes on GitHub.',
     'Host a Git repository online and review a pull request.',
     'Collaborate on code, discuss changes and merge branches with teammates.',
   ],
@@ -501,6 +513,7 @@ export const skillTasks = {
     'Test a complete app in the browser before launch.',
   ],
   docker: [
+    'Containerize a program and package the libraries it needs.',
     'Package an app and all its dependencies inside a container.',
     'Fix works on my machine problems by running the same environment everywhere.',
     'Build a portable image with a Dockerfile.',
@@ -511,6 +524,7 @@ export const skillTasks = {
     'Manage pods and scale replicas automatically in a cluster.',
   ],
   cicd: [
+    'Set up continuous integration so every code change runs automated tests.',
     'Run tests and deploy automatically whenever code changes.',
     'Set up a continuous integration and delivery pipeline for releases.',
     'Automate testing and deployment after changes to a repository.',

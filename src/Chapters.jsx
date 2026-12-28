@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import {
   chapters,
+  additions,
   byId,
   chapterById,
   chapterURL,
@@ -373,6 +374,7 @@ const featured = [
   'animated-tabs',
   'display-modes',
   'activity-heatmap',
+  'image-comparison-slider',
 ]
 const examples = [
   ...featured.map((id) => byId[id]),
@@ -381,20 +383,40 @@ const examples = [
 
 export function Collection({ kind }) {
   const bookmarks = kind === 'bookmarks'
-  const index = kind === 'skills'
+  const fresh = kind === 'new'
+  const index = kind === 'skills' || fresh
   const [grid, setGrid] = useFilter('grid', kind === 'examples')
   const { saved } = useReader()
   const [query, setQuery] = useFilter('query', '')
   const [group, setGroup] = useFilter('group', 'all')
-  const all = bookmarks ? saved.map((id) => byId[id]) : index ? skills : examples
+  const [source, setSource] = useFilter('source', 'all')
+  const all = bookmarks
+    ? saved.map((id) => byId[id])
+    : fresh
+      ? additions
+      : index
+        ? skills
+        : examples
   const available = chapters.filter((ch) => all.some((item) => item.chapter === ch.id))
-  const scoped = all.filter((item) => group === 'all' || (item.chapter || 'walkthroughs') === group)
+  const scoped = all.filter(
+    (item) =>
+      (group === 'all' || (item.chapter || 'walkthroughs') === group) &&
+      (!fresh ||
+        source === 'all' ||
+        (source === '21st' ? !item.sourceSkill : item.sources[0].url.split('/')[3] === source)),
+  )
   const { ranked, related } = rankedItems(
     scoped.map((item) => item.id),
     query,
   )
   const shown = query.trim() ? [...ranked.keys()].map((id) => byId[id]) : scoped
-  const title = bookmarks ? 'Bookmarks' : index ? 'Skill index' : 'Interactive examples'
+  const title = bookmarks
+    ? 'Bookmarks'
+    : fresh
+      ? 'New skills'
+      : index
+        ? 'Skill index'
+        : 'Interactive examples'
   return (
     <div className={'container collection' + (grid ? ' illustrated' : '')}>
       <Crumbs leaf={title} />
@@ -406,9 +428,11 @@ export function Collection({ kind }) {
         <p>
           {bookmarks
             ? 'Your saved skills, rules, and walkthroughs live in this browser.'
-            : index
-              ? 'Explore the complete collection of design patterns, AI skills, tools, and engineering practices. Choose a topic to see its example and verification steps.'
-              : 'Open a title to try it as you read, or choose Try example for a larger view. Local simulations use sample data and never contact an outside service.'}
+            : fresh
+              ? 'Try a 21st.dev component or explore free GitHub skills with original examples. Filter by chapter or source, or paste a component or SKILL.md link into search. The exercises run locally. External services may charge separately.'
+              : index
+                ? 'Browse design patterns, AI skills, tools and engineering practices. Search in your own words or paste a 21st.dev component or GitHub SKILL.md link to check whether it’s here.'
+                : 'Open a title to try it as you read, or choose Try example for a larger view. Local simulations use sample data and never contact an outside service.'}
         </p>
       </div>
       {!all.length ? (
@@ -417,6 +441,33 @@ export function Collection({ kind }) {
         </Blank>
       ) : (
         <>
+          {fresh && (
+            <div className="source-filters">
+              <label>
+                Source
+                <select value={source} onChange={(e) => setSource(e.target.value)}>
+                  <option value="all">All sources</option>
+                  <option value="21st">21st.dev</option>
+                  {[
+                    ...new Set(
+                      additions
+                        .filter((i) => i.sourceSkill)
+                        .map((i) => i.sources[0].url.split('/')[3]),
+                    ),
+                  ]
+                    .sort()
+                    .map((owner) => (
+                      <option key={owner} value={owner}>
+                        {owner}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <a href="#/skills">
+                All handbook skills <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          )}
           <FilterBar
             query={query}
             change={setQuery}
@@ -462,6 +513,7 @@ export function Collection({ kind }) {
               onReset={() => {
                 setQuery('')
                 setGroup('all')
+                setSource('all')
               }}
             >
               Try another term or chapter.

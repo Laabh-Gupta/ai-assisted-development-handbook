@@ -4,7 +4,7 @@ By [Laabh Gupta](https://laabh-portfolio.netlify.app/)
 
 A practical, illustrated guide to building software with AI. Read a chapter, try a working example, then take a prompt and a verification step back to your project.
 
-**9 chapters** · **116 skills** · **125 interactive examples** · **32 production rules** · **4 walkthroughs**
+**9 chapters** · **284 skills** · **293 interactive examples** · **32 production rules** · **4 walkthroughs**
 
 **[Read online on GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/)** · [Open the Netlify app](https://ai-assisted-development-handbook.netlify.app/)
 
@@ -12,20 +12,28 @@ A practical, illustrated guide to building software with AI. Read a chapter, try
 
 ![The handbook’s illustrated cover, search bar, and chapter cards](ReadMe%20stuff/assets/website.webp)
 
+## New skills
+
+[Browse the 168 additions](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/new) by chapter or source. Drag the divider on the [Image Comparison Slider](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/image-comparison-slider) to compare an original lake illustration at two times of day. The idea comes from [Le Thanh’s component on 21st.dev](https://21st.dev/@minhxthanh/components/image-comparison-slider).
+
+The other 167 lessons introduce open-source agent skills from [12 GitHub projects](ReadMe%20stuff/README.md#github-skill-sources). Try [hybrid search](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/hybrid-search), [KPI dashboard design](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/kpi-dashboard-design) or [an on-call handover](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/on-call-shift-handover). Each uses a local exercise and links to the reviewed upstream files and their licence. You can use the examples without installing any skills.
+
+Paste a 21st.dev component URL or GitHub `SKILL.md` link into the [skill index](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skills) to check for an existing lesson. Contributors can also [check a candidate locally](ReadMe%20stuff/CONTRIBUTING.md#check-for-an-existing-lesson).
+
 ## Table of contents
 
-The reader groups the 13 source guides into eight skill chapters. The ninth chapter is a field checklist for shipping a change. These links open the Markdown sources directly on GitHub.
+The reader groups the 21 source guides into eight skill chapters. The ninth chapter is a field checklist for shipping a change. These links open the Markdown sources directly on GitHub.
 
 | Chapter | Inside | Source pages |
 | --- | --- | --- |
-| 01 · UI Design | Choose a visual direction, compare components, and try a message composer or progress display. | [UI design](ReadMe%20stuff/guides/ui-design.md) |
-| 02 · User Experience | Review a workflow, plan recovery from mistakes, and provide keyboard and touch alternatives. | [UX and accessibility](ReadMe%20stuff/guides/ux-design.md) |
-| 03 · Frontend & Motion | Build responsive pages and explore timing, animation, and spatial interaction. | [Frontend](ReadMe%20stuff/guides/frontend.md) · [Motion and 3D](ReadMe%20stuff/guides/motion-and-3d.md) |
-| 04 · Backend & APIs | Design a contract, process a request, and check access to each resource. | [Backend](ReadMe%20stuff/guides/backend.md) · [Identity](ReadMe%20stuff/guides/identity.md) |
-| 05 · Databases & Data | Write queries, model records, and prepare datasets and pipelines. | [Databases](ReadMe%20stuff/guides/databases.md) · [Data engineering](ReadMe%20stuff/guides/data-and-ml.md#data-pipelines) |
-| 06 · AI & Data Science | Integrate models, retrieve supporting documents, and evaluate predictions. | [AI features](ReadMe%20stuff/guides/ai-features.md) · [Model development](ReadMe%20stuff/guides/data-and-ml.md) |
-| 07 · Tools & Workflows | Choose a language, brief a coding assistant, and deliver a change with a team. | [Tools](ReadMe%20stuff/guides/developer-tools.md) · [Workflows](ReadMe%20stuff/guides/workflows.md) |
-| 08 · Testing & Release | Test critical behaviour, package services, and plan a deployment. | [Testing](ReadMe%20stuff/guides/testing.md) · [Cloud and deployment](ReadMe%20stuff/guides/cloud-and-deployment.md) |
+| 01 · UI Design | Choose a visual direction, compare components, and try a message composer or progress display. | [UI design](ReadMe%20stuff/guides/ui-design.md) · [Exercises](ReadMe%20stuff/guides/field-ui-design.md) |
+| 02 · User Experience | Review a workflow, plan recovery from mistakes, and provide keyboard and touch alternatives. | [UX and accessibility](ReadMe%20stuff/guides/ux-design.md) · [Exercises](ReadMe%20stuff/guides/field-ux-design.md) |
+| 03 · Frontend & Motion | Build responsive pages and explore timing, animation, and spatial interaction. | [Frontend](ReadMe%20stuff/guides/frontend.md) · [Motion and 3D](ReadMe%20stuff/guides/motion-and-3d.md) · [Exercises](ReadMe%20stuff/guides/field-frontend.md) |
+| 04 · Backend & APIs | Design a contract, process a request, and check access to each resource. | [Backend](ReadMe%20stuff/guides/backend.md) · [Identity](ReadMe%20stuff/guides/identity.md) · [Exercises](ReadMe%20stuff/guides/field-backend.md) |
+| 05 · Databases & Data | Write queries, model records, and prepare datasets and pipelines. | [Databases](ReadMe%20stuff/guides/databases.md) · [Data engineering](ReadMe%20stuff/guides/data-and-ml.md#data-pipelines) · [Exercises](ReadMe%20stuff/guides/field-databases.md) |
+| 06 · AI & Data Science | Integrate models, retrieve supporting documents, and evaluate predictions. | [AI features](ReadMe%20stuff/guides/ai-features.md) · [Model development](ReadMe%20stuff/guides/data-and-ml.md) · [Exercises](ReadMe%20stuff/guides/field-ai.md) |
+| 07 · Tools & Workflows | Choose a language, brief a coding assistant, and deliver a change with a team. | [Tools](ReadMe%20stuff/guides/developer-tools.md) · [Workflows](ReadMe%20stuff/guides/workflows.md) · [Exercises](ReadMe%20stuff/guides/field-tools.md) |
+| 08 · Testing & Release | Test critical behaviour, package services, and plan a deployment. | [Testing](ReadMe%20stuff/guides/testing.md) · [Cloud and deployment](ReadMe%20stuff/guides/cloud-and-deployment.md) · [Exercises](ReadMe%20stuff/guides/field-deployment.md) |
 | 09 · Production Rules | Check performance, UX, security, scale, and operations. Each rule includes a reason, implementation steps, a prompt, and a way to verify the result. | [Production checklist](ReadMe%20stuff/checklists/production-readiness.md) |
 
 ### Practical walkthroughs
@@ -37,7 +45,7 @@ The reader groups the 13 source guides into eight skill chapters. The ninth chap
 
 ## Try the examples
 
-[Browse the illustrated gallery](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/examples) in grid or list view. Each of the 116 skills and nine of the production rules has an interactive example.
+[Browse the illustrated gallery](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/examples) in grid or list view. Each of the 284 skills and nine of the production rules has an interactive example.
 
 - **Open a title** to try the example inside the article. Read its plain-language explanation or expand **Technical details** for the terminology.
 - **Try example** in the gallery opens the larger view. **Expand** on an article moves your current example into that view and keeps your work when you return. Switch between full and phone widths on larger screens. **Reset preview** restores the starting state.

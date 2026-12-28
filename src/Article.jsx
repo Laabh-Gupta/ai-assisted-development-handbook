@@ -1,3 +1,4 @@
+import { skillInstallCommand } from './search/sources'
 import { useEffect, useRef } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronRight, FileCode2 } from 'lucide-react'
 import { chapterURL, number, byId, pageURL, chapters, items } from './book'
@@ -83,6 +84,20 @@ function Skill({ item }) {
       <p className="lead">
         <Inline>{item.description}</Inline>
       </p>
+      {item.sourceSkill && (
+        <div className="skill-attribution">
+          <External link={{ url: item.sources[0].url, name: item.sources[0].name }} />
+          <span>{item.sources[1].name}</span>
+          {skillInstallCommand(item) && (
+            <CopyButton text={skillInstallCommand(item)} kind="install command" />
+          )}
+        </div>
+      )}
+      {item.id === 'image-comparison-slider' && (
+        <div className="skill-attribution">
+          <External link={item.sources[0]} />
+        </div>
+      )}
       {demos[item.id] && <Preview item={item} />}
       <h2>How it works</h2>
       <p>
@@ -94,6 +109,13 @@ function Skill({ item }) {
           <Inline>{item.technical}</Inline>
         </p>
       </details>
+      {item.sourceSkill && (
+        <p className="skill-install-note">
+          This exercise runs locally. To use <code>{item.sourceSkill}</code> with a coding agent,
+          review the linked instructions and scripts first. The optional install command points to
+          that revision.
+        </p>
+      )}
       <h2>In practice</h2>
       <p>
         <Inline>{item.example}</Inline>

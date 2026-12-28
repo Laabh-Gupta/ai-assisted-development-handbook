@@ -31,6 +31,7 @@ function Page({ page }) {
     case 'skill':
     case 'rule':
       return <Article key={page.item.id} item={page.item} chapter={page.chapter} />
+    case 'new':
     case 'skills':
     case 'examples':
     case 'bookmarks':
@@ -108,7 +109,9 @@ function App() {
       return
     }
     if (route !== previous.current) {
-      const isIndex = ['home', 'chapter', 'examples', 'bookmarks', 'skills'].includes(page.kind)
+      const isIndex = ['home', 'chapter', 'examples', 'bookmarks', 'skills', 'new'].includes(
+        page.kind,
+      )
       window.scrollTo(0, isIndex ? positions.current.get(route) || 0 : 0)
       main.current.focus({ preventScroll: true })
       previous.current = route

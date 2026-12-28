@@ -8,6 +8,8 @@ Pick a title for its setup and original example. The second column opens the sam
 
 Review commands and adapt paths before running them. Some examples are standalone tests. Others need the framework, local assets, services or project files named in their setup. Use isolated data. Keep credentials out of prompts.
 
+The new GitHub lessons pair a standalone Node.js example with an optional [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) command. The command is commented out in the sample. Read the linked skill, scripts and licence before you choose to install anything. The example runs independently.
+
 ## 01 UI Design
 
 | Commands and code | Full prompt in the reader |
@@ -25,6 +27,18 @@ Review commands and adapt paths before running them. Some examples are standalon
 | [Skills Progress Dashboard](ui-design.md#skills-progress-dashboard) | [Open Scorecard.jsx](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/skills-progress-dashboard) |
 | [Progress Ring](ui-design.md#progress-ring) | [Open ProgressRing.jsx](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/progress-ring) |
 | [GlowCard](ui-design.md#glowcard) | [Open TemplateCard.jsx](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/glowcard) |
+| [Image Comparison Slider](field-ui-design.md#image-comparison-slider) | [Open CompareImages.jsx](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/image-comparison-slider) |
+| [Typography and visual hierarchy](field-ui-design.md#typography-and-visual-hierarchy) | [Open typography-and-visual-hierarchy.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/typography-and-visual-hierarchy) |
+| [Design tokens](field-ui-design.md#design-tokens) | [Open design-tokens.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/design-tokens) |
+| [Tailwind theme variables](field-ui-design.md#tailwind-theme-variables) | [Open tailwind-theme-variables.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/tailwind-theme-variables) |
+| [shadcn UI components](field-ui-design.md#shadcn-ui-components) | [Open shadcn-ui-components.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/shadcn-ui-components) |
+| [KPI dashboard design](field-ui-design.md#kpi-dashboard-design) | [Open kpi-dashboard-design.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/kpi-dashboard-design) |
+| [Data storytelling](field-ui-design.md#data-storytelling) | [Open data-storytelling.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/data-storytelling) |
+| [UI prompt refinement](field-ui-design.md#ui-prompt-refinement) | [Open ui-prompt-refinement.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/ui-prompt-refinement) |
+| [Site planning with SITE.md](field-ui-design.md#site-planning-with-sitemd) | [Open site-planning-with-sitemd.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/site-planning-with-sitemd) |
+| [Stitch design handoff](field-ui-design.md#stitch-design-handoff) | [Open stitch-design-handoff.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/stitch-design-handoff) |
+| [Extract a design system from code](field-ui-design.md#extract-a-design-system-from-code) | [Open extract-a-design-system-from-code.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/extract-a-design-system-from-code) |
+| [Stitch to React](field-ui-design.md#stitch-to-react) | [Open stitch-to-react.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/stitch-to-react) |
 
 ## 02 User Experience
 
@@ -39,6 +53,14 @@ Review commands and adapt paths before running them. Some examples are standalon
 | [Back to top](ux-design.md#back-to-top) | [Open policy.html](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/back-to-top) |
 | [Pointer, touch and keyboard rotation](ux-design.md#pointer-touch-and-keyboard-rotation) | [Open Rotation.jsx](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/pointer-touch-and-keyboard-rotation) |
 | [Static fallback and motion preferences](ux-design.md#static-fallback-and-motion-preferences) | [Open pump.html](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/static-fallback-and-motion-preferences) |
+| [Accessible form controls](field-ux-design.md#accessible-form-controls) | [Open accessible-form-controls.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/accessible-form-controls) |
+| [Screen reader testing](field-ux-design.md#screen-reader-testing) | [Open screen-reader-testing.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/screen-reader-testing) |
+| [WCAG audit planning](field-ux-design.md#wcag-audit-planning) | [Open wcag-audit-planning.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/wcag-audit-planning) |
+| [iOS accessibility and localisation](field-ux-design.md#ios-accessibility-and-localisation) | [Open ios-accessibility-and-localisation.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/ios-accessibility-and-localisation) |
+| [Web interface review](field-ux-design.md#web-interface-review) | [Open web-interface-review.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/web-interface-review) |
+| [Microinteraction design](field-ux-design.md#microinteraction-design) | [Open microinteraction-design.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/microinteraction-design) |
+| [Plain language editing](field-ux-design.md#plain-language-editing) | [Open plain-language-editing.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/plain-language-editing) |
+| [Prototype a risky interaction](field-ux-design.md#prototype-a-risky-interaction) | [Open prototype-a-risky-interaction.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/prototype-a-risky-interaction) |
 
 ## 03 Frontend & Motion
 
@@ -65,6 +87,38 @@ Review commands and adapt paths before running them. Some examples are standalon
 | [Floating avatar](frontend.md#floating-avatar) | [Open guide.css](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/floating-avatar) |
 | [Scroll to dock](frontend.md#scroll-to-dock) | [Open Dock.jsx](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/scroll-to-dock) |
 | [Magnetic avatar toggle](frontend.md#magnetic-avatar-toggle) | [Open AccountPanel.jsx](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/magnetic-avatar-toggle) |
+| [Responsive container layouts](field-frontend.md#responsive-container-layouts) | [Open responsive-container-layouts.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/responsive-container-layouts) |
+| [Reusable component contracts](field-frontend.md#reusable-component-contracts) | [Open reusable-component-contracts.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/reusable-component-contracts) |
+| [React composition patterns](field-frontend.md#react-composition-patterns) | [Open react-composition-patterns.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/react-composition-patterns) |
+| [React request waterfalls](field-frontend.md#react-request-waterfalls) | [Open react-request-waterfalls.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/react-request-waterfalls) |
+| [React state ownership](field-frontend.md#react-state-ownership) | [Open react-state-ownership.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/react-state-ownership) |
+| [React view transitions](field-frontend.md#react-view-transitions) | [Open react-view-transitions.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/react-view-transitions) |
+| [Next.js App Router boundaries](field-frontend.md#nextjs-app-router-boundaries) | [Open nextjs-app-router-boundaries.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/nextjs-app-router-boundaries) |
+| [Vue component design](field-frontend.md#vue-component-design) | [Open vue-component-design.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/vue-component-design) |
+| [Vue composables](field-frontend.md#vue-composables) | [Open vue-composables.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/vue-composables) |
+| [Pinia stores](field-frontend.md#pinia-stores) | [Open pinia-stores.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/pinia-stores) |
+| [Vue Router navigation](field-frontend.md#vue-router-navigation) | [Open vue-router-navigation.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/vue-router-navigation) |
+| [Debug Vue updates](field-frontend.md#debug-vue-updates) | [Open debug-vue-updates.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/debug-vue-updates) |
+| [Vue component tests](field-frontend.md#vue-component-tests) | [Open vue-component-tests.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/vue-component-tests) |
+| [Native Expo screens](field-frontend.md#native-expo-screens) | [Open native-expo-screens.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/native-expo-screens) |
+| [Expo design systems](field-frontend.md#expo-design-systems) | [Open expo-design-systems.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/expo-design-systems) |
+| [Expo Router links](field-frontend.md#expo-router-links) | [Open expo-router-links.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/expo-router-links) |
+| [Expo gesture animation](field-frontend.md#expo-gesture-animation) | [Open expo-gesture-animation.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/expo-gesture-animation) |
+| [React Native list performance](field-frontend.md#react-native-list-performance) | [Open react-native-list-performance.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/react-native-list-performance) |
+| [SwiftUI state and bindings](field-frontend.md#swiftui-state-and-bindings) | [Open swiftui-state-and-bindings.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/swiftui-state-and-bindings) |
+| [SwiftData persistence](field-frontend.md#swiftdata-persistence) | [Open swiftdata-persistence.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/swiftdata-persistence) |
+| [Swift task cancellation](field-frontend.md#swift-task-cancellation) | [Open swift-task-cancellation.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/swift-task-cancellation) |
+| [Expo project structure](field-frontend.md#expo-project-structure) | [Open expo-project-structure.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/expo-project-structure) |
+| [Expo data fetching](field-frontend.md#expo-data-fetching) | [Open expo-data-fetching.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/expo-data-fetching) |
+| [Expo DOM components](field-frontend.md#expo-dom-components) | [Open expo-dom-components.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/expo-dom-components) |
+| [Migrate a web app to Expo](field-frontend.md#migrate-a-web-app-to-expo) | [Open migrate-a-web-app-to-expo.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/migrate-a-web-app-to-expo) |
+| [Expo development builds](field-frontend.md#expo-development-builds) | [Open expo-development-builds.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/expo-development-builds) |
+| [iOS App Clips with Expo](field-frontend.md#ios-app-clips-with-expo) | [Open ios-app-clips-with-expo.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/ios-app-clips-with-expo) |
+| [Expo SDK upgrades](field-frontend.md#expo-sdk-upgrades) | [Open expo-sdk-upgrades.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/expo-sdk-upgrades) |
+| [Core Web Vitals](field-frontend.md#core-web-vitals) | [Open core-web-vitals.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/core-web-vitals) |
+| [Page performance budgets](field-frontend.md#page-performance-budgets) | [Open page-performance-budgets.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/page-performance-budgets) |
+| [Search engine visibility](field-frontend.md#search-engine-visibility) | [Open search-engine-visibility.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/search-engine-visibility) |
+| [Browser compatibility review](field-frontend.md#browser-compatibility-review) | [Open browser-compatibility-review.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/browser-compatibility-review) |
 
 ## 04 Backend & APIs
 
@@ -82,6 +136,31 @@ Review commands and adapt paths before running them. Some examples are standalon
 | [Better Auth](backend.md#better-auth) | [Open notebook.ts](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/better-auth) |
 | [Spring Security](backend.md#spring-security) | [Open EditingSecurity.java](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/spring-security) |
 | [JWT](backend.md#jwt) | [Open reports.py](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/jwt) |
+| [API contract design](field-backend.md#api-contract-design) | [Open api-contract-design.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/api-contract-design) |
+| [OpenAPI specifications](field-backend.md#openapi-specifications) | [Open openapi-specifications.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/openapi-specifications) |
+| [Document a Sentry API endpoint](field-backend.md#document-a-sentry-api-endpoint) | [Open document-a-sentry-api-endpoint.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/document-a-sentry-api-endpoint) |
+| [TypeSpec API operations](field-backend.md#typespec-api-operations) | [Open typespec-api-operations.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/typespec-api-operations) |
+| [Error handling patterns](field-backend.md#error-handling-patterns) | [Open error-handling-patterns.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/error-handling-patterns) |
+| [Node request middleware](field-backend.md#node-request-middleware) | [Open node-request-middleware.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/node-request-middleware) |
+| [Ports and adapters](field-backend.md#ports-and-adapters) | [Open ports-and-adapters.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/ports-and-adapters) |
+| [Service boundaries](field-backend.md#service-boundaries) | [Open service-boundaries.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/service-boundaries) |
+| [CQRS read and write models](field-backend.md#cqrs-read-and-write-models) | [Open cqrs-read-and-write-models.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/cqrs-read-and-write-models) |
+| [Event store design](field-backend.md#event-store-design) | [Open event-store-design.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/event-store-design) |
+| [Rebuild a projection](field-backend.md#rebuild-a-projection) | [Open rebuild-a-projection.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/rebuild-a-projection) |
+| [Saga compensation](field-backend.md#saga-compensation) | [Open saga-compensation.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/saga-compensation) |
+| [Durable workflows](field-backend.md#durable-workflows) | [Open durable-workflows.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/durable-workflows) |
+| [Durable Objects coordination](field-backend.md#durable-objects-coordination) | [Open durable-objects-coordination.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/durable-objects-coordination) |
+| [Go worker pools](field-backend.md#go-worker-pools) | [Open go-worker-pools.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/go-worker-pools) |
+| [Rust async backpressure](field-backend.md#rust-async-backpressure) | [Open rust-async-backpressure.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/rust-async-backpressure) |
+| [Python asyncio concurrency](field-backend.md#python-asyncio-concurrency) | [Open python-asyncio-concurrency.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/python-asyncio-concurrency) |
+| [Python task queues](field-backend.md#python-task-queues) | [Open python-task-queues.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/python-task-queues) |
+| [Retry delays in Python](field-backend.md#retry-delays-in-python) | [Open retry-delays-in-python.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/retry-delays-in-python) |
+| [Python resource cleanup](field-backend.md#python-resource-cleanup) | [Open python-resource-cleanup.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/python-resource-cleanup) |
+| [Cloudflare Worker request scope](field-backend.md#cloudflare-worker-request-scope) | [Open cloudflare-worker-request-scope.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/cloudflare-worker-request-scope) |
+| [Local Workers development](field-backend.md#local-workers-development) | [Open local-workers-development.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/local-workers-development) |
+| [Workers CPU profiling](field-backend.md#workers-cpu-profiling) | [Open workers-cpu-profiling.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/workers-cpu-profiling) |
+| [Wrangler environments](field-backend.md#wrangler-environments) | [Open wrangler-environments.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/wrangler-environments) |
+| [Cloudflare email routing](field-backend.md#cloudflare-email-routing) | [Open cloudflare-email-routing.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/cloudflare-email-routing) |
 
 ## 05 Databases & Data
 
@@ -98,6 +177,18 @@ Review commands and adapt paths before running them. Some examples are standalon
 | [Databricks](databases.md#databricks) | [Open daily_sales.py](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/databricks) |
 | [PySpark](databases.md#pyspark) | [Open parcels.py](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/pyspark) |
 | [Delta tables](databases.md#delta-tables) | [Open shipments.sql](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/delta-tables) |
+| [PostgreSQL table design](field-databases.md#postgresql-table-design) | [Open postgresql-table-design.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/postgresql-table-design) |
+| [Postgres connection planning](field-databases.md#postgres-connection-planning) | [Open postgres-connection-planning.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/postgres-connection-planning) |
+| [SQL query plan review](field-databases.md#sql-query-plan-review) | [Open sql-query-plan-review.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/sql-query-plan-review) |
+| [PostgreSQL change review](field-databases.md#postgresql-change-review) | [Open postgresql-change-review.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/postgresql-change-review) |
+| [Supabase row policies](field-databases.md#supabase-row-policies) | [Open supabase-row-policies.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/supabase-row-policies) |
+| [Upstash Redis over HTTP](field-databases.md#upstash-redis-over-http) | [Open upstash-redis-over-http.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/upstash-redis-over-http) |
+| [SQL dependency analysis](field-databases.md#sql-dependency-analysis) | [Open sql-dependency-analysis.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/sql-dependency-analysis) |
+| [Database migration planning](field-databases.md#database-migration-planning) | [Open database-migration-planning.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/database-migration-planning) |
+| [Airflow task dependencies](field-databases.md#airflow-task-dependencies) | [Open airflow-task-dependencies.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/airflow-task-dependencies) |
+| [dbt data transformations](field-databases.md#dbt-data-transformations) | [Open dbt-data-transformations.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/dbt-data-transformations) |
+| [Data quality checks](field-databases.md#data-quality-checks) | [Open data-quality-checks.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/data-quality-checks) |
+| [Spark partition tuning](field-databases.md#spark-partition-tuning) | [Open spark-partition-tuning.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/spark-partition-tuning) |
 
 ## 06 AI & Data Science
 
@@ -122,6 +213,20 @@ Review commands and adapt paths before running them. Some examples are standalon
 | [KServe](ai.md#kserve) | [Open request.json](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/kserve) |
 | [Model deployment and monitoring](ai.md#model-deployment-and-monitoring) | [Open monitor.py](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/model-deployment-and-monitoring) |
 | [AWS SageMaker](ai.md#aws-sagemaker) | [Open batch.json](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/aws-sagemaker) |
+| [Embedding and chunk design](field-ai.md#embedding-and-chunk-design) | [Open embedding-and-chunk-design.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/embedding-and-chunk-design) |
+| [Similarity search](field-ai.md#similarity-search) | [Open similarity-search.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/similarity-search) |
+| [Hybrid search](field-ai.md#hybrid-search) | [Open hybrid-search.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/hybrid-search) |
+| [Vector index tuning](field-ai.md#vector-index-tuning) | [Open vector-index-tuning.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/vector-index-tuning) |
+| [Recommendation feed ranking](field-ai.md#recommendation-feed-ranking) | [Open recommendation-feed-ranking.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/recommendation-feed-ranking) |
+| [LLM answer evaluation](field-ai.md#llm-answer-evaluation) | [Open llm-answer-evaluation.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/llm-answer-evaluation) |
+| [Training dataset curation](field-ai.md#training-dataset-curation) | [Open training-dataset-curation.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/training-dataset-curation) |
+| [Model evaluation harness](field-ai.md#model-evaluation-harness) | [Open model-evaluation-harness.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/model-evaluation-harness) |
+| [Machine learning pipeline](field-ai.md#machine-learning-pipeline) | [Open machine-learning-pipeline.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/machine-learning-pipeline) |
+| [Reusable prompt patterns](field-ai.md#reusable-prompt-patterns) | [Open reusable-prompt-patterns.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/reusable-prompt-patterns) |
+| [Prompt improvement workshop](field-ai.md#prompt-improvement-workshop) | [Open prompt-improvement-workshop.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/prompt-improvement-workshop) |
+| [TypeScript MCP tools](field-ai.md#typescript-mcp-tools) | [Open typescript-mcp-tools.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/typescript-mcp-tools) |
+| [Stateful Cloudflare agents](field-ai.md#stateful-cloudflare-agents) | [Open stateful-cloudflare-agents.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/stateful-cloudflare-agents) |
+| [Authoring an agent skill](field-ai.md#authoring-an-agent-skill) | [Open authoring-an-agent-skill.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/authoring-an-agent-skill) |
 
 ## 07 Tools & Workflows
 
@@ -144,6 +249,44 @@ Review commands and adapt paths before running them. Some examples are standalon
 | [Bun](tools.md#bun) | [Open total.test.ts](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/bun) |
 | [VS Code](tools.md#vs-code) | [Open .vscode/tasks.json](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/vs-code) |
 | [IntelliJ IDEA](tools.md#intellij-idea) | [Open BookingLookup.java](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/intellij-idea) |
+| [Feature brainstorming](field-tools.md#feature-brainstorming) | [Open feature-brainstorming.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/feature-brainstorming) |
+| [Stress-test a product idea](field-tools.md#stress-test-a-product-idea) | [Open stress-test-a-product-idea.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/stress-test-a-product-idea) |
+| [Technical research notes](field-tools.md#technical-research-notes) | [Open technical-research-notes.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/technical-research-notes) |
+| [Feature specifications](field-tools.md#feature-specifications) | [Open feature-specifications.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/feature-specifications) |
+| [Breaking a spec into tickets](field-tools.md#breaking-a-spec-into-tickets) | [Open breaking-a-spec-into-tickets.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/breaking-a-spec-into-tickets) |
+| [Implementation planning](field-tools.md#implementation-planning) | [Open implementation-planning.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/implementation-planning) |
+| [Working through a plan](field-tools.md#working-through-a-plan) | [Open working-through-a-plan.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/working-through-a-plan) |
+| [Domain modelling](field-tools.md#domain-modelling) | [Open domain-modelling.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/domain-modelling) |
+| [Designing module boundaries](field-tools.md#designing-module-boundaries) | [Open designing-module-boundaries.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/designing-module-boundaries) |
+| [Architecture improvement review](field-tools.md#architecture-improvement-review) | [Open architecture-improvement-review.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/architecture-improvement-review) |
+| [Simplifying existing code](field-tools.md#simplifying-existing-code) | [Open simplifying-existing-code.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/simplifying-existing-code) |
+| [Dependency upgrade planning](field-tools.md#dependency-upgrade-planning) | [Open dependency-upgrade-planning.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/dependency-upgrade-planning) |
+| [Advanced TypeScript types](field-tools.md#advanced-typescript-types) | [Open advanced-typescript-types.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/advanced-typescript-types) |
+| [Project instructions with AGENTS.md](field-tools.md#project-instructions-with-agentsmd) | [Open project-instructions-with-agentsmd.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/project-instructions-with-agentsmd) |
+| [Writing instructions for coding agents](field-tools.md#writing-instructions-for-coding-agents) | [Open writing-instructions-for-coding-agents.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/writing-instructions-for-coding-agents) |
+| [Coding session handoff](field-tools.md#coding-session-handoff) | [Open coding-session-handoff.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/coding-session-handoff) |
+| [Coding session retrospective](field-tools.md#coding-session-retrospective) | [Open coding-session-retrospective.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/coding-session-retrospective) |
+| [Parallel work with Git worktrees](field-tools.md#parallel-work-with-git-worktrees) | [Open parallel-work-with-git-worktrees.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/parallel-work-with-git-worktrees) |
+| [Writing clear Git commits](field-tools.md#writing-clear-git-commits) | [Open writing-clear-git-commits.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/writing-clear-git-commits) |
+| [Pull request descriptions](field-tools.md#pull-request-descriptions) | [Open pull-request-descriptions.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/pull-request-descriptions) |
+| [Requesting a code review](field-tools.md#requesting-a-code-review) | [Open requesting-a-code-review.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/requesting-a-code-review) |
+| [Handling code review feedback](field-tools.md#handling-code-review-feedback) | [Open handling-code-review-feedback.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/handling-code-review-feedback) |
+| [Finishing a development branch](field-tools.md#finishing-a-development-branch) | [Open finishing-a-development-branch.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/finishing-a-development-branch) |
+| [Before and after PR screenshots](field-tools.md#before-and-after-pr-screenshots) | [Open before-and-after-pr-screenshots.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/before-and-after-pr-screenshots) |
+| [Issue triage](field-tools.md#issue-triage) | [Open issue-triage.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/issue-triage) |
+| [Writing a project README](field-tools.md#writing-a-project-readme) | [Open writing-a-project-readme.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/writing-a-project-readme) |
+| [Co-writing documentation](field-tools.md#co-writing-documentation) | [Open co-writing-documentation.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/co-writing-documentation) |
+| [Excalidraw system diagrams](field-tools.md#excalidraw-system-diagrams) | [Open excalidraw-system-diagrams.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/excalidraw-system-diagrams) |
+| [Architecture decision records](field-tools.md#architecture-decision-records) | [Open architecture-decision-records.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/architecture-decision-records) |
+| [Changelog generation](field-tools.md#changelog-generation) | [Open changelog-generation.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/changelog-generation) |
+| [Monorepo workspaces](field-tools.md#monorepo-workspaces) | [Open monorepo-workspaces.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/monorepo-workspaces) |
+| [Turborepo build caching](field-tools.md#turborepo-build-caching) | [Open turborepo-build-caching.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/turborepo-build-caching) |
+| [Python environments with uv](field-tools.md#python-environments-with-uv) | [Open python-environments-with-uv.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/python-environments-with-uv) |
+| [Packaging a Python project](field-tools.md#packaging-a-python-project) | [Open packaging-a-python-project.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/packaging-a-python-project) |
+| [Type-safe Python interfaces](field-tools.md#type-safe-python-interfaces) | [Open type-safe-python-interfaces.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/type-safe-python-interfaces) |
+| [Profiling Python performance](field-tools.md#profiling-python-performance) | [Open profiling-python-performance.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/profiling-python-performance) |
+| [Reliable Bash scripts](field-tools.md#reliable-bash-scripts) | [Open reliable-bash-scripts.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/reliable-bash-scripts) |
+| [ShellCheck configuration](field-tools.md#shellcheck-configuration) | [Open shellcheck-configuration.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/shellcheck-configuration) |
 
 ## 08 Testing & Release
 
@@ -163,6 +306,33 @@ Review commands and adapt paths before running them. Some examples are standalon
 | [NGINX](deployment.md#nginx) | [Open nginx.conf](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/nginx) |
 | [Netlify](deployment.md#netlify) | [Open netlify.toml](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/netlify) |
 | [Render](deployment.md#render) | [Open render.yaml](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/render) |
+| [Test-driven development](field-deployment.md#test-driven-development) | [Open test-driven-development.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/test-driven-development) |
+| [Systematic debugging](field-deployment.md#systematic-debugging) | [Open systematic-debugging.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/systematic-debugging) |
+| [Verification before completion](field-deployment.md#verification-before-completion) | [Open verification-before-completion.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/verification-before-completion) |
+| [Finding gaps in test coverage](field-deployment.md#finding-gaps-in-test-coverage) | [Open finding-gaps-in-test-coverage.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/finding-gaps-in-test-coverage) |
+| [Website quality audit](field-deployment.md#website-quality-audit) | [Open website-quality-audit.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/website-quality-audit) |
+| [Capturing UI states](field-deployment.md#capturing-ui-states) | [Open capturing-ui-states.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/capturing-ui-states) |
+| [Reliable end-to-end tests](field-deployment.md#reliable-end-to-end-tests) | [Open reliable-end-to-end-tests.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/reliable-end-to-end-tests) |
+| [Python testing with pytest](field-deployment.md#python-testing-with-pytest) | [Open python-testing-with-pytest.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/python-testing-with-pytest) |
+| [JavaScript component tests](field-deployment.md#javascript-component-tests) | [Open javascript-component-tests.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/javascript-component-tests) |
+| [Spring Boot testing choices](field-deployment.md#spring-boot-testing-choices) | [Open spring-boot-testing-choices.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/spring-boot-testing-choices) |
+| [Testing Temporal workflows in Python](field-deployment.md#testing-temporal-workflows-in-python) | [Open testing-temporal-workflows-in-python.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/testing-temporal-workflows-in-python) |
+| [Multi-stage Docker builds](field-deployment.md#multi-stage-docker-builds) | [Open multi-stage-docker-builds.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/multi-stage-docker-builds) |
+| [GitLab CI pipelines](field-deployment.md#gitlab-ci-pipelines) | [Open gitlab-ci-pipelines.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/gitlab-ci-pipelines) |
+| [GitOps deployment workflow](field-deployment.md#gitops-deployment-workflow) | [Open gitops-deployment-workflow.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/gitops-deployment-workflow) |
+| [Reusable Helm charts](field-deployment.md#reusable-helm-charts) | [Open reusable-helm-charts.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/reusable-helm-charts) |
+| [Reusable Terraform modules](field-deployment.md#reusable-terraform-modules) | [Open reusable-terraform-modules.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/reusable-terraform-modules) |
+| [Cloud cost review](field-deployment.md#cloud-cost-review) | [Open cloud-cost-review.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/cloud-cost-review) |
+| [Expo EAS Workflows](field-deployment.md#expo-eas-workflows) | [Open expo-eas-workflows.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/expo-eas-workflows) |
+| [Over-the-air Expo updates](field-deployment.md#over-the-air-expo-updates) | [Open over-the-air-expo-updates.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/over-the-air-expo-updates) |
+| [Mobile store submissions with EAS](field-deployment.md#mobile-store-submissions-with-eas) | [Open mobile-store-submissions-with-eas.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/mobile-store-submissions-with-eas) |
+| [Prometheus metric collection](field-deployment.md#prometheus-metric-collection) | [Open prometheus-metric-collection.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/prometheus-metric-collection) |
+| [Grafana service dashboards](field-deployment.md#grafana-service-dashboards) | [Open grafana-service-dashboards.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/grafana-service-dashboards) |
+| [Service reliability targets](field-deployment.md#service-reliability-targets) | [Open service-reliability-targets.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/service-reliability-targets) |
+| [Service mesh observability](field-deployment.md#service-mesh-observability) | [Open service-mesh-observability.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/service-mesh-observability) |
+| [Incident response runbooks](field-deployment.md#incident-response-runbooks) | [Open incident-response-runbooks.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/incident-response-runbooks) |
+| [On-call shift handover](field-deployment.md#on-call-shift-handover) | [Open on-call-shift-handover.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/on-call-shift-handover) |
+| [Blameless postmortems](field-deployment.md#blameless-postmortems) | [Open blameless-postmortems.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/blameless-postmortems) |
 
 ## 09 Production Rules
 
