@@ -24,6 +24,41 @@ const heading = (page) => page.getByRole('heading', { level: 1 })
 const demoButtons = (page) => page.getByRole('button', { name: /Try example for/ })
 const dialog = (page) => page.getByRole('dialog')
 
+test('the top bar stays visible and clears jump targets on all screen sizes', async ({ page }) => {
+  const header = page.getByRole('banner')
+  for (const width of [1366, 820, 390]) {
+    await page.setViewportSize({ width, height: 720 })
+    await page.goto('./')
+    await page.locator('.stats a[href="#chapters"]').click()
+    await expect(page.locator('#chapters')).toBeFocused()
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+    const bar = await header.boundingBox()
+    expect(bar.y).toBe(0)
+    expect((await page.locator('#chapters').boundingBox()).y).toBeGreaterThanOrEqual(bar.height)
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+    expect((await header.boundingBox()).y).toBe(0)
+    await page.getByRole('button', { name: 'Search handbook' }).click()
+    await expect(page.getByRole('combobox')).toBeFocused()
+    await page.keyboard.press('Escape')
+  }
+})
+
+test('the chapter and reader sidebars fit below the top bar', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 720 })
+  const header = page.getByRole('banner')
+  for (const [route, sidebar] of [
+    ['chapter/ui-design', '.chapter-side'],
+    ['rule/perf-01', '.reader-side'],
+  ]) {
+    await page.goto('./#/' + route)
+    await expect(page.locator(sidebar)).toBeVisible()
+    await page.evaluate(() => window.scrollTo(0, 600))
+    const side = await page.locator(sidebar).boundingBox()
+    expect(side.y).toBeGreaterThanOrEqual((await header.boundingBox()).height)
+    expect(side.y + side.height).toBeLessThanOrEqual(720)
+  }
+})
+
 test('each chapter, skill, rule and recipe has a working direct link', async ({ page }) => {
   test.setTimeout(Math.max(120000, book.items.length * 1100))
   const failures = []

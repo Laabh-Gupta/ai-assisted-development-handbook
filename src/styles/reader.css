@@ -92,8 +92,13 @@
 .chapter-side,
 .reader-side {
   position: sticky;
-  top: 24px;
+  top: calc(var(--header-height) + 24px);
   min-width: 0;
+}
+.chapter-layout .chapter-side {
+  max-height: calc(100dvh - var(--header-height) - 48px);
+  overflow: auto;
+  scrollbar-width: thin;
 }
 .chapter-side .mono,
 .reader-side .mono,
@@ -339,7 +344,7 @@
 }
 .reader-side nav {
   position: relative;
-  max-height: calc(100dvh - 108px);
+  max-height: calc(100dvh - var(--header-height) - 108px);
   overflow: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--line-dark) transparent;

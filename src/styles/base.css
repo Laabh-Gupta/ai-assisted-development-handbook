@@ -46,6 +46,7 @@
   --mono: 'IBM Plex Mono', Consolas, monospace;
   --shadow: 0 8px 26px #1719270a, 0 1px 2px #17192709;
   --page: 1190px;
+  --header-height: 77px;
   color-scheme: light;
   font: 16px/1.5 var(--sans);
   color: var(--text);
@@ -161,7 +162,7 @@
   box-sizing: border-box;
 }
 html {
-  scroll-padding-top: 25px;
+  scroll-padding-top: calc(var(--header-height) + 25px);
 }
 body,
 h1,
@@ -389,10 +390,15 @@ textarea::placeholder {
   transform: none;
 }
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--header-height);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 .topbar {
-  height: 76px;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -559,8 +565,8 @@ footer button:hover {
   }
 }
 @media (max-width: 875px) {
-  .topbar {
-    height: 66px;
+  :root {
+    --header-height: 67px;
   }
   .topbar nav,
   .head-actions .github {
@@ -576,6 +582,9 @@ footer button:hover {
   }
 }
 @media (max-width: 640px) {
+  :root {
+    --header-height: 63px;
+  }
   .container {
     width: 89.5%;
   }
@@ -589,9 +598,6 @@ footer button:hover {
   }
   .head-actions {
     margin-right: -6px;
-  }
-  .topbar {
-    height: 62px;
   }
   footer {
     flex-direction: column;
