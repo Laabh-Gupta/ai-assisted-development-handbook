@@ -151,9 +151,9 @@ The Python examples require Python 3.10 or newer. Their tests use a local cache 
 
 ## Publishing
 
-[GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/) is the handbook’s only production site. Each push to `main` starts the [Pages workflow](.github/workflows/pages.yml). It runs the Node.js and Python tests, builds the reader and publishes `dist/` under `/ai-assisted-development-handbook/`.
+[Laabh-Gupta/ai-assisted-development-handbook on `main`](https://github.com/Laabh-Gupta/ai-assisted-development-handbook/tree/main) contains the reader, handbook content, examples and release workflow. [GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/) is the handbook’s only production site. Each push to `main` starts the [Pages workflow](.github/workflows/pages.yml). It runs the Node.js and Python tests, builds the reader and publishes `dist/` under `/ai-assisted-development-handbook/`.
 
-Existing Netlify bookmarks still work. The old page forwards the browser to GitHub Pages and keeps the query string and fragment, so a link ending in `?from=bookmark#/skill/hybrid-search` opens [Hybrid search](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/hybrid-search). Netlify builds are disabled.
+Existing Netlify bookmarks still work. The old page forwards the browser to GitHub Pages and keeps the query string and fragment, so a link ending in `?from=bookmark#/skill/hybrid-search` opens [Hybrid search](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/hybrid-search). The redirect has no Git integration. Keep Netlify builds disabled. Reader, article and example changes go through Pages alone.
 
 To verify a release, find the commit in the [Pages workflow runs](https://github.com/Laabh-Gupta/ai-assisted-development-handbook/actions/workflows/pages.yml) and check that both jobs passed. Compare the version in [package.json](package.json) with the reader and [version.json](https://laabh-gupta.github.io/ai-assisted-development-handbook/version.json). Check the catalogue totals and confirm that the browser loaded the script named by `entry`. The downloadable examples use the same package version.
 
