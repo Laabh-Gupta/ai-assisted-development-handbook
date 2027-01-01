@@ -1,4 +1,4 @@
-import { StrictMode, Suspense, lazy, useLayoutEffect, useRef, useState } from 'react'
+import { StrictMode, Suspense, lazy, memo, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { resolvePage, bookName } from './book'
 import { ReaderContext, Blank, useStored } from './shared'
@@ -20,7 +20,8 @@ const loading = (
   </p>
 )
 
-function Page({ page }) {
+// Opening search or a preview should leave the current page and its cards alone.
+const Page = memo(function Page({ page }) {
   switch (page.kind) {
     case 'home':
       return <Home />
@@ -43,17 +44,21 @@ function Page({ page }) {
         </Blank>
       )
   }
-}
+})
 
 function App() {
   const [route, setRoute] = useState(location.hash)
-  const page = resolvePage(route)
+  const page = useMemo(() => resolvePage(route), [route])
   const [theme, setTheme] = useState(document.documentElement.dataset.theme)
   const [read, setRead, canRead] = useStored('read', [])
   const [saved, setSaved, canSave] = useStored('bookmarks', [])
   const [last, setLast] = useStored('last', '')
   const [search, setSearch] = useState(null)
   const [demo, openDemo] = useState(null)
+  const reader = useMemo(
+    () => ({ read, setRead, saved, setSaved, last, openDemo, openSearch: setSearch }),
+    [read, setRead, saved, setSaved, last, openDemo, setSearch],
+  )
   const positions = useRef(new Map())
   const previous = useRef(route)
   const main = useRef(null)
@@ -118,9 +123,7 @@ function App() {
     }
   }, [route, page.item, page.kind, page.title])
   return (
-    <ReaderContext.Provider
-      value={{ read, setRead, saved, setSaved, last, openDemo, openSearch: setSearch }}
-    >
+    <ReaderContext.Provider value={reader}>
       <a
         className="skip"
         href="#main"

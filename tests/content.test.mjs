@@ -16,9 +16,18 @@ const recipeIds = book.recipes.map((r) => r.id)
 test('each skill and each rule has exactly one chapter and an address', () => {
   assert.equal(book.chapters.length, 9)
   // Retain the original catalogue while allowing new source guides to grow.
-  assert.equal(skills.filter((s) => !s.guide.startsWith('field-')).length, 116)
-  assert.ok(skills.length > 116)
-  assert.equal(rules.length, 32)
+  assert.equal(skills.filter((s) => !s.guide.startsWith('field-') && !s.workshop).length, 116)
+  assert.ok(skills.length >= 1000)
+  assert.ok(book.chapters.every((chapter) => chapter.skillCount > 0))
+  for (const key of ['title', 'description', 'example', 'explanation', 'technical', 'verify']) {
+    const unique = new Set()
+    for (const skill of skills) {
+      const value = skill[key].trim().toLowerCase().replace(/\s+/g, ' ')
+      assert.ok(value && !unique.has(value), 'Repeated ' + key + ' for ' + skill.id)
+      unique.add(value)
+    }
+  }
+  assert.equal(rules.length, 64)
   assert.equal(recipeIds.length, 4)
   assert.equal(new Set([...ids, ...recipeIds]).size, ids.length + recipeIds.length)
   assert.deepEqual(
@@ -37,14 +46,31 @@ test('each skill and each rule has exactly one chapter and an address', () => {
     for (const key of entry.related ?? []) assert.ok(ids.includes(key), key)
   }
 })
+test('every rule links to a practice skill with a return path', () => {
+  const index = new Map(skills.map((item) => [item.id, item]))
+  for (const rule of rules) {
+    assert.ok(rule.practice.length >= 1 && rule.practice.length <= 2, rule.id)
+    assert.equal(new Set(rule.practice).size, rule.practice.length, rule.id)
+    for (const id of rule.practice) {
+      const skill = index.get(id)
+      assert.equal(
+        skill?.related.filter((ruleId) => ruleId === rule.id).length,
+        1,
+        rule.id + ' → ' + id,
+      )
+    }
+  }
+})
+
 test('every production rule has a reason, steps, example, verification and its own prompt', () => {
   assert.equal(new Set(rules.map((r) => r.prompt)).size, rules.length)
   for (const r of rules) {
-    assert.match(r.code, /^(PERF|UX|SEC|SCALE|OPS)-\d\d$/)
+    assert.match(r.code, /^(PERF|UX|SEC|SCALE|OPS|DATA|EDGE|SHIP|CARE)-\d\d$/)
     assert.ok(
       r.why.length > 40 &&
         r.steps.length >= 2 &&
         r.steps.every((s) => s.length > 25) &&
+        r.recovery.length > 35 &&
         r.prompt.length > 100,
       r.id,
     )
@@ -67,7 +93,7 @@ test('relative links, illustrations and Markdown heading anchors resolve', () =>
   const paths = readdirSync(base, { recursive: true })
     .filter((f) => f.endsWith('.md'))
     .map((f) => resolve(base, f))
-  if (existsSync(resolve(root, 'README.md'))) paths.push(resolve(root, 'README.md'))
+  paths.push(resolve(root, 'README.md'), resolve(root, 'CHANGELOG.md'))
   const contents = (path) =>
     readFileSync(path, 'utf8')
       .replace(/\r/g, '')

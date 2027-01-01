@@ -57,6 +57,27 @@ const walkthroughBody = (text) =>
     )
     .replace(/\n{3,}/g, '\n\n')
 
+// The concise option is self-contained even when copied without the full code panel.
+export function ruleExample(item, starter, context = '') {
+  if (!item.code) return ''
+  const decision =
+    item.type === 'Option'
+      ? 'Measure the current behaviour first. Only implement this option if the evidence justifies it. If it does not, explain the trade-off and leave the project unchanged.'
+      : 'Inspect the existing project and implement this check wherever the feature applies. Preserve working safeguards. If it is already covered, show the evidence.'
+  return [
+    item.code + ' · ' + item.title,
+    context.trim() && 'Project details\n' + context.trim(),
+    item.prompt,
+    decision,
+    'Use this as an example and adapt it to the actual stack. ' + item.example,
+    'Check the change locally with synthetic inputs. ' + item.verify,
+    'Recovery plan\n' + starter.recovery,
+    'Return the affected files, changes and test commands with the observed results. Explain remaining risks and anything you could not verify. Keep real data and secrets out of examples. Leave production and live resources untouched.',
+  ]
+    .filter(Boolean)
+    .join('\n\n')
+}
+
 export function buildPrompt(item, starter, context = '', companion) {
   const { setup, commands, language, file, code, apply, recovery, usage } = starter
   const isRule = Boolean(item.code)

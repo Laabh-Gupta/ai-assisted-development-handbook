@@ -60,7 +60,103 @@ export function Review() {
     </>
   )
 }
-export function Address({ shipping = false }) {
+export function Shipping() {
+  const hint = useId(),
+    [sent, show] = useState(null)
+  return (
+    <form
+      className="sample shipping-fields"
+      onChange={() => show(null)}
+      onSubmit={(e) => {
+        e.preventDefault()
+        show(Array.from(new FormData(e.currentTarget)))
+      }}
+    >
+      <div className="lab-between">
+        <b>Parcel form</b>
+        <small>Local only · use fictional details</small>
+      </div>
+      <fieldset>
+        <legend>Delivery speed</legend>
+        <label className="toggle">
+          <input type="radio" name="speed" value="standard" defaultChecked />
+          Standard
+        </label>
+        <label className="toggle">
+          <input type="radio" name="speed" value="express" />
+          Express
+        </label>
+      </fieldset>
+      <div className="shipping-pair">
+        <label>
+          Sample street
+          <input
+            name="street"
+            autoComplete="off"
+            required
+            defaultValue="17 Garden Way"
+            maxLength={42}
+          />
+        </label>
+        <label>
+          Postcode
+          <input
+            name="postcode"
+            autoComplete="off"
+            required
+            inputMode="numeric"
+            pattern="[0-9]{5}"
+            title="Enter five digits"
+            aria-describedby={hint}
+            placeholder="10115"
+          />
+        </label>
+      </div>
+      <small id={hint}>
+        Use five digits for this example. Submit a blank field to try native validation.
+      </small>
+      <label>
+        Courier note (optional)
+        <input
+          name="note"
+          maxLength={50}
+          autoComplete="off"
+          placeholder="Leave this blank to see an empty value"
+        />
+      </label>
+      <label className="toggle">
+        <input type="checkbox" name="gift" value="yes" />
+        Include gift wrap
+      </label>
+      <label className="toggle">
+        <input type="checkbox" name="fragile" value="yes" defaultChecked disabled />
+        Fragile (disabled)
+      </label>
+      <button className="btn primary" type="submit">
+        Inspect form data
+      </button>
+      <div aria-live="polite">
+        {sent ? (
+          <>
+            <b>What the browser would send</b>
+            <div className="mini-ledger">
+              {sent.flatMap(([name, value]) => [
+                <span key={name}>{name}</span>,
+                <code key={'value-' + name}>{JSON.stringify(value)}</code>,
+              ])}
+            </div>
+            <small>
+              Disabled fields and unchecked boxes are omitted. A blank text value still appears.
+            </small>
+          </>
+        ) : (
+          <small>No data leaves this example.</small>
+        )}
+      </div>
+    </form>
+  )
+}
+export function Address() {
   const hint = useId()
   const [locale, choose] = useState('English')
   const [street, setStreet] = useState('12 Garden Road')
@@ -74,14 +170,12 @@ export function Address({ shipping = false }) {
   }
   return (
     <>
-      {!shipping && (
-        <Options
-          label="Form language"
-          values={['English', 'Deutsch']}
-          selected={locale}
-          choose={choose}
-        />
-      )}
+      <Options
+        label="Form language"
+        values={['English', 'Deutsch']}
+        selected={locale}
+        choose={choose}
+      />
       <form
         className="sample"
         lang={de ? 'de' : 'en'}
@@ -95,19 +189,6 @@ export function Address({ shipping = false }) {
           setState('ok')
         }}
       >
-        {shipping && (
-          <fieldset>
-            <legend>Delivery</legend>
-            <label className="toggle">
-              <input type="radio" name="speed" value="standard" defaultChecked />
-              Standard
-            </label>
-            <label className="toggle">
-              <input type="radio" name="speed" value="express" />
-              Express
-            </label>
-          </fieldset>
-        )}
         <label>
           {de ? 'Straße und Hausnummer' : 'Street address'}
           <input required name="street" value={street} onChange={update(setStreet)} />
@@ -442,61 +523,137 @@ export function Hotspots() {
     </>
   )
 }
-export function Scrolling({ dock = false }) {
+export function Scrolling() {
   const box = useRef(),
-    title = useRef()
-  const [scrolled, setScrolled] = useState(false)
-  const [guide, setGuide] = useState(false)
+    title = useRef(),
+    last = useRef()
+  const [returned, mark] = useState(false)
+  function jump(to) {
+    const start = to === 'start',
+      note = start ? title.current : last.current
+    box.current.scrollTop = start ? 0 : box.current.scrollHeight
+    note.focus({ preventScroll: true })
+    mark(start)
+  }
   return (
     <div className="sample">
-      {dock && (
-        <div className="lab-between">
-          <b>Project guide</b>
-          <small>{scrolled ? 'Docked' : 'Introduction'}</small>
-        </div>
-      )}
+      <div className="lab-between">
+        <b>Reader shortcuts</b>
+        <small>Try both jumps with Tab and Enter.</small>
+      </div>
       <section
         role="region"
         aria-label="Sample article"
         tabIndex="0"
         className="inner-article"
         ref={box}
-        onScroll={(e) => setScrolled(e.target.scrollTop > 90)}
       >
-        {dock && (
-          <div className={'dock-slot ' + (scrolled ? 'docked' : '')}>
-            <button
-              aria-label="Toggle guide tip"
-              aria-expanded={guide}
-              onClick={() => setGuide(!guide)}
-            >
-              <Owl />
-            </button>
-          </div>
-        )}
-        <h3 ref={title} tabIndex="-1">
+        <h3 tabIndex="-1" ref={title}>
           Set up a local preview
         </h3>
-        <p>Use these steps to review a handbook change before sharing it with readers.</p>
+        <button className="btn" onClick={() => jump('end')}>
+          Jump to final section
+        </button>
+        <p>Read this guide before sharing a change with a reviewer.</p>
         {sections.map(([label, body]) => (
           <div key={label}>
             <b>{label}</b>
             <p>{body}</p>
           </div>
         ))}
-        <p>Check one direct page link and one interactive example.</p>
-        <button
-          className="btn"
-          onClick={() => {
-            box.current.scrollTop = 0
-            title.current.focus({ preventScroll: true })
-          }}
-        >
+        <h4 tabIndex="-1" ref={last}>
+          Final checks
+        </h4>
+        <p>Open a direct link and try an interactive example.</p>
+        <button className="btn primary" onClick={() => jump('start')}>
           Back to top <ArrowUp size={15} />
         </button>
       </section>
-      {guide && <Notice>Guide tip · Test a page on your phone as well as your desktop.</Notice>}
-      {!dock && <small>Scroll to the final section to find the shortcut.</small>}
+      <Notice>
+        {returned
+          ? 'Focus returned to the title. Press Tab to reach the shortcut.'
+          : 'Scroll inside the article or jump to the end to find the return button.'}
+      </Notice>
+    </div>
+  )
+}
+export function DockGuide() {
+  const region = useRef(null)
+  const [docked, move] = useState(false),
+    [tip, reveal] = useState(false)
+  const help = useId()
+  return (
+    <div className="sample">
+      <div className="lab-between">
+        <b>Sketchbook · First lesson</b>
+        <button
+          className="btn"
+          onClick={() => {
+            region.current.scrollTop = docked ? 0 : 146
+          }}
+        >
+          {docked ? 'Return to intro' : 'Jump to lesson'}
+        </button>
+      </div>
+      <section
+        aria-label="Illustration lesson"
+        role="region"
+        tabIndex="0"
+        className="sketch-scroll"
+        ref={region}
+        onScroll={(e) => {
+          const y = e.currentTarget.scrollTop
+          move((was) => y > (was ? 78 : 94))
+        }}
+      >
+        <div className={'sketch-toolbar' + (docked ? ' compact' : '')}>
+          <span>{docked ? 'Sketch tools' : 'Your guide'}</span>
+          <button
+            aria-controls={help}
+            aria-label="Toggle guide tip"
+            aria-expanded={tip}
+            onClick={() => reveal((v) => !v)}
+          >
+            <Owl size={68} />
+          </button>
+        </div>
+        <div className="sketch-reserve">
+          <strong>Draw a landscape</strong>
+          <small>Scroll to dock the owl in the toolbar.</small>
+        </div>
+        {[
+          [
+            '01 · Find the horizon',
+            'Draw a light horizontal line about a third of the way down the page.',
+          ],
+          [
+            '02 · Block in the hills',
+            'Use two overlapping curves. Leave some sky between their highest points.',
+          ],
+          [
+            '03 · Add a path',
+            'Begin with a wide mark at the lower edge. Narrow it toward a distant hill.',
+          ],
+          [
+            '04 · Place a tree',
+            'Use one bold shape in the foreground and smaller ones near the horizon.',
+          ],
+          ['05 · Choose the light', 'Keep the shadows on the same side of each tree.'],
+        ].map(([t, d]) => (
+          <div key={t} className="sketch-step">
+            <b>{t}</b>
+            <p>{d}</p>
+          </div>
+        ))}
+      </section>
+      <div id={help} hidden={!tip}>
+        <Notice>Leave the farthest hill lighter. It will look farther away.</Notice>
+      </div>
+      <small role="status">
+        {docked
+          ? 'Docked · same guide button, smaller size.'
+          : 'Introduction · open the owl for a drawing tip.'}
+      </small>
     </div>
   )
 }

@@ -2,6 +2,31 @@ import { fieldTasks } from './fieldTasks.js'
 // Short descriptions readers might use. The closest one can appear under a result.
 export const skillTasks = {
   ...fieldTasks,
+  'focal-points-in-image-crops': [
+    'Keep faces visible when a profile photo is cropped to a square.',
+    'The banner cuts off the subject on smaller screens.',
+  ],
+  'returning-focus-after-a-dialog': [
+    'I lose my place when a modal closes. How do I return the keyboard cursor to the button?',
+  ],
+  'warning-about-an-unsaved-draft': [
+    'Warn people that they could lose their draft if they leave with unsaved edits.',
+  ],
+  'parameterising-boundary-tests': [
+    'Check the exact cutoff and the values on either side of it in one test.',
+  ],
+  'testing-time-dependent-behaviour-with-a-fake-clock': [
+    'Test a timeout instantly instead of waiting for a slow timer to finish.',
+  ],
+  'one-hot-encoding-with-unseen-categories': [
+    'What if a machine learning model sees a category that was missing from the training data?',
+  ],
+  'inspecting-the-elbow-in-cluster-cost': [
+    'Choose the number of clusters for k-means by comparing the improvement at each step.',
+  ],
+  'estimating-how-long-a-backlog-will-take-to-drain': [
+    'Estimate how long it will take workers to clear the remaining queue.',
+  ],
   '21st-design-skill': [
     'Find a library of good-looking components to try on a new page.',
     'Find ready-made UI components and compare designs before coding.',

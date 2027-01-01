@@ -628,31 +628,72 @@
 .inner-article p {
   margin: 8px 0 17px;
 }
-.dock-slot {
-  height: 99px;
+.shipping-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 154px), 1fr));
+  gap: 12px;
+}
+.lab .shipping-fields .mini-ledger {
+  padding: 14px;
+  background: var(--soft);
+  border-radius: 9px;
+  margin: 10px 0;
+}
+.sketch-scroll {
+  height: 287px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  position: relative;
+  scrollbar-width: thin;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.sketch-toolbar {
   position: sticky;
   top: 0;
-  pointer-events: none;
-  text-align: right;
+  background: var(--soft);
+  display: flex;
+  align-items: center;
+  height: 54px;
+  padding: 6px 55px 6px 13px;
+  font-weight: 650;
+  font-size: 0.87rem;
+  box-shadow: 0 1px var(--line);
 }
-.dock-slot button {
+.sketch-toolbar button {
+  position: absolute;
+  right: 10px;
+  top: 64px;
   border-radius: 50%;
-  pointer-events: auto;
+  transition: transform 0.24s ease-out;
+  transform-origin: top right;
 }
-.dock-slot svg {
-  transition:
-    width 0.3s,
-    height 0.3s;
+.sketch-toolbar button svg {
+  display: block;
 }
-.docked svg {
-  width: 34px;
-  height: 34px;
+.sketch-toolbar.compact button {
+  transform: translateY(-55px) scale(0.54);
 }
-.inner-article:has(.dock-slot) {
-  padding-right: 43px;
+.sketch-reserve {
+  display: grid;
+  gap: 7px;
+  padding: 15px 90px 17px 14px;
+  min-height: 96px;
 }
-.dock-slot {
-  margin-right: -37px;
+.sketch-step {
+  margin: 0 14px;
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+.sketch-step p {
+  font-size: 0.92rem;
+  margin-top: 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sketch-toolbar button {
+    transition: none;
+  }
 }
 .grid-preview.sample {
   display: grid;
@@ -820,7 +861,53 @@
 .lab .portrait {
   min-height: 202px;
 }
-.float-owl {
+.identity-size {
+  display: grid;
+  place-items: center;
+  min-height: 174px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+.journal-helper {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 18px;
+  background: var(--soft);
+  border-radius: 14px;
+}
+.journal-helper > div {
+  flex: 1 1 140px;
+}
+.journal-helper p {
+  font-size: 0.93rem;
+  margin-top: 4px;
+}
+.journal-helper svg {
+  display: block;
+  margin-inline: auto;
+}
+.profile-options,
+.profile-lines {
+  display: grid;
+  gap: 14px;
+}
+.profile-lines {
+  padding: 19px;
+  border-radius: 11px;
+  background: var(--soft);
+}
+.lab .profile-study {
+  max-width: 456px;
+}
+.lab .profile-study .lab-row {
+  flex-wrap: wrap;
+}
+.lab .profile-study .lab-row > div {
+  flex: 1 1 120px;
+}
+.float-guide {
   animation: bob 2.4s ease-in-out infinite;
 }
 @keyframes bob {
@@ -989,5 +1076,167 @@
 @media (prefers-reduced-motion: reduce) {
   .scan-band {
     display: none;
+  }
+}
+
+/* Ticket routes, feed cursors and seat allocation */
+.lab .ticket-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding-block: 12px;
+}
+.lab .ticket-row:hover {
+  background: var(--soft);
+}
+.lab .ticket-row small {
+  font-family: var(--mono);
+}
+.lab .ticket-row svg {
+  width: 15px;
+  height: 15px;
+}
+.lab .mini-ledger {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 20px;
+  align-items: center;
+}
+.lab .mini-ledger code {
+  text-align: right;
+}
+.lab .feed-list,
+.lab .sample-results {
+  display: grid;
+  gap: 8px;
+}
+.lab .feed-entry {
+  border-inline-start: 2px solid var(--ink);
+  padding: 5px 0 5px 12px;
+  display: grid;
+  gap: 3px;
+}
+.lab .feed-entry:nth-child(4n + 1),
+.lab .feed-entry:nth-child(4n + 2) {
+  border-color: var(--line-dark);
+}
+.lab .stage-line {
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-top: 3px solid var(--ink);
+  padding: 6px 0;
+  margin: 0 auto;
+  width: min(100%, 335px);
+  border-radius: 52%;
+}
+.lab .seat-map {
+  width: min(100%, 315px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin: auto;
+}
+.lab .seat-map button {
+  min-height: 42px;
+  padding: 6px 2px;
+  font-size: 0.83rem;
+  background: var(--soft);
+  color: var(--text);
+  border: 1px solid var(--line-dark);
+  border-bottom-width: 4px;
+  border-radius: 10px 10px 4px 4px;
+}
+.lab .seat-map button[aria-pressed='true'] {
+  color: var(--sheet);
+  background: var(--text);
+  border-color: var(--text);
+}
+.lab .seat-map button.occupied {
+  box-shadow: 0 0 0 2px var(--success);
+  text-decoration: line-through;
+}
+@container screen (max-width:435px) {
+  .lab .ticket-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px;
+  }
+  .lab .ticket-row small {
+    grid-column: 1/-1;
+  }
+  .lab .seat-map {
+    gap: 6px;
+  }
+}
+
+.translation-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 174px), 1fr));
+  gap: 10px;
+}
+.translation-pair section {
+  background: var(--soft);
+  padding: 17px;
+  border-radius: 10px;
+}
+.translation-pair small {
+  margin-bottom: 10px;
+}
+.translation-pair p {
+  min-height: 3.5em;
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  line-height: 1.22;
+}
+
+.lab .pump-figure {
+  width: min(100%, 390px);
+  align-self: center;
+}
+.pump-spinning {
+  transform-origin: 132px 95px;
+  animation: impeller-turn 4s linear infinite;
+}
+@keyframes impeller-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lab .scan-study {
+  position: relative;
+  background: radial-gradient(ellipse at center, #1d3836, #081c21);
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.scan-study svg {
+  width: 100%;
+  max-width: 438px;
+  display: block;
+}
+.sweep-clip {
+  animation: scan-detail 1.6s ease-in-out forwards;
+}
+@keyframes scan-detail {
+  from {
+    transform: translateY(-15.4px);
+  }
+  to {
+    transform: translateY(211.4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-guide,
+  .pump-spinning,
+  .sweep-clip {
+    animation: none;
+  }
+  .lab .magnet > span {
+    transition: none;
+    transform: none;
   }
 }

@@ -1,3 +1,4 @@
+import { workshopFiles, skillDocument, ruleFiles } from './workshops.mjs'
 import { exercises } from '../src/demos/exercises/index.js'
 import { readFileSync } from 'node:fs'
 import { zipSync, strToU8 } from 'fflate'
@@ -33,6 +34,15 @@ export function exampleFiles(item) {
   if (['Visuals', 'Design', 'Experience', 'Mesh', 'Frontend', 'Motion'].includes(file))
     names.push('src/demos/showcase.css')
   if (['Frontend', 'Motion'].includes(file)) names.push('src/ChapterArt.jsx')
+  if (file === 'Workshop') {
+    names.push(
+      'src/demos/workshops/variation.js',
+      'src/demos/workshops/Exhibit.jsx',
+      'src/demos/workshops/scene.css',
+      'src/demos/workshops/workshop.css',
+    )
+    Object.assign(files, workshopFiles(item))
+  } else if (item.code) Object.assign(files, ruleFiles(item))
   if (file === 'Studio') names.push('src/demos/studio.css')
   if (file === 'Engineering') names.push('src/demos/logic.js')
   if (file === 'Compare') names.push('src/demos/compare.css')
@@ -76,7 +86,7 @@ export function exampleFiles(item) {
   for (const name of names) files[name] = read(name)
   files['package.json'] = json({
     name: 'handbook-' + id,
-    version: '1.0.0',
+    version: handbook.version,
     private: true,
     type: 'module',
     engines: handbook.engines,
@@ -163,8 +173,8 @@ Open the local address printed by Vite. For a production build, run \`npm run bu
 
 ## Where to edit
 
-- Start in [src/main.jsx](src/main.jsx). The active component is \`${component}\` in [${file}.jsx](src/demos/${file}.jsx). Related examples share this file.
-- Set \`data-theme\` in [index.html](index.html) to \`light\`, \`paper\` or \`dark\`.
+- Start in [src/main.jsx](src/main.jsx). The active component is \`${component}\` in [${file}.jsx](src/demos/${file}.jsx). ${file === 'Workshop' ? 'The interactive logic is in [example.jsx](src/demos/workshops/example.jsx).' : 'Related examples share this file.'}
+${item.workshop ? '- Read the optional [SKILL.md](SKILL.md) before using it with an agent.\n' : ''}${item.code ? '- Copy the [short implementation prompt](EXAMPLE-PROMPT.md) or use the [complete prompt with commands, code, verification and recovery](IMPLEMENTATION.md).\n' : ''}- Set \`data-theme\` in [index.html](index.html) to \`light\`, \`paper\` or \`dark\`.
 - [lab.css](src/demos/lab.css) sets the shared styles. Framework-specific starter code and integration steps appear in the [full lesson](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/${item.code ? 'rule' : 'skill'}/${id}).
 
 ${item.sourceSkill ? '## Source skill\n\n[' + item.sourceSkill + '](' + item.sources[0].url + ') · [' + item.sources[1].name + '](' + item.sources[1].url + '). The local exercise is a teaching model and contains no upstream agent code.\n\n' : item.id === 'image-comparison-slider' ? '## Inspiration\n\n[Le Thanh’s Image Comparison Slider on 21st.dev](' + item.sources[0].url + '). The artwork and component in this example were created for the handbook.\n\n' : ''}## Credits
@@ -187,6 +197,14 @@ export const previewProjects = {
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
       const path = req.url.split('?')[0]
+      const skill = path.match(/^\/skills\/([a-z0-9-]+)\/SKILL\.md$/)?.[1]
+      if (skill) {
+        const lesson = items.find((i) => i.id === skill && i.workshop)
+        if (!lesson) return next()
+        res.setHeader('Content-Type', 'text/markdown; charset=utf-8')
+        res.setHeader('Content-Disposition', 'attachment; filename="SKILL.md"')
+        return res.end(skillDocument(lesson))
+      }
       const id = path.match(/^\/examples\/([a-z0-9-]+)\.zip$/)?.[1]
       const item = id && items.find((item) => item.id === id)
       if (!item) return next()
@@ -197,6 +215,12 @@ export const previewProjects = {
   },
   generateBundle() {
     for (const item of items) {
+      if (item.workshop)
+        this.emitFile({
+          type: 'asset',
+          fileName: 'skills/' + item.id + '/SKILL.md',
+          source: skillDocument(item),
+        })
       this.emitFile({
         type: 'asset',
         fileName: 'examples/' + item.id + '.zip',

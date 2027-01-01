@@ -1,3 +1,4 @@
+import { directory } from './workshops/directory.js'
 import { practiceHints } from './practiceHints.js'
 // Used for rendering and for generating the corresponding standalone React project.
 const components = {
@@ -8,7 +9,7 @@ const components = {
   spline: ['Studio', 'Lamp'],
   'threejs-and-react-three-fiber': ['Studio', 'Frame'],
   '3d-head-modeling': ['Studio', 'Bust'],
-  'multi-photo-face-reconstruction': ['Studio', 'Bust'],
+  'multi-photo-face-reconstruction': ['Studio', 'Coverage'],
   '21st-design-skill': ['Design', 'Selectors'],
   'design-anti-slop': ['Design', 'Layout'],
   'taste-skill': ['Design', 'Booking'],
@@ -29,41 +30,42 @@ const components = {
   pillbase: ['Experience', 'Pill'],
   'interactive-hotspots-and-section-links': ['Experience', 'Hotspots'],
   'back-to-top': ['Experience', 'Scrolling'],
-  'pointer-touch-and-keyboard-rotation': ['Mesh', 'Model'],
-  'static-fallback-and-motion-preferences': ['Mesh', 'Model'],
-  html: ['Experience', 'Address', { shipping: true }],
+  'pointer-touch-and-keyboard-rotation': ['Mesh', 'Furniture'],
+  'static-fallback-and-motion-preferences': ['Mesh', 'Pump'],
+  html: ['Experience', 'Shipping'],
   css: ['Frontend', 'Gallery'],
   reactjs: ['Frontend', 'Basket'],
   'emil-kowalskis-skills': ['Frontend', 'Easing'],
   neuralbackground: ['Motion', 'ParticleField'],
   magneticcursor: ['Motion', 'MagneticArrow'],
   rainingletters: ['Motion', 'LetterReveal'],
-  'lime-scanning-animation': ['Mesh', 'Model'],
+  'lime-scanning-animation': ['Mesh', 'Scan'],
   'alternative-hero-concepts': ['Frontend', 'HeroChoices'],
   'display-modes': ['Mesh', 'Model'],
   'illustrated-avatar': ['Motion', 'Avatar'],
-  'floating-avatar': ['Motion', 'Avatar'],
-  'scroll-to-dock': ['Experience', 'Scrolling', { dock: true }],
-  'magnetic-avatar-toggle': ['Motion', 'Avatar'],
+  'floating-avatar': ['Motion', 'HoverGuide'],
+  'scroll-to-dock': ['Experience', 'DockGuide'],
+  'magnetic-avatar-toggle': ['Motion', 'Preferences'],
   'rest-apis': ['Engineering', 'Tickets'],
   sql: ['Engineering', 'Query'],
-  postgresql: ['Engineering', 'Reservation'],
-  'streaming-ai': ['Design', 'Chat', { translation: true }],
+  postgresql: ['Engineering', 'SeatMap'],
+  'streaming-ai': ['Design', 'Translation'],
   rag: ['Engineering', 'Retrieval'],
-  javascript: ['Engineering', 'Debounce'],
+  javascript: ['Engineering', 'SearchRace'],
   'unit-testing': ['Engineering', 'UnitTest'],
   'perf-01': ['Engineering', 'Cache'],
   'perf-02': ['Engineering', 'Debounce'],
-  'perf-05': ['Engineering', 'Tickets'],
+  'perf-05': ['Engineering', 'Feed'],
   'ux-01': ['States', 'Loading'],
   'ux-02': ['States', 'Optimistic'],
   'ux-05': ['States', 'Empty'],
   'sec-05': ['Engineering', 'Limiter'],
-  'scale-06': ['Engineering', 'Reservation', { retry: true }],
+  'scale-06': ['Engineering', 'Reservation'],
   'ops-07': ['Engineering', 'Latency'],
 }
 
 export function entryPoint(id) {
+  if (Object.hasOwn(directory, id)) return ['Workshop', 'Workshop']
   if (Object.hasOwn(practiceHints, id)) return ['Practice', 'Practice']
   return components[id] || ['CaseStudy', 'CaseStudy']
 }

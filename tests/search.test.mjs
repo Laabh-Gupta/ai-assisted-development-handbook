@@ -12,7 +12,15 @@ const find = createSearch(book)
 const ids = (query, options) => find(query, options).map((page) => page.id)
 
 test('every skill, rule and walkthrough has searchable tasks and an exact title match', () => {
-  const tasks = { ...skillTasks, ...ruleTasks }
+  const tasks = {
+    ...skillTasks,
+    ...ruleTasks,
+    ...Object.fromEntries(
+      pages
+        .filter((p) => p.workshop)
+        .map((p) => [p.id, [p.find, p.description, ...(skillTasks[p.id] || [])]]),
+    ),
+  }
   assert.deepEqual(Object.keys(tasks).sort(), pages.map((i) => i.id).sort())
   for (const page of pages) {
     assert.equal(find(page.title)[0].id, page.id, page.title)
@@ -83,6 +91,33 @@ test('everyday requests surface the right page without the technical title', () 
   }
 })
 
+test('plain descriptions of workshop problems and production incidents reach a direct match', () => {
+  for (const [query, expected] of [
+    ['a photo cropped the face out of the picture', 'focal-points-in-image-crops'],
+    ['warn before I lose unsaved changes', 'warning-about-an-unsaved-draft'],
+    ['my cursor gets lost when I close a modal', 'returning-focus-after-a-dialog'],
+    ['two people edited the same item and the last one erased the first change', 'data-03'],
+    ['rename a database column while old code is still in use', 'data-04'],
+    ['stop server without dropping requests', 'care-02'],
+    ['jobs stuck in queue for too long', 'care-03'],
+    ['get bad jobs out of a queue so good ones can run', 'care-04'],
+    ['how long until we clear a queue', 'estimating-how-long-a-backlog-will-take-to-drain'],
+    ['test a timeout without having to wait', 'testing-time-dependent-behaviour-with-a-fake-clock'],
+    ['test around the exact cutoff', 'parameterising-boundary-tests'],
+    [
+      'the machine learning model sees a new category for the first time',
+      'one-hot-encoding-with-unseen-categories',
+    ],
+    ['how many clusters should i choose', 'inspecting-the-elbow-in-cluster-cost'],
+  ]) {
+    const direct = find(query)
+      .filter((r) => !r.related)
+      .slice(0, 3)
+      .map((r) => r.id)
+    assert.ok(direct.includes(expected), query + ' → ' + direct)
+  }
+})
+
 test('partial names, typos, adjacent transpositions and regional spelling are tolerated', () => {
   for (const [query, expected] of [
     ['animted tbas', 'animated-tabs'],
@@ -148,6 +183,35 @@ test('related links are valid, follow direct results and respect the selected sc
       ['magneticcursor', true],
     ],
   )
+})
+
+test('production check codes suggest practice skills without duplicate links', () => {
+  for (const rule of book.items.filter((i) => i.code)) {
+    const result = find(rule.code)
+    assert.equal(result[0].id, rule.id)
+    assert.equal(new Set(result.map((row) => row.id)).size, result.length, rule.id)
+    for (const id of rule.practice) {
+      assert.ok(
+        result.some((row) => row.related && row.id === id),
+        rule.id + ' → ' + id,
+      )
+    }
+    const scoped = find(rule.code, { kind: 'rule' })
+    assert.equal(scoped[0].id, rule.id)
+    assert.ok(scoped.every((hit) => hit.kind === 'rule'))
+  }
+  assert.ok(ids('Resolving conflicting edits').includes('data-03'))
+})
+
+test('a precise practice topic offers related examples from the same workshop', () => {
+  const item = book.items.find((p) => p.id === 'interpreting-negative-r-squared')
+  const results = find(item.title)
+  const siblings = book.items.filter((p) => p.workshop === item.workshop)
+  assert.equal(results[0].id, item.id)
+  assert.ok(results.some((r) => r.related && siblings.some((p) => p.id === r.id)))
+  const scope = new Set([item.id, siblings[0].id])
+  assert.deepEqual(ids(item.title, { ids: scope }), [item.id, siblings[0].id])
+  assert.ok(ids('flatter').includes('recognising-when-npm-can-deduplicate-packages'))
 })
 
 test('empty input browses chapters while unrelated or malformed input stays empty', () => {

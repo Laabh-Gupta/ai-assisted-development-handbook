@@ -124,7 +124,9 @@ function pages({ chapters, items, recipes }) {
       sourceSkill: item.sourceSkill,
       sourceOwner: item.sourceSkill ? item.sources[0]?.url.split('/')[3] : undefined,
       category: item.code ? item.group : '',
-      tasks: skillTasks[item.id] || ruleTasks[item.id] || [],
+      tasks: item.workshop
+        ? [item.find, item.description, ...(skillTasks[item.id] || [])]
+        : skillTasks[item.id] || ruleTasks[item.id] || [],
       subject: [item.type, item.group, item.guide, chapterNames[item.chapter]],
       body: [
         item.technical,
@@ -160,7 +162,8 @@ function pages({ chapters, items, recipes }) {
       url: '#/new',
       detail: 'Latest additions',
       kind: 'index',
-      description: 'Explore recent GitHub skills and the featured 21st.dev component.',
+      description:
+        'Try original handbook exercises, GitHub skills and the featured 21st.dev component.',
       tasks: ['Find the newest free GitHub skills and try a fresh example.'],
     },
     ...chapters.map((ch) => ({
@@ -200,6 +203,10 @@ function indexPage(page) {
         ux: 'user experience',
         ops: 'reliability',
         scale: 'scalability',
+        data: 'data integrity',
+        edge: 'request safety privacy',
+        ship: 'release builds',
+        care: 'service operations',
       }[page.id.split('-')[0]] || '',
       1.34,
     )
@@ -245,8 +252,14 @@ function distance(a, b, limit) {
 
 function dictionary(rows) {
   const frequency = new Map()
+  // Full text is searchable as written. Correct spelling against headings, names
+  // and reader questions, so a stray word in a footnote cannot invent a topic.
+  const searchableNames = new Set()
   for (const { weights } of rows)
-    for (const word of weights.keys()) frequency.set(word, (frequency.get(word) || 0) + 1)
+    for (const [word, strength] of weights) {
+      frequency.set(word, (frequency.get(word) || 0) + 1)
+      if (strength >= 1) searchableNames.add(word)
+    }
   const vocabulary = new Map([...frequency.keys()].map((word) => [word, word]))
   for (const [word, base] of forms) if (frequency.has(base)) vocabulary.set(word, base)
   const lookup = (word) => {
@@ -259,7 +272,12 @@ function dictionary(rows) {
     let edits = word.length >= 9 ? 2 : 1
     const closest = new Set()
     for (const [candidate, base] of vocabulary) {
-      if (candidate.length < 4 || Math.abs(word.length - candidate.length) > edits) continue
+      if (
+        candidate.length < 4 ||
+        Math.abs(word.length - candidate.length) > edits ||
+        !searchableNames.has(base)
+      )
+        continue
       // Avoid turning unrelated words into matches (e.g. "flutter" into
       // "clutter"). A transposed, extra or missing first letter is fine.
       if (word[0] !== candidate[0] && word[1] !== candidate[0] && word[0] !== candidate[1]) continue
@@ -357,6 +375,23 @@ function format(row, snippet, related = false) {
 export function createSearch(book) {
   const catalog = pages(book)
   const browse = catalog.filter((page) => page.kind === 'chapter')
+  const sections = new Map(),
+    companionIds = new Map(),
+    practiceLinks = new Map()
+  for (const item of book.items) {
+    if (item.practice?.length) {
+      practiceLinks.set(item.id, item.practice)
+      for (const id of item.practice) {
+        if (!practiceLinks.has(id)) practiceLinks.set(id, [])
+        practiceLinks.get(id).push(item.id)
+      }
+    }
+    if (!item.workshop || item.code) continue
+    if (!sections.has(item.workshop)) sections.set(item.workshop, [])
+    const siblings = sections.get(item.workshop)
+    siblings.push(item.id)
+    companionIds.set(item.id, siblings)
+  }
   let rows, byId, analyse
   return function findPages(value, { kind = 'all', ids } = {}) {
     const input = value.trim().slice(0, 640)
@@ -381,11 +416,12 @@ export function createSearch(book) {
     const query = clean(input)
     if (!query) return []
     const key = query.replaceAll(' ', '')
-    const code = query.match(/\b(perf|ux|sec|scale|ops) ?(\d{1,2})\b/)
+    const code = query.match(/\b(perf|ux|sec|scale|ops|data|edge|ship|care) ?(\d{1,2})\b/)
     const codeId = code && code[1] + '-' + code[2].padStart(2, '0')
     // A short code stem should list its rules, not every word starting
     // with those letters (e.g. "section" when typing SEC).
-    const group = /^(?:sec|perf|scale|ops|ux)0?$/.test(key)
+    const group =
+      /^(?:sec|perf|scale|ops|ux)0?$/.test(key) || /^(?:DATA|EDGE|SHIP|CARE)0?$/.test(input.trim())
     const terms = group ? [] : analyse(code ? query.replace(code[0], '') : query)
     const total = terms.reduce((sum, t) => sum + t.weight, 0)
     const type = query.match(/\b(skill|rule|recipe|walkthrough|chapter)s?\b/)
@@ -438,9 +474,26 @@ export function createSearch(book) {
       (best.exact || best.rank >= 1.15)
     ) {
       const included = new Set(results.map((r) => r.id))
-      for (const id of nearby.get(best.row.page.id) || []) {
+      const source = best.row.page.id
+      const companions = companionIds.get(source)
+      // Prefer adjacent lessons from the same short workshop after editorial links.
+      const adjacent = companions
+        ? companions
+            .slice()
+            .sort(
+              (a, b) =>
+                Math.abs(companions.indexOf(a) - companions.indexOf(source)) -
+                Math.abs(companions.indexOf(b) - companions.indexOf(source)),
+            )
+        : []
+      for (const id of [
+        ...(practiceLinks.get(source) || []),
+        ...(nearby.get(source) || []),
+        ...adjacent,
+      ]) {
         const row = byId.get(id)
         if (!row || included.has(id) || !isAllowed(row)) continue
+        included.add(id)
         results.push(format(row, row.scenarios[0]?.text, true))
         if (results.length >= 5) break
       }

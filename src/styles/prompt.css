@@ -215,3 +215,45 @@
     display: none;
   }
 }
+
+.rule-prompt {
+  margin: 0 var(--pad) 12px;
+  padding: 16px;
+  border: 1px solid var(--line-dark);
+  border-radius: 10px;
+  background: var(--soft);
+}
+.rule-prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rule-prompt-head strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+.rule-prompt p,
+.rule-prompt details {
+  font-size: 0.94rem;
+  margin-top: 10px;
+}
+.rule-prompt summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--blue);
+}
+.rule-prompt pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 24rem;
+  overflow: auto;
+  margin: 10px 0 0;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line-dark);
+  color: var(--ink);
+  background: var(--sheet);
+  font: 400 0.9rem/1.65 var(--sans);
+}

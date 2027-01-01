@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { transformWithEsbuild } from 'vite'
 import { readBook } from '../scripts/handbook.mjs'
-import { parseStarters, buildPrompt } from '../src/prompts.js'
+import { parseStarters, buildPrompt, ruleExample } from '../src/prompts.js'
 import { starters, starterDocuments } from './starter-data.mjs'
 import { starterFile } from '../src/starterFile.js'
 
@@ -44,6 +44,7 @@ test('each page has one matching original starter and a complete, self-contained
     }
     if (!item.chapter) assert.match(prompt, /## Walkthrough/)
     if (item.code) {
+      assert.equal(item.recovery, starter.recovery, item.id)
       includes(prompt, item.code, item.id)
       includes(prompt, item.why, item.id)
       for (const step of item.steps) includes(prompt, step, item.id)
@@ -109,4 +110,25 @@ test('each article loads only the section containing its own commands and code',
     const file = starterFile(page)
     assert.deepEqual(groups.get(file).get(page.id), starters.get(page.id), page.id + ' → ' + file)
   }
+})
+
+test('every rule offers a distinct example prompt, with project context and recovery', () => {
+  const prompts = new Set()
+  for (const rule of items.filter((item) => item.code)) {
+    const sample = starters.get(rule.id)
+    const prompt = ruleExample(rule, sample, ' Local context only ')
+    for (const value of [
+      rule.code,
+      rule.title,
+      rule.prompt,
+      rule.example,
+      rule.verify,
+      sample.recovery,
+      'Local context only',
+    ])
+      includes(prompt, value, rule.id)
+    assert.doesNotMatch(ruleExample(rule, sample), /Local context only|undefined/)
+    prompts.add(prompt)
+  }
+  assert.equal(prompts.size, 64)
 })

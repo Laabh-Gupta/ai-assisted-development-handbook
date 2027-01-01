@@ -15,6 +15,24 @@ import './styles/preview.css'
 
 const Demo = lazy(() => import('./demos/Demo'))
 
+// One viewport observer serves the whole gallery, including newly filtered cards.
+const onVisibility = new WeakMap()
+let galleryObserver
+function observePoster(element, setNearby) {
+  galleryObserver ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) onVisibility.get(entry.target)?.(entry.isIntersecting)
+    },
+    { rootMargin: '520px 0px' },
+  )
+  onVisibility.set(element, setNearby)
+  galleryObserver.observe(element)
+  return () => {
+    galleryObserver.unobserve(element)
+    onVisibility.delete(element)
+  }
+}
+
 // A still, non-interactive view of the component, with the first few cards ready immediately.
 // It stays out of the tab order and never intercepts a click on the article link.
 export function ExamplePoster({ id, eager }) {
@@ -24,15 +42,7 @@ export function ExamplePoster({ id, eager }) {
   const visible = eager || nearby
   useLayoutEffect(() => {
     if (eager) return
-    // A resize can queue multiple records for the same card. Use the most recent one.
-    const observer = new IntersectionObserver(
-      (entries) => setNearby(entries.at(-1).isIntersecting),
-      {
-        rootMargin: '520px 0px',
-      },
-    )
-    observer.observe(frame.current)
-    return () => observer.disconnect()
+    return observePoster(frame.current, setNearby)
   }, [eager])
   useLayoutEffect(() => {
     if (!visible) return

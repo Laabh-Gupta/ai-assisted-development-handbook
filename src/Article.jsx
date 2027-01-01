@@ -84,6 +84,18 @@ function Skill({ item }) {
       <p className="lead">
         <Inline>{item.description}</Inline>
       </p>
+      {item.workshop && (
+        <div className="skill-attribution workshop-origin">
+          <span>Handbook original</span>
+          <a
+            href={'./skills/' + item.id + '/SKILL.md'}
+            download="SKILL.md"
+            title="Save this skill as SKILL.md in a folder named after the skill"
+          >
+            Download SKILL.md
+          </a>
+        </div>
+      )}
       {item.sourceSkill && (
         <div className="skill-attribution">
           <External link={{ url: item.sources[0].url, name: item.sources[0].name }} />
@@ -164,10 +176,19 @@ function Rule({ item }) {
       <p>
         <Inline>{item.example}</Inline>
       </p>
+      {item.expected && (
+        <p className="rule-result">
+          <strong>Starting result in the example</strong> · <Inline>{item.expected}</Inline>
+        </p>
+      )}
       {item.recipe && <ReadingLink item={byId[item.recipe]} />}
       <h2>How to verify</h2>
       <p>
         <Inline>{item.verify}</Inline>
+      </p>
+      <h2>How to recover</h2>
+      <p className="rule-recovery">
+        <Inline>{item.recovery}</Inline>
       </p>
     </>
   )
@@ -176,6 +197,14 @@ function ArticleLinks({ item }) {
   const linked = chapters.filter((ch) => ch.ids.some((id) => item.guides?.includes(byId[id].guide)))
   return (
     <>
+      {item.practice?.length > 0 && (
+        <section className="related-skills" aria-label="Related skills">
+          <h2>Related skills</h2>
+          {item.practice.map((id) => (
+            <ReadingLink item={byId[id]} key={id} />
+          ))}
+        </section>
+      )}
       {!!item.sources.length && (
         <section className="references">
           <h2>Sources &amp; further reading</h2>
@@ -251,7 +280,12 @@ export function Article({ chapter, item }) {
             eyebrow={
               item.code
                 ? item.code + ' · ' + (item.type === 'Option' ? 'Optional technique' : 'Check')
-                : 'Skill ' + place + ' / ' + chapter.ids.length + ' · ' + item.type
+                : 'Skill ' +
+                  number(place - chapter.ruleCount) +
+                  ' / ' +
+                  chapter.skillCount +
+                  ' · ' +
+                  item.type
             }
           />
           {item.code ? <Rule item={item} /> : <Skill item={item} />}

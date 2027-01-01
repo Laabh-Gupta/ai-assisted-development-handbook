@@ -4,13 +4,32 @@
 
 [01 UI Design](#01-ui-design) · [02 User Experience](#02-user-experience) · [03 Frontend & Motion](#03-frontend--motion) · [04 Backend & APIs](#04-backend--apis) · [05 Databases & Data](#05-databases--data) · [06 AI & Data Science](#06-ai--data-science) · [07 Tools & Workflows](#07-tools--workflows) · [08 Testing & Release](#08-testing--release) · [09 Production Rules](#09-production-rules) · [Practical walkthroughs](#practical-walkthroughs)
 
-Pick a title for its setup and original example. The second column opens the same page online. In **Use in your project**, choose **Copy prompt** for the goal, context, commands, example code and checks. Production rules also include the decision, implementation sequence and recovery plan.
+Use this index for the **1043 skills**, **64 production rules** and **4 walkthroughs**. In a workshop, pick a group of eight examples and follow its contents to a specific task. For the other entries, the left link opens the sample and the right link opens the reader. Choose **Copy prompt** for the full brief. On a rule, **Copy example prompt** gives a shorter request with a worked case, verification and recovery.
 
 Review commands and adapt paths before running them. Some examples are standalone tests. Others need the framework, local assets, services or project files named in their setup. Use isolated data. Keep credentials out of prompts.
 
-The new GitHub lessons pair a standalone Node.js example with an optional [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) command. The command is commented out in the sample. Read the linked skill, scripts and licence before you choose to install anything. The example runs independently. The optional **Download example** button in the web reader packages the interactive React preview. Use **Code** for the standalone sample on the same topic.
+The GitHub lessons pair a standalone Node.js example with an optional [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) command. The command is commented out in the sample. Read the linked skill, scripts and licence before you choose to install anything. The example runs independently. The optional **Download example** button in the web reader packages the interactive React preview. Use **Code** for the standalone sample on the same topic. All 720 original workshops also offer a separate `SKILL.md` to review and use with a coding assistant. Each rule ZIP includes both prompts without any personal project notes.
 
 ## 01 UI Design
+
+[96 original skills](../guides/lab-ui-design.md) · 12 groups of eight examples
+
+| Commands and code | Guide and example links |
+| --- | --- |
+| [Editorial typography](lab-ui-design-01.md) | [Open in the guide](../guides/lab-ui-design.md#editorial-typography) |
+| [Colour and hierarchy](lab-ui-design-02.md) | [Open in the guide](../guides/lab-ui-design.md#colour-and-hierarchy) |
+| [Space and composition](lab-ui-design-03.md) | [Open in the guide](../guides/lab-ui-design.md#space-and-composition) |
+| [Images and identity](lab-ui-design-04.md) | [Open in the guide](../guides/lab-ui-design.md#images-and-identity) |
+| [Wayfinding](lab-ui-design-05.md) | [Open in the guide](../guides/lab-ui-design.md#wayfinding) |
+| [Selection controls](lab-ui-design-06.md) | [Open in the guide](../guides/lab-ui-design.md#selection-controls) |
+| [Lists and tables](lab-ui-design-07.md) | [Open in the guide](../guides/lab-ui-design.md#lists-and-tables) |
+| [Charts and comparisons](lab-ui-design-08.md) | [Open in the guide](../guides/lab-ui-design.md#charts-and-comparisons) |
+| [Status and feedback](lab-ui-design-09.md) | [Open in the guide](../guides/lab-ui-design.md#status-and-feedback) |
+| [Product and pricing displays](lab-ui-design-10.md) | [Open in the guide](../guides/lab-ui-design.md#product-and-pricing-displays) |
+| [Workspace panels](lab-ui-design-11.md) | [Open in the guide](../guides/lab-ui-design.md#workspace-panels) |
+| [Maps and diagrams](lab-ui-design-12.md) | [Open in the guide](../guides/lab-ui-design.md#maps-and-diagrams) |
+
+### More examples in UI Design
 
 | Commands and code | Full prompt in the reader |
 | --- | --- |
@@ -42,6 +61,24 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 
 ## 02 User Experience
 
+[88 original skills](../guides/lab-ux-design.md) · 11 groups of eight examples
+
+| Commands and code | Guide and example links |
+| --- | --- |
+| [Keyboard navigation](lab-ux-design-01.md) | [Open in the guide](../guides/lab-ux-design.md#keyboard-navigation) |
+| [Helping people fill forms](lab-ux-design-02.md) | [Open in the guide](../guides/lab-ux-design.md#helping-people-fill-forms) |
+| [First use and permissions](lab-ux-design-03.md) | [Open in the guide](../guides/lab-ux-design.md#first-use-and-permissions) |
+| [Safe changes and recovery](lab-ux-design-04.md) | [Open in the guide](../guides/lab-ux-design.md#safe-changes-and-recovery) |
+| [Search and discovery](lab-ux-design-05.md) | [Open in the guide](../guides/lab-ux-design.md#search-and-discovery) |
+| [Inclusive interaction](lab-ux-design-06.md) | [Open in the guide](../guides/lab-ux-design.md#inclusive-interaction) |
+| [Touch and small screens](lab-ux-design-07.md) | [Open in the guide](../guides/lab-ux-design.md#touch-and-small-screens) |
+| [Writing for the screen](lab-ux-design-08.md) | [Open in the guide](../guides/lab-ux-design.md#writing-for-the-screen) |
+| [Dates and scheduling](lab-ux-design-09.md) | [Open in the guide](../guides/lab-ux-design.md#dates-and-scheduling) |
+| [Working together](lab-ux-design-10.md) | [Open in the guide](../guides/lab-ux-design.md#working-together) |
+| [Usability research](lab-ux-design-11.md) | [Open in the guide](../guides/lab-ux-design.md#usability-research) |
+
+### More examples in User Experience
+
 | Commands and code | Full prompt in the reader |
 | --- | --- |
 | [Impeccable](ux-design.md#impeccable) | [Open checkout-review.json](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/impeccable) |
@@ -63,6 +100,24 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 | [Prototype a risky interaction](field-ux-design.md#prototype-a-risky-interaction) | [Open prototype-a-risky-interaction.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/prototype-a-risky-interaction) |
 
 ## 03 Frontend & Motion
+
+[88 original skills](../guides/lab-frontend.md) · 11 groups of eight examples
+
+| Commands and code | Guide and example links |
+| --- | --- |
+| [Native HTML features](lab-frontend-01.md) | [Open in the guide](../guides/lab-frontend.md#native-html-features) |
+| [CSS layout techniques](lab-frontend-02.md) | [Open in the guide](../guides/lab-frontend.md#css-layout-techniques) |
+| [Motion mechanics](lab-frontend-03.md) | [Open in the guide](../guides/lab-frontend.md#motion-mechanics) |
+| [Scroll and positioning](lab-frontend-04.md) | [Open in the guide](../guides/lab-frontend.md#scroll-and-positioning) |
+| [Responsive media](lab-frontend-05.md) | [Open in the guide](../guides/lab-frontend.md#responsive-media) |
+| [React interaction patterns](lab-frontend-06.md) | [Open in the guide](../guides/lab-frontend.md#react-interaction-patterns) |
+| [Browser events](lab-frontend-07.md) | [Open in the guide](../guides/lab-frontend.md#browser-events) |
+| [Formatting for different locales](lab-frontend-08.md) | [Open in the guide](../guides/lab-frontend.md#formatting-for-different-locales) |
+| [Drawing with SVG](lab-frontend-09.md) | [Open in the guide](../guides/lab-frontend.md#drawing-with-svg) |
+| [Network and offline behaviour](lab-frontend-10.md) | [Open in the guide](../guides/lab-frontend.md#network-and-offline-behaviour) |
+| [Loading page resources](lab-frontend-11.md) | [Open in the guide](../guides/lab-frontend.md#loading-page-resources) |
+
+### More examples in Frontend & Motion
 
 | Commands and code | Full prompt in the reader |
 | --- | --- |
@@ -124,6 +179,24 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 
 ## 04 Backend & APIs
 
+[88 original skills](../guides/lab-backend.md) · 11 groups of eight examples
+
+| Commands and code | Guide and example links |
+| --- | --- |
+| [HTTP responses and resources](lab-backend-01.md) | [Open in the guide](../guides/lab-backend.md#http-responses-and-resources) |
+| [HTTP cache decisions](lab-backend-02.md) | [Open in the guide](../guides/lab-backend.md#http-cache-decisions) |
+| [Validating request bodies](lab-backend-03.md) | [Open in the guide](../guides/lab-backend.md#validating-request-bodies) |
+| [Collection APIs](lab-backend-04.md) | [Open in the guide](../guides/lab-backend.md#collection-apis) |
+| [Evolving API contracts](lab-backend-05.md) | [Open in the guide](../guides/lab-backend.md#evolving-api-contracts) |
+| [Background job behaviour](lab-backend-06.md) | [Open in the guide](../guides/lab-backend.md#background-job-behaviour) |
+| [Messaging and consumers](lab-backend-07.md) | [Open in the guide](../guides/lab-backend.md#messaging-and-consumers) |
+| [File processing and streams](lab-backend-08.md) | [Open in the guide](../guides/lab-backend.md#file-processing-and-streams) |
+| [Calendars and time zones](lab-backend-09.md) | [Open in the guide](../guides/lab-backend.md#calendars-and-time-zones) |
+| [Resilient service design](lab-backend-10.md) | [Open in the guide](../guides/lab-backend.md#resilient-service-design) |
+| [GraphQL operations](lab-backend-11.md) | [Open in the guide](../guides/lab-backend.md#graphql-operations) |
+
+### More examples in Backend & APIs
+
 | Commands and code | Full prompt in the reader |
 | --- | --- |
 | [MVC architecture](backend.md#mvc-architecture) | [Open renewal.test.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/mvc-architecture) |
@@ -174,6 +247,24 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 
 ## 05 Databases & Data
 
+[88 original skills](../guides/lab-databases.md) · 11 groups of eight examples
+
+| Commands and code | Guide and example links |
+| --- | --- |
+| [Relational integrity](lab-databases-01.md) | [Open in the guide](../guides/lab-databases.md#relational-integrity) |
+| [Relational queries](lab-databases-02.md) | [Open in the guide](../guides/lab-databases.md#relational-queries) |
+| [SQL aggregates](lab-databases-03.md) | [Open in the guide](../guides/lab-databases.md#sql-aggregates) |
+| [SQL window functions](lab-databases-04.md) | [Open in the guide](../guides/lab-databases.md#sql-window-functions) |
+| [Transactions and concurrency](lab-databases-05.md) | [Open in the guide](../guides/lab-databases.md#transactions-and-concurrency) |
+| [Indexes and access paths](lab-databases-06.md) | [Open in the guide](../guides/lab-databases.md#indexes-and-access-paths) |
+| [Working with JSON data](lab-databases-07.md) | [Open in the guide](../guides/lab-databases.md#working-with-json-data) |
+| [Searchable documents](lab-databases-08.md) | [Open in the guide](../guides/lab-databases.md#searchable-documents) |
+| [Data cleaning and reshaping](lab-databases-09.md) | [Open in the guide](../guides/lab-databases.md#data-cleaning-and-reshaping) |
+| [Embedded SQLite](lab-databases-10.md) | [Open in the guide](../guides/lab-databases.md#embedded-sqlite) |
+| [Warehouse design](lab-databases-11.md) | [Open in the guide](../guides/lab-databases.md#warehouse-design) |
+
+### More examples in Databases & Data
+
 | Commands and code | Full prompt in the reader |
 | --- | --- |
 | [SQL](databases.md#sql) | [Open report.sql](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/sql) |
@@ -216,6 +307,23 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 | [Firebase SQL Connect operations](field-databases.md#firebase-sql-connect-operations) | [Open firebase-sql-connect-operations.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/firebase-sql-connect-operations) |
 
 ## 06 AI & Data Science
+
+[80 original skills](../guides/lab-ai.md) · 10 groups of eight examples
+
+| Commands and code | Guide and example links |
+| --- | --- |
+| [Data preparation for learning](lab-ai-01.md) | [Open in the guide](../guides/lab-ai.md#data-preparation-for-learning) |
+| [Validation and data splits](lab-ai-02.md) | [Open in the guide](../guides/lab-ai.md#validation-and-data-splits) |
+| [Classification decisions](lab-ai-03.md) | [Open in the guide](../guides/lab-ai.md#classification-decisions) |
+| [Regression and forecasting](lab-ai-04.md) | [Open in the guide](../guides/lab-ai.md#regression-and-forecasting) |
+| [Grouping and nearest neighbours](lab-ai-05.md) | [Open in the guide](../guides/lab-ai.md#grouping-and-nearest-neighbours) |
+| [Retrieval quality](lab-ai-06.md) | [Open in the guide](../guides/lab-ai.md#retrieval-quality) |
+| [Context and grounded responses](lab-ai-07.md) | [Open in the guide](../guides/lab-ai.md#context-and-grounded-responses) |
+| [Tool-calling workflows](lab-ai-08.md) | [Open in the guide](../guides/lab-ai.md#tool-calling-workflows) |
+| [Generative model evaluations](lab-ai-09.md) | [Open in the guide](../guides/lab-ai.md#generative-model-evaluations) |
+| [Model monitoring and cost](lab-ai-10.md) | [Open in the guide](../guides/lab-ai.md#model-monitoring-and-cost) |
+
+### More examples in AI & Data Science
 
 | Commands and code | Full prompt in the reader |
 | --- | --- |
@@ -261,6 +369,22 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 | [Firebase AI Logic responses](field-ai.md#firebase-ai-logic-responses) | [Open firebase-ai-logic-responses.mjs](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/firebase-ai-logic-responses) |
 
 ## 07 Tools & Workflows
+
+[72 original skills](../guides/lab-tools.md) · 9 groups of eight examples
+
+| Commands and code | Guide and example links |
+| --- | --- |
+| [Local Git history](lab-tools-01.md) | [Open in the guide](../guides/lab-tools.md#local-git-history) |
+| [Branching and collaboration](lab-tools-02.md) | [Open in the guide](../guides/lab-tools.md#branching-and-collaboration) |
+| [Command line and file paths](lab-tools-03.md) | [Open in the guide](../guides/lab-tools.md#command-line-and-file-paths) |
+| [npm project maintenance](lab-tools-04.md) | [Open in the guide](../guides/lab-tools.md#npm-project-maintenance) |
+| [Debugging with browser tools](lab-tools-05.md) | [Open in the guide](../guides/lab-tools.md#debugging-with-browser-tools) |
+| [TypeScript at the boundaries](lab-tools-06.md) | [Open in the guide](../guides/lab-tools.md#typescript-at-the-boundaries) |
+| [Python standard library tools](lab-tools-07.md) | [Open in the guide](../guides/lab-tools.md#python-standard-library-tools) |
+| [Clear technical documentation](lab-tools-08.md) | [Open in the guide](../guides/lab-tools.md#clear-technical-documentation) |
+| [Planning and delivery](lab-tools-09.md) | [Open in the guide](../guides/lab-tools.md#planning-and-delivery) |
+
+### More examples in Tools & Workflows
 
 | Commands and code | Full prompt in the reader |
 | --- | --- |
@@ -324,6 +448,23 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 
 ## 08 Testing & Release
 
+[80 original skills](../guides/lab-deployment.md) · 10 groups of eight examples
+
+| Commands and code | Guide and example links |
+| --- | --- |
+| [Unit test design](lab-deployment-01.md) | [Open in the guide](../guides/lab-deployment.md#unit-test-design) |
+| [Browser test patterns](lab-deployment-02.md) | [Open in the guide](../guides/lab-deployment.md#browser-test-patterns) |
+| [Accessibility regression checks](lab-deployment-03.md) | [Open in the guide](../guides/lab-deployment.md#accessibility-regression-checks) |
+| [Contract tests for APIs](lab-deployment-04.md) | [Open in the guide](../guides/lab-deployment.md#contract-tests-for-apis) |
+| [State, time and test data](lab-deployment-05.md) | [Open in the guide](../guides/lab-deployment.md#state-time-and-test-data) |
+| [CI job design](lab-deployment-06.md) | [Open in the guide](../guides/lab-deployment.md#ci-job-design) |
+| [Package releases](lab-deployment-07.md) | [Open in the guide](../guides/lab-deployment.md#package-releases) |
+| [Container operations](lab-deployment-08.md) | [Open in the guide](../guides/lab-deployment.md#container-operations) |
+| [Infrastructure changes](lab-deployment-09.md) | [Open in the guide](../guides/lab-deployment.md#infrastructure-changes) |
+| [Load testing](lab-deployment-10.md) | [Open in the guide](../guides/lab-deployment.md#load-testing) |
+
+### More examples in Testing & Release
+
 | Commands and code | Full prompt in the reader |
 | --- | --- |
 | [Unit testing](deployment.md#unit-testing) | [Open test_shipping.py](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/unit-testing) |
@@ -375,6 +516,18 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 
 ## 09 Production Rules
 
+[40 original skills](../guides/lab-production.md) · 5 groups of eight examples
+
+| Commands and code | Guide and example links |
+| --- | --- |
+| [Capacity planning](lab-production-01.md) | [Open in the guide](../guides/lab-production.md#capacity-planning) |
+| [Service health indicators](lab-production-02.md) | [Open in the guide](../guides/lab-production.md#service-health-indicators) |
+| [Reading monitoring data](lab-production-03.md) | [Open in the guide](../guides/lab-production.md#reading-monitoring-data) |
+| [Recovery exercises](lab-production-04.md) | [Open in the guide](../guides/lab-production.md#recovery-exercises) |
+| [Responding to an outage](lab-production-05.md) | [Open in the guide](../guides/lab-production.md#responding-to-an-outage) |
+
+### Production checklist
+
 | Commands and code | Full prompt in the reader |
 | --- | --- |
 | [PERF-01 · Cache repeated reads with Redis when justified](production-perf.md#perf-01-cache-repeated-reads-with-redis-when-justified) | [Open PERF-01](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/perf-01) |
@@ -409,6 +562,38 @@ The new GitHub lessons pair a standalone Node.js example with an optional [skill
 | [OPS-05 · Test critical integrations](production-ops.md#ops-05-test-critical-integrations) | [Open OPS-05](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/ops-05) |
 | [OPS-06 · Prepare rollback and automate it where safe](production-ops.md#ops-06-prepare-rollback-and-automate-it-where-safe) | [Open OPS-06](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/ops-06) |
 | [OPS-07 · Monitor p95 API latency](production-ops.md#ops-07-monitor-p95-api-latency) | [Open OPS-07](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/ops-07) |
+| [DATA-01 · Commit dependent writes together](production-data.md#data-01-commit-dependent-writes-together) | [Open DATA-01](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/data-01) |
+| [DATA-02 · Enforce uniqueness in the database](production-data.md#data-02-enforce-uniqueness-in-the-database) | [Open DATA-02](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/data-02) |
+| [DATA-03 · Reject overwrites based on stale edits](production-data.md#data-03-reject-overwrites-based-on-stale-edits) | [Open DATA-03](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/data-03) |
+| [DATA-04 · Roll out schema changes in compatible stages](production-data.md#data-04-roll-out-schema-changes-in-compatible-stages) | [Open DATA-04](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/data-04) |
+| [DATA-05 · Reconcile imported data before publishing](production-data.md#data-05-reconcile-imported-data-before-publishing) | [Open DATA-05](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/data-05) |
+| [DATA-06 · Store timestamps with a clear time basis](production-data.md#data-06-store-timestamps-with-a-clear-time-basis) | [Open DATA-06](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/data-06) |
+| [DATA-07 · Keep exact quantities and units through calculations](production-data.md#data-07-keep-exact-quantities-and-units-through-calculations) | [Open DATA-07](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/data-07) |
+| [DATA-08 · Apply an explicit retention schedule](production-data.md#data-08-apply-an-explicit-retention-schedule) | [Open DATA-08](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/data-08) |
+| [EDGE-01 · Validate incoming data on the server](production-edge.md#edge-01-validate-incoming-data-on-the-server) | [Open EDGE-01](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/edge-01) |
+| [EDGE-02 · Limit the size of incoming requests](production-edge.md#edge-02-limit-the-size-of-incoming-requests) | [Open EDGE-02](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/edge-02) |
+| [EDGE-03 · Keep uploaded files isolated until approved](production-edge.md#edge-03-keep-uploaded-files-isolated-until-approved) | [Open EDGE-03](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/edge-03) |
+| [EDGE-04 · Protect cookie-authenticated changes from CSRF](production-edge.md#edge-04-protect-cookie-authenticated-changes-from-csrf) | [Open EDGE-04](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/edge-04) |
+| [EDGE-05 · Restrict cross-origin browser access](production-edge.md#edge-05-restrict-cross-origin-browser-access) | [Open EDGE-05](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/edge-05) |
+| [EDGE-06 · Render untrusted content as data](production-edge.md#edge-06-render-untrusted-content-as-data) | [Open EDGE-06](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/edge-06) |
+| [EDGE-07 · Use HTTPS throughout the user journey](production-edge.md#edge-07-use-https-throughout-the-user-journey) | [Open EDGE-07](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/edge-07) |
+| [EDGE-08 · Prevent sensitive responses from entering shared caches](production-edge.md#edge-08-prevent-sensitive-responses-from-entering-shared-caches) | [Open EDGE-08](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/edge-08) |
+| [SHIP-01 · Rebuild from a committed dependency lock](production-ship.md#ship-01-rebuild-from-a-committed-dependency-lock) | [Open SHIP-01](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/ship-01) |
+| [SHIP-02 · Review changes to the dependency tree](production-ship.md#ship-02-review-changes-to-the-dependency-tree) | [Open SHIP-02](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/ship-02) |
+| [SHIP-03 · Validate configuration before serving traffic](production-ship.md#ship-03-validate-configuration-before-serving-traffic) | [Open SHIP-03](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/ship-03) |
+| [SHIP-04 · Keep frontend assets compatible during deployment](production-ship.md#ship-04-keep-frontend-assets-compatible-during-deployment) | [Open SHIP-04](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/ship-04) |
+| [SHIP-05 · Identify the running release](production-ship.md#ship-05-identify-the-running-release) | [Open SHIP-05](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/ship-05) |
+| [SHIP-06 · Roll out high-impact changes gradually](production-ship.md#ship-06-roll-out-high-impact-changes-gradually) | [Open SHIP-06](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/ship-06) |
+| [SHIP-07 · Retire temporary feature flags](production-ship.md#ship-07-retire-temporary-feature-flags) | [Open SHIP-07](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/ship-07) |
+| [SHIP-08 · Test core journeys with a keyboard](production-ship.md#ship-08-test-core-journeys-with-a-keyboard) | [Open SHIP-08](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/ship-08) |
+| [CARE-01 · Bound retries and spread them out](production-care.md#care-01-bound-retries-and-spread-them-out) | [Open CARE-01](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/care-01) |
+| [CARE-02 · Drain work before shutting down](production-care.md#care-02-drain-work-before-shutting-down) | [Open CARE-02](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/care-02) |
+| [CARE-03 · Watch queue age as well as depth](production-care.md#care-03-watch-queue-age-as-well-as-depth) | [Open CARE-03](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/care-03) |
+| [CARE-04 · Quarantine jobs that repeatedly fail](production-care.md#care-04-quarantine-jobs-that-repeatedly-fail) | [Open CARE-04](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/care-04) |
+| [CARE-05 · Alert on resource exhaustion before failure](production-care.md#care-05-alert-on-resource-exhaustion-before-failure) | [Open CARE-05](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/care-05) |
+| [CARE-06 · Check a user journey from outside the service](production-care.md#care-06-check-a-user-journey-from-outside-the-service) | [Open CARE-06](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/care-06) |
+| [CARE-07 · Contain failures in optional interface sections](production-care.md#care-07-contain-failures-in-optional-interface-sections) | [Open CARE-07](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/care-07) |
+| [CARE-08 · Assign ownership and communicate incident impact](production-care.md#care-08-assign-ownership-and-communicate-incident-impact) | [Open CARE-08](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/care-08) |
 
 ## Practical walkthroughs
 

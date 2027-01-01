@@ -18,6 +18,15 @@ The checker looks up existing names, IDs, GitHub skill paths and 21st.dev compon
 
 For a new selection, look at recent or popular entries and choose one that solves a concrete problem missing from the book. Respect the service’s copy limits and each author’s licence. Credit the source and write original examples. If the terms are unclear, link to the source and avoid reproducing protected code or artwork.
 
+## Add a handbook workshop
+
+Start with a problem a reader can reproduce. A useful workshop lets the reader change an input, predict what will happen and check the result. Compare [cropping a photograph](guides/lab-ui-design.md#focal-points-in-image-crops) with [estimating queue time](guides/lab-production.md#estimating-how-long-a-backlog-will-take-to-drain) for examples of a live interface and a model.
+
+1. Add the lesson and contents link to the appropriate `guides/lab-*.md` file. Include an everyday question in **Find it**, a primary reference, and a **Workshop** identifier matching the starter group. Follow the [typography example](guides/lab-ui-design.md#balanced-headlines). Keep the page ID stable, lowercase, hyphenated and at most 63 characters. The [builder](../scripts/workshops.mjs) uses it for the optional skill file.
+2. In the [directory](../src/demos/workshops/directory.js), map that ID to the group, export number, live preview flag and a specific instruction. Add the labelled controls, scenario and check in [inputs](../src/demos/workshops/inputs.js). Use sample data only.
+3. Implement an independent numbered export in [content](../src/demos/workshops/content/). A live example takes the current values, setter and unique ID. A model takes the input values as separate arguments and returns a named result and supporting evidence. Keep each export self-contained so a single example can run outside the book.
+4. Run `npm run workshops` to regenerate the sample Markdown. Avoid hand-editing the generated workshop files. Add a link to any new group in the [starter index](starters/README.md), update the handbook indexes and verify the [workshop checks](../tests/workshops.test.mjs). Test each control, the focused task, the reset state, a narrow screen and at least one edge case.
+
 ## Add a GitHub skill lesson
 
 1. Check the repository, licence, intended task and dependencies. Link the reviewed revision of its `SKILL.md` and licence. A downloadable file can include scripts that need separate review.
@@ -63,18 +72,18 @@ Add the heading to the guide’s contents table. Include the upstream source whe
 
 ## Add an interactive example
 
-Use the entry’s page ID throughout. The [example catalogue](../src/demos/catalog.js) supplies one short instruction describing what to change and what to watch. Provide a React example through the [registry](../src/demos/registry.js) or a [local simulation](../src/demos/cases/). Label simulations and use fictional inputs. Every new skill needs an example. Include a production example only when a reader can meaningfully explore the rule.
+Use the entry’s page ID throughout. The [example catalogue](../src/demos/catalog.js) supplies one short instruction describing what to change and what to watch. Provide a React example through the [registry](../src/demos/registry.js) or a [local simulation](../src/demos/cases/). Label simulations and use fictional inputs. Every skill and rule has an example. For a production rule, give the reader a decision to make and show how the evidence changes.
 
 Check the gallery, article and expanded view on a phone and a desktop. Confirm keyboard access, reset and the three reading modes. Scope control and label IDs to each instance with React’s `useId` so thumbnails can sit beside an open example. Check the [project packager](../scripts/preview-projects.mjs) and build the downloaded ZIP outside the handbook.
 
 ## Add a production item
 
-Keep existing IDs stable. Select the next free number in the appropriate section. The prefixes are `PERF` for performance, `UX` for interface quality, `SEC` for security, `SCALE` for resilience and `OPS` for operations. Add the item to the review index.
+Keep existing IDs stable. Select the next free number in the appropriate section. Use `PERF` for performance, `UX` for interface quality, `SEC` for security, `SCALE` for resilience, `OPS` for operations, `DATA` for data integrity, `EDGE` for request handling, `SHIP` for release safety and `CARE` for running services. Add the item to the review index.
 
 - **Check** means verify the outcome whenever the feature is present.
 - **Option** means choose the technique only when the project benefits from it.
 
-Include the reason, concrete steps, an example, specific evidence and a prompt readers can use. Use the same field names as the [Redis rule](checklists/production-readiness.md#perf-01-cache-repeated-reads-with-redis-when-justified). Mention the relevant preconditions, likely failure mode and a reliable source for security guidance. Label illustrative thresholds as examples.
+Include the reason, concrete steps, an example, specific evidence and a prompt readers can use. Follow the [dependent writes rule](checklists/production-readiness.md#data-01-commit-dependent-writes-together). Match **Expected result** to the initial state of its model and include a practical **Recovery** step. Between **Recovery** and **Prompt**, include **Related skills** with one or two relative links to lesson headings. Use the exact skill title as each link’s text. The reader adds the return links and search suggestions automatically. Check that both prompts stand on their own when copied. For generated rule groups, add the corresponding model and inputs. Set `variationResult` to the outcome of the second case and optionally supply a `variation` array for a specific boundary. Run `npm run workshops` to update both sample tests. Mention the relevant preconditions, likely failure mode and a reliable source for security guidance. Label illustrative thresholds as examples.
 
 ## Add a recipe
 
@@ -105,7 +114,7 @@ Link closely related pages in [related topics](../src/search/nearby.js) where he
 - [ ] I included test instructions and checked both the expected result and a failure case.
 - [ ] I have permission to contribute this work under the [applicable licences](../LICENSE).
 
-For the reader, run `npm test`, `npm run build` and `npm run test:browser`. See [Build and verify](../README.md#build-and-verify) for prerequisites.
+For the reader, run `npm run workshops -- --check`, `npm test`, `npm run build` and `npm run test:browser`. See [Build and verify](../README.md#build-and-verify) for prerequisites.
 
 For Python samples run `python -m unittest discover -s "ReadMe stuff/examples" -v` from the root. Include the command and result in the pull request. Describe any outside dependency you could not test. For a documentation-only change, describe how you checked the example and links.
 

@@ -96,6 +96,7 @@
   min-width: 0;
 }
 .chapter-layout .chapter-side {
+  scrollbar-gutter: stable;
   max-height: calc(100dvh - var(--header-height) - 48px);
   overflow: auto;
   scrollbar-width: thin;
@@ -997,4 +998,24 @@
   .skill-attribution .btn {
     margin-inline-start: 0;
   }
+}
+
+.workshop-origin a {
+  color: var(--blue);
+  font-weight: 620;
+  text-underline-offset: 0.21em;
+  text-decoration: underline;
+}
+.workshop-origin a:hover {
+  text-decoration-thickness: 2px;
+}
+.workshop-origin a:focus-visible {
+  outline-offset: 4px;
+}
+
+.chapter-side .side-filter {
+  padding: 2px;
+}
+.entry-no {
+  font-variant-numeric: tabular-nums;
 }

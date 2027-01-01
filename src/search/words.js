@@ -1,6 +1,21 @@
 // Collapse spelling variants and common ways of describing the same thing.
 // Keep distinct intents (for example, payments and permissions) separate.
 const families = [
+  'crop crops cropping cropped',
+  'edit edits editing edited',
+  'rename renames renamed renaming',
+  'overwrite overwrites overwriting overwritten overwrote',
+  'category categories',
+  'boundary boundaries cutoff cutoffs',
+  'cluster clusters clustering clustered',
+  'warn warns warned warning warnings',
+  'close closes closing closed',
+  'drain draining drained drains',
+  'face faces',
+  'choose choosing chosen chose',
+  'stale outdated',
+  'migrate migrated migrating migration migrations',
+  'clear clears cleared clearing',
   'beginner beginners novice novices newcomers newcomer',
   'flaky flakey intermittent intermittently',
   'handoff handover handoffs handovers',
@@ -157,7 +172,7 @@ const families = [
   'worker workers',
   'data information',
   'file files',
-  'delete deleted deletion erased erase',
+  'delete deleted deletion erased erase erases erasing',
   'lost loss losing lose missing',
   'restore restores restoring restoration recover recovery recovered recoverable',
   'backup backups',
@@ -301,7 +316,7 @@ const skip = new Set(
     'best good better fix fixing add adding right let lets able allow enable put implement implementation ' +
     'work working works properly happen happens happening trying try keep keeps keeping set setting ' +
     'skill skills rule rules guide guides walkthrough walkthroughs chapter chapters handbook one down go going first accidentally made taken know knowing think given ' +
-    've ll re im ive isn arent isnt wont thats s t d m basically stuff sure seem seems simply available easily entire whole end possible instead enough comes coming find finding'
+    've ll re im ive isn arent isnt wont thats s t d m basically stuff sure seem seems simply available easily entire whole end possible instead comes coming find finding'
   ).split(' '),
 )
 

@@ -346,14 +346,16 @@ export function BrandDemo() {
     </>
   )
 }
-export function Chat({ translation = false }) {
+export function Chat() {
   const [draft, setDraft] = useState('')
   const [question, setQuestion] = useState('Where is the export button?')
   const [answer, setAnswer] = useState('')
   const [state, change] = useState('Ready')
-  const text = translation
-    ? 'The morning train leaves at nine. Please meet me at the station near the old bridge.'
-    : 'Open your project, choose Reports, then choose Export in the top right. Select CSV to download the visible rows.'
+  const text = /csv|format/i.test(question)
+    ? 'Your export uses CSV. The first row contains the column names.'
+    : /filter|row/i.test(question)
+      ? 'The export includes only the rows currently shown. Clear the filters first to export every row.'
+      : 'Open your project, choose Reports, then choose Export in the top right. Select CSV to download the visible rows.'
   const running = state === 'Streaming'
   useEffect(() => {
     if (!running) return
@@ -371,14 +373,8 @@ export function Chat({ translation = false }) {
   }
   return (
     <div className="sample chat">
-      <small>
-        {translation ? 'French → English · sample stream' : 'Project support · scripted reply'}
-      </small>
-      <p className="bubble">
-        {translation
-          ? 'Le train du matin part à neuf heures. Retrouve-moi à la gare près du vieux pont.'
-          : question}
-      </p>
+      <small>Project support · scripted reply</small>
+      <p className="bubble">{question}</p>
       <p className="answer">{answer || 'Start the stream to see the response appear.'}</p>
       <div className="lab-between">
         <span className="status" role="status">
@@ -391,33 +387,155 @@ export function Chat({ translation = false }) {
           {running ? 'Stop' : state === 'Ready' ? 'Start stream' : 'Replay'}
         </button>
       </div>
-      {!translation && (
-        <form
-          className="lab-row"
-          onSubmit={(e) => {
-            e.preventDefault()
-            if (draft.trim() && !running) {
-              setQuestion(draft)
-              setDraft('')
-              start()
-            }
-          }}
+      <form
+        className="lab-row"
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (draft.trim() && !running) {
+            setQuestion(draft)
+            setDraft('')
+            start()
+          }
+        }}
+      >
+        <input
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          aria-label="Follow-up"
+          placeholder="Type a follow-up about exports…"
+        />
+        <button
+          className="btn primary"
+          disabled={running || !draft.trim()}
+          aria-label="Send follow-up"
         >
-          <input
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            aria-label="Follow-up"
-            placeholder="Type a follow-up about exports…"
-          />
-          <button
-            className="btn primary"
-            disabled={running || !draft.trim()}
-            aria-label="Send follow-up"
-          >
-            <Send size={16} />
+          <Send size={16} />
+        </button>
+      </form>
+    </div>
+  )
+}
+
+const phrases = [
+  {
+    name: 'Station',
+    source: 'Le train du matin part à neuf heures.',
+    parts: ['The ', 'mor', 'ning train ', 'leaves ', 'at nine.'],
+  },
+  {
+    name: 'Market',
+    source: 'Le marché ouvre tôt le dimanche.',
+    parts: ['The ', 'mar', 'ket opens ', 'early ', 'on Sundays.'],
+  },
+]
+function receive(state, event) {
+  if (event.id !== state.id || state.done) return { ...state, ignored: state.ignored + 1 }
+  return event.done ? { ...state, done: true } : { ...state, parts: [...state.parts, event.value] }
+}
+
+export function Translation() {
+  const [phrase, choose] = useState('Station')
+  const [stream, update] = useState({ id: 1, parts: [], done: false, ignored: 0 })
+  const [run, play] = useState(false)
+  const [stopped, pause] = useState(false)
+  const row = phrases.find((p) => p.name === phrase)
+  const count = stream.parts.length
+  const id = stream.id
+  function advance() {
+    const value = row.parts[count]
+    update((state) => receive(state, { id, value, done: count >= row.parts.length }))
+  }
+  useEffect(() => {
+    if (!run || stream.done || stopped) return
+    const timer = setTimeout(
+      () =>
+        update((state) =>
+          receive(state, { id, value: row.parts[count], done: count >= row.parts.length }),
+        ),
+      530,
+    )
+    return () => clearTimeout(timer)
+  }, [run, stream.done, stopped, id, count, row])
+  function start(next) {
+    choose(next)
+    update((old) => ({ id: old.id + 1, parts: [], ignored: 0, done: false }))
+    pause(false)
+    play(false)
+  }
+  return (
+    <div className="sample">
+      <div className="lab-between">
+        <b>Translation desk</b>
+        <code>Stream #{id}</code>
+      </div>
+      <Options
+        label="French sample"
+        values={phrases.map((s) => s.name)}
+        selected={phrase}
+        choose={start}
+      />
+      <div className="translation-pair">
+        <section>
+          <small>French · Input</small>
+          <p lang="fr">{row.source}</p>
+        </section>
+        <section>
+          <small>English · {stream.done ? 'Final' : 'Draft'}</small>
+          <p>{stream.parts.join('') || 'Waiting for a first chunk…'}</p>
+        </section>
+      </div>
+      <div className="lab-actions">
+        {stopped || stream.done ? (
+          <button className="btn primary" onClick={() => start(phrase)}>
+            New request
           </button>
-        </form>
-      )}
+        ) : (
+          <>
+            <button
+              className="btn primary"
+              onClick={() => {
+                if (run) {
+                  pause(true)
+                  play(false)
+                } else play(true)
+              }}
+            >
+              {run ? 'Interrupt' : 'Play stream'}
+            </button>
+            <button className="btn" disabled={run} onClick={advance}>
+              {count === row.parts.length ? 'Send completion' : 'Next chunk'}
+            </button>
+            {!run && count > 0 && (
+              <button className="btn" onClick={() => pause(true)}>
+                Interrupt
+              </button>
+            )}
+          </>
+        )}
+        <button
+          className="btn"
+          disabled={id === 1}
+          onClick={() => update((old) => receive(old, { id: id - 1, value: 'Late text' }))}
+        >
+          Send old reply
+        </button>
+      </div>
+      <Notice>
+        {stream.done
+          ? 'Complete'
+          : stopped
+            ? 'Interrupted · incomplete'
+            : count === row.parts.length
+              ? 'Waiting for completion'
+              : count
+                ? 'Receiving · incomplete'
+                : 'Ready'}{' '}
+        · {count} chunks · {stream.ignored} late replies ignored
+      </Notice>
+      <small>
+        Step through two chunks. Interrupt in the middle of a word and start a new request. Send an
+        old reply and watch the counter.
+      </small>
     </div>
   )
 }

@@ -91,7 +91,8 @@ test('the reader and both README files agree on totals, chapter links and source
   assert.ok(index.includes('These ' + github.length + ' lessons'))
   const rows = index.split('\n')
   for (const chapter of book.chapters) {
-    const count = chapter.ids.length + (chapter.id === 'production' ? ' rules' : ' skills')
+    const count =
+      (chapter.ruleCount ? chapter.ruleCount + ' rules · ' : '') + chapter.skillCount + ' skills'
     assert.ok(
       root.includes('| ' + chapter.number + ' · ' + chapter.title + ' | ' + count + ' |'),
       chapter.title + ' total',

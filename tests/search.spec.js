@@ -65,7 +65,7 @@ test('chapter, index and example searches rank results and keep filters on Back'
 }) => {
   await page.goto('./#/chapter/production')
   await page.getByRole('button', { name: /Performance and Efficiency/ }).click()
-  const filter = page.getByRole('textbox', { name: 'Find a rule…' })
+  const filter = page.getByRole('textbox', { name: 'Find a rule or skill…' })
   const question = 'I want to load photos only if someone scrolls near them'
   await filter.fill(question)
   const entries = page.locator('.entry-main')

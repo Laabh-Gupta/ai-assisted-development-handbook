@@ -93,12 +93,22 @@ function guide(name) {
       type,
       description,
       group,
+      ...(name.startsWith('lab-')
+        ? {
+            workshop: field(block, 'Workshop'),
+            find: field(block, 'Find it'),
+          }
+        : {}),
       sourceSkill: field(block, 'Source skill')?.replaceAll('`', ''),
       explanation: field(block, 'How it works'),
       technical: field(block, 'Technical detail'),
       example: field(block, 'Example'),
       verify: field(block, 'Verify'),
-      sources: external(block),
+      sources: external(block).filter(
+        ({ url }) =>
+          !name.startsWith('lab-') ||
+          !url.startsWith('https://laabh-gupta.github.io/ai-assisted-development-handbook/'),
+      ),
       related: related(checks),
       guide: name,
     })
@@ -126,9 +136,15 @@ function rules() {
       example: field(block, 'Example'),
       verify: field(block, 'Verify'),
       prompt: field(block, 'Prompt'),
+      expected: field(block, 'Expected result'),
+      recovery: field(block, 'Recovery'),
       sources: external(block),
       recipe: block.match(/\.\.\/recipes\/([-\w]+)\.md/)?.[1],
-      guides: [...block.matchAll(/\.\.\/guides\/([-\w]+)\.md/g)].map((m) => m[1]),
+      practice: [...(field(block, 'Related skills') || '').matchAll(/\[([^\]]+)\]\(/g)].map((m) =>
+        slugify(m[1]),
+      ),
+      // Only unanchored guide links lead to whole chapters.
+      guides: [...block.matchAll(/\.\.\/guides\/([-\w]+)\.md\)/g)].map((m) => m[1]),
     })
   }
   return items
@@ -163,6 +179,7 @@ export function readBook() {
                 name !== 'data-and-ml' || dataTopics.includes(item.title) === (id === 'databases'),
             ),
           )
+    entries.push(...(guides['lab-' + id] || []))
     const groups = []
     for (const entry of entries) {
       if (
@@ -190,9 +207,21 @@ export function readBook() {
       number: String(i + 1).padStart(2, '0'),
       groups,
       ids: entries.map((entry) => entry.id),
+      skillCount: entries.filter((entry) => !entry.code).length,
+      ruleCount: entries.filter((entry) => entry.code).length,
     }
   })
-  if (new Set(items.map((item) => item.id)).size !== items.length) throw Error('Duplicate page id')
+  const byId = new Map(items.map((item) => [item.id, item]))
+  if (byId.size !== items.length) throw Error('Duplicate page id')
+  // A single Markdown link supplies the reader with both directions of travel.
+  for (const rule of items.filter((item) => item.code)) {
+    if (!rule.practice.length) throw Error('Missing related skill for ' + rule.code)
+    for (const id of rule.practice) {
+      const skill = byId.get(id)
+      if (!skill || skill.code) throw Error('Unknown skill ' + id + ' in ' + rule.code)
+      if (!skill.related.includes(rule.id)) skill.related.push(rule.id)
+    }
+  }
   if (items.filter((item) => !item.code).length !== Object.values(guides).flat().length)
     throw Error('Unassigned skill')
   const recipes = files('recipes').map(recipe)

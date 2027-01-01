@@ -2,7 +2,11 @@ import book from 'virtual:handbook'
 import { createSearch } from './search/index.js'
 export const { chapters, items, recipes } = book
 export const skills = items.filter((item) => !item.code)
-export const additions = skills.filter((item) => item.guide.startsWith('field-'))
+export const additions = skills.filter((item) => item.workshop || item.guide.startsWith('field-'))
+export const chapterCount = (ch) =>
+  [ch.ruleCount && count(ch.ruleCount, 'rule'), ch.skillCount && count(ch.skillCount, 'skill')]
+    .filter(Boolean)
+    .join(' · ')
 export const rules = items.filter((item) => item.code)
 export const production = chapters.find((ch) => ch.id === 'production')
 export const byId = Object.fromEntries([...items, ...recipes].map((item) => [item.id, item]))

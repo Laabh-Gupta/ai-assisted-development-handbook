@@ -1,3 +1,4 @@
+import { version } from '../package.json'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -13,6 +14,7 @@ import ChapterArt from './ChapterArt'
 import { useReader, useStored, IconButton } from './shared'
 import {
   chapters,
+  chapterCount,
   byId,
   skills,
   additions,
@@ -35,7 +37,7 @@ function NewSkills() {
   return (
     <section className="new-skills" aria-labelledby="new-title">
       <div>
-        <span className="mono eyebrow">New in the handbook</span>
+        <span className="mono eyebrow">An example from the book</span>
         <h2 id="new-title">
           <a href={pageURL(featured)}>
             {featured.title}
@@ -43,9 +45,9 @@ function NewSkills() {
           </a>
         </h2>
         <p>
-          Drag the divider to compare two views of the same lake. Open the lesson for the React
-          code, or browse{' '}
-          {count(additions.filter((item) => item.sourceSkill).length, 'new GitHub skill')}.
+          Drag the divider to change the time of day. Open the lesson for the code or explore{' '}
+          {count(additions.filter((item) => item.workshop).length, 'new hands-on skill')} across all
+          nine chapters.
         </p>
         <a className="new-link" href="#/new">
           Browse all {additions.length} additions <ArrowRight size={17} aria-hidden="true" />
@@ -88,8 +90,8 @@ function ChapterCard({ chapter: ch }) {
       </div>
       <ChapterArt id={ch.id} />
       <div className="card-count">
-        {count(ch.ids.length, ch.id === 'production' ? 'rule' : 'skill')}
-        {!!demoCount && (
+        {chapterCount(ch)}
+        {!!demoCount && !ch.ruleCount && (
           <>
             <span className="sep-dot" />
             <span>{count(demoCount, 'demo')}</span>
@@ -118,7 +120,7 @@ export function Home() {
       <section className="hero">
         <div className="hero-copy">
           <div className="publication">
-            <span className="eyebrow mono">First edition</span>
+            <span className="eyebrow mono">Expanded edition · v{version}</span>
             <Byline />
           </div>
           <h1>
@@ -245,6 +247,9 @@ export function Footer() {
         </span>
       </div>
       <div className="footer-links">
+        <a href={repoURL + '/blob/main/CHANGELOG.md'} rel="noopener noreferrer" target="_blank">
+          What’s new · v{version}
+        </a>
         <a href={repoURL + '/blob/main/LICENSE'} rel="noopener noreferrer" target="_blank">
           CC BY 4.0 &amp; MIT
         </a>

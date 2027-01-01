@@ -1,5 +1,140 @@
 // Short descriptions readers might use. The closest one can appear under a result.
 export const ruleTasks = {
+  'data-01': [
+    'Roll back the first database change if the second one fails.',
+    'How can I avoid half saved orders when multiple tables must change together?',
+  ],
+  'data-02': [
+    'Two people booked the same item at the same time.',
+    'Stop duplicate records even when two inserts race.',
+  ],
+  'data-03': [
+    'Someone saved an old tab over a newer edit.',
+    'Detect a version conflict when two users update the same form.',
+    'Prevent the last save from erasing a change when two people edit one item.',
+    'A stale version overwrote a newer record. How do I detect the conflict?',
+  ],
+  'data-04': [
+    'Deploy a database change while older versions are still running.',
+    'Change a schema with a backfill and no downtime.',
+    'Can I rename a column without breaking old code that reads the database?',
+  ],
+  'data-05': [
+    'How can I prove the imported file matches all the original rows?',
+    'Check for missing IDs or incorrect totals before a data import goes live.',
+  ],
+  'data-06': [
+    'My stored dates shift a day when people travel.',
+    'Store exact timestamps without losing the local time zone.',
+  ],
+  'data-07': [
+    'The shares do not add up after rounding.',
+    'Use exact units to divide a total without losing the remainder.',
+  ],
+  'data-08': [
+    'Which temporary files are safe to expire?',
+    'Set a retention policy for old exports and protect records on hold.',
+  ],
+  'edge-01': [
+    'Stop invalid form values before saving them in the backend.',
+    'Validate incoming API fields on the server even if the browser checks them.',
+  ],
+  'edge-02': [
+    'Keep a huge request body from filling memory.',
+    'Reject oversized payloads before parsing them.',
+  ],
+  'edge-03': [
+    'Only release uploaded files after checking their contents.',
+    'Store user uploads privately until approval.',
+  ],
+  'edge-04': [
+    'Protect changes that automatically send a session cookie.',
+    "Enable the framework's CSRF checks for submitted forms.",
+  ],
+  'edge-05': [
+    'Only let approved websites read browser requests to the API.',
+    'Set up CORS for my frontend domain without a wildcard.',
+  ],
+  'edge-06': [
+    'Display user comments as literal text without interpreting markup.',
+    'Prevent cross site scripting when rendering rich text.',
+  ],
+  'edge-07': [
+    'The browser warns about mixed content after deployment.',
+    'Make all assets use HTTPS and monitor certificate expiry.',
+  ],
+  'edge-08': [
+    "One person sees another person's cached page.",
+    'Stop private responses being stored by a CDN.',
+  ],
+  'ship-01': [
+    'Our CI install uses different packages from my laptop.',
+    'Enforce the lockfile with a reproducible clean install.',
+  ],
+  'ship-02': [
+    'What indirect packages does this update introduce?',
+    'Review dependency changes and expiring exceptions on pull requests.',
+  ],
+  'ship-03': [
+    'Fail at startup if a required environment variable is missing.',
+    'Stop staging workers from connecting to production queues.',
+  ],
+  'ship-04': [
+    'Opening a new section fails in an old tab after a deploy.',
+    'Keep old lazy JavaScript chunks working during a site update.',
+  ],
+  'ship-05': [
+    'Which version of the app is actually live?',
+    'Compare the release identifier on GitHub Pages and Netlify.',
+  ],
+  'ship-06': [
+    'Roll out a new build to a small percentage of users first.',
+    'Pause a canary release if the error rate increases.',
+  ],
+  'ship-07': [
+    'Which unused feature flags can I safely remove?',
+    'Set an owner and expiry date for temporary switches.',
+  ],
+  'ship-08': [
+    'Check if a keyboard user can finish the main workflow.',
+    'Catch missing focus and inaccessible actions before release.',
+  ],
+  'care-01': [
+    'Too many clients retry a failing service at the same time.',
+    'Limit retry storms with backoff and jitter under one deadline.',
+  ],
+  'care-02': [
+    'Stop the server without losing work in progress.',
+    'Drain active requests before a redeploy shuts down workers.',
+    'Finish requests in progress instead of dropping them when a server stops.',
+  ],
+  'care-03': [
+    'My queue is short but jobs have been waiting for hours.',
+    'Monitor the oldest waiting message as well as the backlog.',
+    'Alert me when jobs are stuck for too long, even in a small queue.',
+  ],
+  'care-04': [
+    'A broken job keeps blocking every other message.',
+    'Set up a dead letter queue and safely review failed jobs.',
+    'Move a bad job aside so the rest of the queue can run.',
+    'How do I quarantine a poison message that keeps failing?',
+  ],
+  'care-05': [
+    'How long until the server runs out of disk space?',
+    'Forecast remaining resource capacity before an outage.',
+  ],
+  'care-06': [
+    'Site health is green but the customer flow is broken.',
+    'Check a synthetic customer journey instead of pinging the homepage.',
+  ],
+  'care-07': [
+    'One crashing component takes down my whole React page.',
+    'Isolate optional widget failures with an error boundary.',
+  ],
+  'care-08': [
+    'What should we tell users during an outage?',
+    'Assign incident communications and a time for the next update.',
+  ],
   'perf-01': [
     'Stop hitting the database for the same data over and over.',
     'Speed up repeated API calls by saving a temporary copy of the result.',

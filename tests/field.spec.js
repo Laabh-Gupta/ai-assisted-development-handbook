@@ -4,7 +4,7 @@ import { readBook } from '../scripts/handbook.mjs'
 import { skillInstallCommand } from '../src/search/sources.js'
 
 const items = readBook().items
-const recent = items.filter((item) => item.guide?.startsWith('field-'))
+const recent = items.filter((item) => item.workshop || item.guide?.startsWith('field-'))
 const sliderId = 'image-comparison-slider'
 const daylight = (page) => page.getByRole('slider', { name: 'Daylight visible' })
 const getLesson = (id) => items.find((item) => item.id === id)
@@ -20,8 +20,12 @@ test('a reader can browse by source and chapter, recover from an empty filter an
   const chapter = page.getByRole('combobox', { name: 'Chapter' })
   const rows = page.locator('.entry')
   await expect(rows).toHaveCount(recent.length)
+  await source.selectOption('handbook')
+  await expect(rows).toHaveCount(recent.filter((item) => item.workshop).length)
   await source.selectOption('21st')
-  await expect(rows).toHaveCount(recent.filter((item) => !item.sourceSkill).length)
+  await expect(rows).toHaveCount(
+    recent.filter((item) => !item.sourceSkill && !item.workshop).length,
+  )
   await expect(rows.first()).toContainText('Image Comparison Slider')
   await chapter.selectOption('ai')
   await expect(rows).toHaveCount(0)

@@ -1,3 +1,4 @@
+import { directory } from './workshops/directory.js'
 import { practiceHints } from './practiceHints.js'
 // A button appears only when there is a local, interactive example.
 export const caseHints = {
@@ -100,6 +101,7 @@ export const caseHints = {
 export const demos = {
   ...caseHints,
   ...practiceHints,
+  ...Object.fromEntries(Object.entries(directory).map(([id, [, , , hint]]) => [id, hint])),
   'image-comparison-slider':
     'Drag the divider, use the arrow keys or choose a view to compare the same mountain lake by day and night.',
   vite: 'Change the base to ./ and follow the cover URL from the local build to the published folder.',
@@ -114,7 +116,7 @@ export const demos = {
   '3d-head-modeling':
     'Turn the model sideways and change feature depth to see why a front view alone can be misleading.',
   'multi-photo-face-reconstruction':
-    'Rotate to the side. Compare front-only coverage with multiple views and look for missing areas in blue.',
+    'Add reference angles and watch the blue gaps shrink. Overlay the reserved view to check the estimated profile.',
   '21st-design-skill':
     'Compare two country selectors. Try a long name or search for a place that isn’t listed.',
   'design-anti-slop': 'Reorder an order status page and see how the next action changes.',
@@ -140,10 +142,10 @@ export const demos = {
     'Inspect a camera using the hotspots or the equivalent text controls.',
   'back-to-top': 'Scroll the sample article, then return to its first heading with keyboard focus.',
   'pointer-touch-and-keyboard-rotation':
-    'Drag the model or rotate it with the buttons and arrow keys.',
+    'Turn the oak chair with a horizontal drag, the 15° buttons or the arrow keys. Reset to face forward.',
   'static-fallback-and-motion-preferences':
-    'Compare a rotating object with its static fallback. The controls work in both modes.',
-  html: 'Try submitting a native shipping form with an empty field and then a valid address.',
+    'Spin the pump, then simulate a failed animation. The same three parts remain available to inspect.',
+  html: 'Try a blank postcode, then enter 10115. Compare the browser’s form data with and without gift wrap.',
   css: 'Resize a gallery and watch the same content reflow using CSS Grid.',
   reactjs: 'Adjust the quantities in a basket. Each subtotal comes from the same React state.',
   'emil-kowalskis-skills':
@@ -153,34 +155,42 @@ export const demos = {
     'Approach the arrow with the pointer, then click to advance through the collection.',
   rainingletters: 'Replay a short letter reveal while the accessible heading stays the same.',
   'lime-scanning-animation':
-    'Run a single scan across a wireframe and inspect the revealed contours.',
+    'Sweep a lime highlight across a ribbed vase. Use the slider to study a single contour at your own pace.',
   'alternative-hero-concepts':
     'Compare two illustrations for the same hosting service and headline.',
   'display-modes': 'Inspect one shape as a solid surface, wireframe or set of sampled points.',
   'illustrated-avatar': 'Compare the guide at different sizes and switch to monochrome.',
-  'floating-avatar': 'Start the guide’s idle motion. Focus the notes field to pause it.',
+  'floating-avatar':
+    'Set the paper bird in motion. Start writing a note to pause it, then move focus away.',
   'scroll-to-dock':
-    'Scroll inside this article to dock its guide, then scroll back to the introduction.',
-  'magnetic-avatar-toggle': 'Hover over the guide and open its preferences with a click or Enter.',
-  'rest-apis': 'Step through a paginated ticket response and inspect the next cursor.',
+    'Scroll the drawing lesson to dock its owl. Open a tip and go back to see the same button in its original place.',
+  'magnetic-avatar-toggle':
+    'Move the pointer across Mira’s portrait, open the panel with Enter and close it with Escape.',
+  'rest-apis':
+    'Select a ticket for its detail URL, page through the replies and try sending a bad cursor.',
   sql: 'See how joining two collections can multiply totals. Compare the corrected calculation.',
   postgresql:
-    'Try booking a seat twice. This local model enforces one booking per seat and performance.',
-  'streaming-ai': 'Play a sample translation stream and interrupt it before completion.',
+    'Choose a theatre seat, race two buyers for it and try the same seat at a different performance.',
+  'streaming-ai':
+    'Advance a translation one chunk at a time. Interrupt it, start another request and send a late reply.',
   rag: 'Search a tiny equipment manual. Verify that each answer has a matching source.',
-  javascript: 'Type quickly and compare the number of input events and completed searches.',
+  javascript:
+    'Return the second book search before the first. Reset with the guard off to reproduce stale results.',
   'unit-testing':
     'Exercise a free-shipping rule at its exact threshold. Introduce a comparison mistake to see which test catches it.',
   'perf-01':
     'Simulate cache hits, invalidation, expiry and an unavailable cache with a local clock.',
-  'perf-02': 'Type quickly and see how a pause reduces the number of search requests.',
-  'perf-05': 'Inspect the final page of a ticket list and see when the next cursor disappears.',
+  'perf-02':
+    'Run six keystrokes at 0 and 250 ms, then type your own search. Press Enter to skip the pause.',
+  'perf-05':
+    'Insert a new edit between pages. Look for repeated entries and refresh to see the latest one.',
   'ux-01': 'Compare the first load, an update and failure using a simulated network.',
   'ux-02': 'Toggle a saved item and simulate a failed write to see the previous value restored.',
   'ux-05':
     'Switch between a first visit, a filtered list, missing permissions and a failed request.',
   'sec-05': 'Try a shared export budget in two workspaces and advance the simulated clock.',
-  'scale-06': 'Retry a booking with the same operation key, then submit a different payload.',
+  'scale-06':
+    'Lose the first reply, retry with the same key and compare sent requests with stored bookings.',
   'ops-07': 'Add slow requests to a sample and compare its median with its 95th percentile.',
 }
 
@@ -188,6 +198,7 @@ export const demos = {
 export const simulations = new Set([
   ...Object.keys(caseHints),
   ...Object.keys(practiceHints),
+  ...Object.keys(directory).filter((id) => !directory[id][2]),
   'vite',
   'tailwind-css',
   'streamlit',
@@ -195,6 +206,7 @@ export const simulations = new Set([
   'threejs-and-react-three-fiber',
   'multi-photo-face-reconstruction',
   'rest-apis',
+  'javascript',
   'sql',
   'postgresql',
   'rag',

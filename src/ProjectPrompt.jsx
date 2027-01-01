@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from 'react'
 import { Terminal, CodeXml, MessageSquareText, Plus } from 'lucide-react'
 import { CopyButton, Inline } from './shared'
-import { buildPrompt, parseStarters } from './prompts'
+import { buildPrompt, parseStarters, ruleExample } from './prompts'
 import './styles/prompt.css'
 
 // React.lazy creates one panel per source file. Parse the file once and share it
@@ -57,6 +57,7 @@ function ProjectPrompt({ item, companion, starter }) {
   const [selected, setSelected] = useState(0)
   const [context, setContext] = useState('')
   const prompt = buildPrompt(item, starter, context, companion)
+  const short = ruleExample(item, starter, context)
   const examples = [
     { label: 'Terminal', kind: 'commands', text: starter.commands, note: starter.setup },
     { label: starter.file, kind: 'code', text: starter.code, note: starter.apply },
@@ -83,6 +84,21 @@ function ProjectPrompt({ item, companion, starter }) {
         </div>
         <CopyButton text={prompt} primary />
       </div>
+      {short && (
+        <div className="rule-prompt">
+          <div className="rule-prompt-head">
+            <strong>Example prompt for AI</strong>
+            <CopyButton text={short} kind="example prompt" />
+          </div>
+          <p>{item.prompt}</p>
+          <details>
+            <summary>Preview what you’ll copy</summary>
+            <pre tabIndex={0} aria-label="Example implementation prompt">
+              {short}
+            </pre>
+          </details>
+        </div>
+      )}
       <div role="tablist" aria-label="Implementation details" className="prompt-tabs">
         {tabs.map(({ name, icon: Icon }, i) => (
           <button
@@ -158,7 +174,10 @@ function ProjectPrompt({ item, companion, starter }) {
           onChange={(event) => setContext(event.target.value)}
           aria-describedby={key + '-note'}
         />
-        <p id={key + '-note'}>Added only to this prompt. Keep credentials and personal data out.</p>
+        <p id={key + '-note'}>
+          {item.code ? 'Included in both prompts on this page.' : 'Added only to this prompt.'} Keep
+          credentials and personal data out.
+        </p>
       </details>
     </section>
   )

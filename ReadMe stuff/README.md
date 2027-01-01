@@ -4,9 +4,9 @@ Practical guides for **building and shipping apps with an AI coding assistant**.
 
 ![Describe the change, choose a pattern, test the failure path and verify the release.](assets/handbook.svg)
 
-[Open the web reader](https://laabh-gupta.github.io/ai-assisted-development-handbook/) · [323 entries in 21 guides](#topic-guides) · [New skills](#new-skills) · [32 production checks](checklists/production-readiness.md) · [4 worked recipes](#implementation-recipes) · [Commands and code](starters/README.md) · [Run the examples](#run-the-examples) · [Licence](#licence)
+[Open the web reader](https://laabh-gupta.github.io/ai-assisted-development-handbook/) · [1043 entries in 30 guides](#topic-guides) · [New skills](#new-skills) · [64 production rules](checklists/production-readiness.md) · [4 worked recipes](#implementation-recipes) · [Commands and code](starters/README.md) · [Run the examples](#run-the-examples) · [Licence](#licence) · [v1.0.2](../CHANGELOG.md)
 
-[Find the commands, example file and full prompt for any page](starters/README.md). In the web reader, **Copy prompt** includes the setup and code as well as the task and acceptance checks.
+[Find the commands, example file and full prompt for any page](starters/README.md). In the web reader, **Copy prompt** includes the setup and code as well as the task and acceptance checks. On a production rule, **Copy example prompt** gives a shorter request with a concrete case and a recovery plan.
 
 ## Start with a task
 
@@ -22,6 +22,8 @@ Practical guides for **building and shipping apps with an AI coding assistant**.
 | Review a release | [Checklist](checklists/production-readiness.md) | [Test a restore](recipes/database-backups.md) |
 
 ## Topic guides
+
+The 13 introductory guides cover the first 116 skills. Jump to [hands-on workshops](#hands-on-workshops) or [lessons from other projects](#lessons-from-other-projects) for the remaining guides.
 
 Every entry includes a description, an example and a verification step. The collection includes AI skills, interface components, programming languages, services and engineering practices. Each guide has a linked contents table and a prompt tailored to the topic.
 
@@ -43,7 +45,27 @@ Every entry includes a description, an example and a verification step. The coll
 
 ## New skills
 
-[Browse by chapter or source](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/new) or jump into any section below. These guides add 207 lessons to the first 116. Each lesson has a local exercise, source reference and a link to commands, example code and a prompt.
+[Browse by chapter or source](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/new) or use the tables below. Each lesson has a local exercise, a source reference and a link to commands, example code and a prompt.
+
+### Hands-on workshops
+
+The nine workshop guides add 720 original skills. Change a control, inspect the result and use the verification step to check your understanding. Each lesson links to an optional `SKILL.md` for compatible coding assistants. The 40 production skills below are separate from the [64 production rules](#production-readiness).
+
+| Guide | Skills | Inside |
+| --- | ---: | --- |
+| [UI Design](guides/lab-ui-design.md) | 96 | Typography, colour, responsive cards, tables and maps |
+| [User Experience](guides/lab-ux-design.md) | 88 | Keyboard navigation, forms, permissions, recovery and usability research |
+| [Frontend & Motion](guides/lab-frontend.md) | 88 | Native HTML, CSS, responsive media, React, motion and offline behaviour |
+| [Backend & APIs](guides/lab-backend.md) | 88 | HTTP caching, validation, background jobs, time zones and GraphQL |
+| [Databases & Data](guides/lab-databases.md) | 88 | Constraints, joins, indexes, transactions, SQLite and warehouse design |
+| [AI & Data Science](guides/lab-ai.md) | 80 | Data preparation, predictions, retrieval, tool calls and model evaluation |
+| [Tools & Workflows](guides/lab-tools.md) | 72 | Git history, the command line, package maintenance and project planning |
+| [Testing & Release](guides/lab-deployment.md) | 80 | Boundary cases, browser tests, API contracts, CI and load testing |
+| [Production Rules](guides/lab-production.md) | 40 | Capacity, service health, monitoring, recovery and incident response |
+
+### Lessons from other projects
+
+These eight guides add 207 lessons to the first 116. They cover GitHub skills and the image comparison component from 21st.dev.
 
 | Chapter | Lessons | Inside |
 | --- | ---: | --- |
@@ -93,13 +115,17 @@ Start in read-only mode. Choose a guide and describe the outcome in terms the us
 
 ## Production readiness
 
-Use the [full checklist](checklists/production-readiness.md) to record evidence before release. Checks apply when the feature exists. Options such as Redis and horizontal scaling require a reason to adopt them.
+Use the [full checklist](checklists/production-readiness.md) to record evidence before release. Checks apply when the feature exists. Options such as Redis and horizontal scaling require a reason to adopt them. For an example of an implementation request, open [DATA-03](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/data-03) and try saving an outdated edit. Each rule’s **Related skills** links lead to exercises such as [resolving conflicting edits](guides/lab-ux-design.md#resolving-conflicting-edits).
 
 - [Performance and Efficiency](checklists/production-readiness.md#performance-and-efficiency) · 7 items
 - [Interface Quality and User Experience](checklists/production-readiness.md#interface-quality-and-user-experience) · 6 items
 - [Security and Access Control](checklists/production-readiness.md#security-and-access-control) · 6 items
 - [Scalability and Resilience](checklists/production-readiness.md#scalability-and-resilience) · 6 items
 - [Reliability, Monitoring and Releases](checklists/production-readiness.md#reliability-monitoring-and-releases) · 7 items
+- [Data Integrity and Safe Changes](checklists/production-readiness.md#data-integrity-and-safe-changes) · 8 items
+- [Request Safety and Privacy](checklists/production-readiness.md#request-safety-and-privacy) · 8 items
+- [Build and Release Safety](checklists/production-readiness.md#build-and-release-safety) · 8 items
+- [Live Service Operations](checklists/production-readiness.md#live-service-operations) · 8 items
 
 ## Implementation recipes
 

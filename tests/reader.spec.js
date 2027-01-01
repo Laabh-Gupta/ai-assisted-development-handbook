@@ -116,7 +116,10 @@ test('every interactive example opens, fits a small phone, and returns focus on 
   const buttons = demoButtons(page)
   await expect(buttons).toHaveCount(Object.keys(demos).length)
   for (const item of book.items.filter((item) => demos[item.id])) {
-    const button = page.getByRole('button', { name: 'Try example for ' + item.title, exact: true })
+    // Keep the accessible name check scoped to the expected card in a four-digit catalogue.
+    const button = page
+      .locator('.example-card[data-page="' + item.id + '"]')
+      .getByRole('button', { name: 'Try example for ' + item.title, exact: true })
     await button.click()
     await expect(dialog(page)).toBeVisible()
     await expect(dialog(page).locator('h2')).toHaveText(item.title)

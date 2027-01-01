@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { memo, useState, useRef } from 'react'
 import {
   ArrowRight,
   Check,
@@ -14,6 +14,7 @@ import {
   additions,
   byId,
   chapterById,
+  chapterCount,
   chapterURL,
   pageURL,
   count,
@@ -66,13 +67,21 @@ function ViewSwitch({ grid, setGrid }) {
   )
 }
 
-function Entry({ item, snippet, index, showGroup = false, grid = false, eager = false }) {
+const Entry = memo(function Entry({
+  item,
+  snippet,
+  index,
+  showGroup = false,
+  grid = false,
+  eager = false,
+}) {
   const { read } = useReader()
   const done = read.includes(item.id)
   const label = item.code || (item.chapter ? number(index) : '')
   return (
     <div
       className={grid ? 'entry example-card' : 'entry'}
+      data-page={item.id}
       data-ink={grid ? item.chapter : undefined}
     >
       {grid && <ExamplePoster id={item.id} eager={eager} />}
@@ -101,7 +110,7 @@ function Entry({ item, snippet, index, showGroup = false, grid = false, eager = 
       </div>
     </div>
   )
-}
+})
 function FilterBar({ query, change, placeholder, children }) {
   return (
     <div className="filter-bar">
@@ -200,6 +209,8 @@ export function Chapter({ chapter: ch }) {
         (id) =>
           mode === 'all' ||
           (mode === 'demo' && demos[id]) ||
+          (mode === 'skills' && !byId[id].code) ||
+          (mode === 'rules' && Boolean(byId[id].code)) ||
           (mode === 'interactive' && !simulations.has(id)) ||
           (mode === 'simulation' && simulations.has(id)) ||
           (mode === 'unread' && !read.includes(id)) ||
@@ -228,11 +239,11 @@ export function Chapter({ chapter: ch }) {
           <p>
             {ch.description}{' '}
             {rules
-              ? 'Checks apply whenever the feature exists. Use optional techniques when you have evidence they will help.'
+              ? 'Use the rules as a checklist, then practise release decisions in the production skills.'
               : ''}
           </p>
           <div className="chapter-stats">
-            <span>{count(ch.ids.length, rules ? 'rule' : 'skill')}</span>
+            <span>{chapterCount(ch)}</span>
             {numDemos > 0 && (
               <>
                 <span className="sep-dot" />
@@ -254,7 +265,7 @@ export function Chapter({ chapter: ch }) {
           <p className="mono">In this chapter</p>
           <div className="side-filter">
             {[
-              { title: 'all', label: rules ? 'All rules' : 'All skills', ids: ch.ids },
+              { title: 'all', label: rules ? 'All entries' : 'All skills', ids: ch.ids },
               ...ch.groups,
             ].map((g) => (
               <button
@@ -283,7 +294,7 @@ export function Chapter({ chapter: ch }) {
           <FilterBar
             query={query}
             change={setQuery}
-            placeholder={rules ? 'Find a rule…' : 'Find a skill…'}
+            placeholder={rules ? 'Find a rule or skill…' : 'Find a skill…'}
           >
             <select
               aria-label="Chapter section"
@@ -303,7 +314,13 @@ export function Chapter({ chapter: ch }) {
               onChange={(e) => setMode(e.target.value)}
               aria-label="Filter entries"
             >
-              <option value="all">{rules ? 'All rules' : 'All skills'}</option>
+              <option value="all">{rules ? 'All entries' : 'All skills'}</option>
+              {rules && (
+                <>
+                  <option value="rules">Production rules</option>
+                  <option value="skills">Production skills</option>
+                </>
+              )}
               {rules && numDemos > 0 && <option value="demo">With demos</option>}
               {hasBothKinds && (
                 <>
@@ -322,7 +339,7 @@ export function Chapter({ chapter: ch }) {
             {!rules && <ViewSwitch grid={grid} setGrid={setGrid} />}
           </FilterBar>
           {searching && (
-            <SearchNotice query={query} total={ranked.size} noun={rules ? 'rule' : 'skill'} />
+            <SearchNotice query={query} total={ranked.size} noun={rules ? 'result' : 'skill'} />
           )}
           {groups.map((g, groupIndex) => (
             <section className={searching ? 'ranked-entries' : 'entry-group'} key={g.title}>
@@ -335,7 +352,7 @@ export function Chapter({ chapter: ch }) {
                     key={id}
                     item={byId[id]}
                     snippet={ranked.get(id)}
-                    index={ch.ids.indexOf(id) + 1}
+                    index={ch.ids.indexOf(id) + 1 - (byId[id].code ? 0 : ch.ruleCount)}
                     grid={grid}
                     eager={groupIndex === 0 && i < 4}
                   />
@@ -403,7 +420,11 @@ export function Collection({ kind }) {
       (group === 'all' || (item.chapter || 'walkthroughs') === group) &&
       (!fresh ||
         source === 'all' ||
-        (source === '21st' ? !item.sourceSkill : item.sources[0].url.split('/')[3] === source)),
+        (source === 'handbook'
+          ? Boolean(item.workshop)
+          : source === '21st'
+            ? item.id === 'image-comparison-slider'
+            : Boolean(item.sourceSkill) && item.sources[0].url.split('/')[3] === source)),
   )
   const { ranked, related } = rankedItems(
     scoped.map((item) => item.id),
@@ -429,7 +450,7 @@ export function Collection({ kind }) {
           {bookmarks
             ? 'Your saved skills, rules, and walkthroughs live in this browser.'
             : fresh
-              ? 'Try a 21st.dev component or explore free GitHub skills with original examples. Filter by chapter or source, or paste a component or SKILL.md link into search. The exercises run locally. External services may charge separately.'
+              ? 'Try a handbook original, explore a GitHub skill or open the 21st.dev comparison slider. Filter by chapter or source. Each example runs locally. Handbook originals include a downloadable SKILL.md file.'
               : index
                 ? 'Browse design patterns, AI skills, tools and engineering practices. Search in your own words or paste a 21st.dev component or GitHub SKILL.md link to check whether it’s here.'
                 : 'Open a title to try it as you read, or choose Try example for a larger view. Local simulations use sample data and never contact an outside service.'}
@@ -447,6 +468,7 @@ export function Collection({ kind }) {
                 Source
                 <select value={source} onChange={(e) => setSource(e.target.value)}>
                   <option value="all">All sources</option>
+                  <option value="handbook">Handbook originals</option>
                   <option value="21st">21st.dev</option>
                   {[
                     ...new Set(

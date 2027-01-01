@@ -1,0 +1,309 @@
+/* Scoped styles used by the small, independent UI scenes and their downloads. */
+.w-scene {
+  --wi: #1e293b;
+  --wd: #49596c;
+  --wc: #1d4d96;
+  --wt: #e7efff;
+  --wp: #fff;
+  --wb: #d8dee6;
+  color-scheme: light;
+  color: var(--wi);
+  background: #f0f3f8;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: clamp(14px, 5cqi, 54px);
+  min-width: 0;
+  min-height: clamp(210px, 38cqi, 460px);
+  font:
+    400 16px/1.45 'DM Sans',
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+  container: scene / inline-size;
+  border-radius: 10px;
+}
+/* Preview surfaces retain their own palette in all three reading modes. */
+.w-scene small,
+.lab .w-scene small {
+  color: inherit;
+  font-size: 0.86em;
+  line-height: 1.45;
+}
+.w-scene code,
+.lab .w-scene code {
+  color: var(--wi);
+  background: #edf2f8;
+  overflow-wrap: anywhere;
+}
+.w-scene [hidden] {
+  display: none;
+}
+.w-scene * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.w-scene :is(h2, h3, p, figure, ul, ol, blockquote, pre) {
+  margin: 0;
+}
+.w-scene > *,
+.w-scene :is(svg, img, input, select, textarea, button, video, canvas) {
+  max-width: 100%;
+}
+.w-scene svg {
+  display: block;
+  height: auto;
+  flex: none;
+}
+.w-scene p {
+  font-size: 1em;
+  line-height: inherit;
+  color: inherit;
+}
+.w-scene .w-paper,
+.w-scene .w-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  max-width: min(100%, 480px);
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--wb);
+  background: var(--wp);
+  padding: clamp(15px, 4cqi, 28px);
+  box-shadow:
+    0 14px 36px #051b3b0d,
+    0 2px 5px #101b3612;
+}
+.w-scene .w-card {
+  max-width: 100%;
+  box-shadow: none;
+  gap: 8px;
+  border-radius: 9px;
+  padding: 12px;
+}
+.w-scene :is(.w-line, .w-row) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.w-scene .w-line {
+  justify-content: space-between;
+}
+.w-scene :is(.w-stack, .w-grid) {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.w-scene .w-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+}
+.w-scene .w-rule {
+  height: 1px;
+  background: var(--wb);
+  margin: 1px 0;
+}
+.w-scene .w-label {
+  font-size: 0.73em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.w-scene .w-note {
+  font-size: 0.87em;
+  color: var(--wd);
+}
+.w-scene .w-head {
+  font:
+    700 clamp(21px, 6cqi, 36px) / 1.08 Georgia,
+    serif;
+  letter-spacing: -0.023em;
+}
+.w-scene .w-number {
+  font-size: clamp(26px, 8cqi, 50px);
+  font-weight: 690;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  font-variant-numeric: tabular-nums;
+}
+.w-scene .w-mono {
+  font:
+    500 0.88em/1.48 'IBM Plex Mono',
+    monospace;
+  white-space: pre-wrap;
+}
+.w-scene .w-chip {
+  background: var(--wt);
+  color: var(--wc);
+  font-size: 0.83em;
+  font-weight: 680;
+  border-radius: 14px;
+  padding: 4px 10px;
+  width: fit-content;
+}
+.w-scene .w-inset {
+  background: var(--wt);
+  color: var(--wc);
+  padding: 10px 13px;
+  border-radius: 7px;
+  font-size: 0.94em;
+}
+.w-scene .w-art {
+  background:
+    radial-gradient(circle at 72% 27%, #fff6cc 0 9%, transparent 9.5%),
+    linear-gradient(146deg, transparent 51%, #204d52 51% 68%, #16313a 68%),
+    linear-gradient(35deg, #dc7742 40%, #facb87 40% 62%, #80c4be 62%);
+  min-height: 100px;
+  border-radius: 9px;
+}
+.w-scene .w-avatar {
+  height: 42px;
+  width: 42px;
+  background: var(--wc);
+  color: #fff;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 100%;
+  font-weight: 720;
+  flex: none;
+}
+.w-scene
+  :is(
+    input:not([type='radio']):not([type='checkbox']):not([type='range']):not([type='color']),
+    select,
+    textarea
+  ) {
+  font: inherit;
+  width: 100%;
+  padding: 8px 10px;
+  line-height: 1.4;
+  background: var(--wp);
+  color: var(--wi);
+  border: 1px solid #7a8797;
+  border-radius: 7px;
+}
+.w-scene :is(input, select, textarea) {
+  accent-color: var(--wc);
+}
+.w-scene :is(input[type='radio'], input[type='checkbox']) {
+  width: 18px;
+  height: 18px;
+}
+.w-scene :is(button, .w-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+  border: 1px solid var(--wb);
+  background: var(--wp);
+  color: var(--wi);
+  font-family: inherit;
+  font-size: 0.91em;
+  font-weight: 630;
+  line-height: 1.35;
+  padding: 8px 13px;
+  min-height: 38px;
+  cursor: pointer;
+}
+.w-scene :is(.w-cta, button[aria-pressed='true'], button[aria-selected='true']) {
+  color: #fff;
+  border-color: transparent;
+  background: var(--wc);
+}
+.w-scene button:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--wc);
+}
+.w-scene button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.w-scene button.w-inline,
+.w-scene a {
+  display: inline;
+  padding: 2px;
+  color: var(--wc);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+  min-height: 0;
+  border-radius: 2px;
+}
+.w-scene :focus-visible {
+  outline: 3px solid #004bc2;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+.w-scene details summary {
+  cursor: pointer;
+}
+.w-scene :is(ol, ul) {
+  padding-left: 1.4em;
+}
+.w-scene .w-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.w-scene table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.9em;
+}
+.w-scene th,
+.w-scene td {
+  padding: 7px 4px;
+  text-align: left;
+  border-bottom: 1px solid var(--wb);
+}
+.w-scene .w-error {
+  color: #8b2918;
+  background: #fff1ea;
+  padding: 10px;
+  border-radius: 7px;
+}
+.w-scene .w-ok {
+  color: #11543e;
+  background: #e0f4e9;
+  padding: 10px;
+  border-radius: 7px;
+}
+.w-scene :is(.w-dot, .w-block) {
+  flex: none;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--wc);
+}
+.w-scene .w-block {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+}
+@container scene (max-width:240px) {
+  .w-scene .w-paper {
+    padding: 12px;
+  }
+  .w-scene .w-card {
+    padding: 8px;
+  }
+  .w-scene button {
+    padding: 7px 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-scene * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

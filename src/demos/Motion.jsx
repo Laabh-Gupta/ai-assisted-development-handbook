@@ -1,7 +1,7 @@
 import { useId, useEffect, useState, useRef } from 'react'
 import { ArrowRight, Play, Pause } from 'lucide-react'
 import ChapterArt from '../ChapterArt'
-import { Slider, Notice, Owl, Toggle, useReducedMotion } from './Controls'
+import { Slider, Notice, Owl, Toggle, Options, useReducedMotion } from './Controls'
 export function ParticleField() {
   const [running, play] = useState(false)
   const [density, setDensity] = useState(75)
@@ -140,68 +140,136 @@ export function MagneticArrow() {
     </div>
   )
 }
-export function Avatar({ id }) {
-  const panel = useId()
-  const portrait = id === 'illustrated-avatar'
-  const floating = id === 'floating-avatar'
-  const [size, setSize] = useState(104)
+export function Avatar() {
+  const [size, setSize] = useState(92)
   const [mono, change] = useState(false)
-  const [focus, typing] = useState(false)
-  const [open, expand] = useState(false)
-  const reduced = useReducedMotion()
-  const group = useRef()
-  if (portrait)
-    return (
-      <>
-        <div className="sample portrait" style={{ filter: mono ? 'grayscale(1)' : 'none' }}>
+  return (
+    <>
+      <div className="sample portrait" style={{ filter: mono ? 'grayscale(1)' : 'none' }}>
+        <div className="lab-between">
+          <b>Indigo · Owl study</b>
+          <small>{mono ? 'Monochrome' : 'Full colour'}</small>
+        </div>
+        <div className="identity-size">
           <Owl size={size} />
         </div>
-        <Slider
-          label="Avatar size"
-          min={24}
-          max={160}
-          step={4}
-          suffix=" px"
-          value={size}
-          set={setSize}
-        />
-        <Toggle checked={mono} set={change}>
-          Monochrome
-        </Toggle>
-      </>
-    )
-  if (floating)
-    return (
-      <div className="sample">
         <div className="lab-between">
-          <div className={open && !focus ? 'float-owl' : ''}>
-            <Owl size={72} />
-          </div>
-          <button className="btn" disabled={reduced} onClick={() => expand(!open)}>
-            {reduced ? 'Reduced motion enabled' : open ? 'Stop motion' : 'Start motion'}
-          </button>
+          <span className="lab-row">
+            <Owl size={24} /> 24 px
+          </span>
+          <span className="lab-row">
+            <Owl size={40} /> 40 px
+          </span>
         </div>
-        <label>
-          Reading notes
-          <textarea
-            rows="3"
-            placeholder="Focus here to pause the guide…"
-            onFocus={() => typing(true)}
-            onBlur={() => typing(false)}
-          />
-        </label>
-        <Notice>
-          {reduced || !open ? 'Still' : focus ? 'Paused while editing' : 'Guide in motion'}
-        </Notice>
       </div>
-    )
+      <Slider
+        label="Avatar size"
+        min={24}
+        max={160}
+        step={4}
+        suffix=" px"
+        value={size}
+        set={setSize}
+      />
+      <Toggle checked={mono} set={change}>
+        Monochrome
+      </Toggle>
+    </>
+  )
+}
+
+export function HoverGuide() {
+  const reduced = useReducedMotion()
+  const [enabled, enable] = useState(false),
+    [editing, focus] = useState(false)
+  const active = enabled && !reduced
+  return (
+    <div className="sample">
+      <div className="lab-between">
+        <b>Field journal</b>
+        <small>Chapter 02 · Looking closer</small>
+      </div>
+      <div className="journal-helper">
+        <svg
+          viewBox="0 0 110 100"
+          width={102}
+          height={94}
+          aria-label="A paper bird floating over a field"
+          role="img"
+        >
+          <ellipse cx="55" cy="90" rx="34" ry="5" fill="currentColor" opacity=".1" />
+          <g
+            className={active ? 'float-guide' : ''}
+            style={{ animationPlayState: editing ? 'paused' : 'running' }}
+          >
+            <path d="M6 55 76 17 56 72 38 62 19 72Z" fill="#397373" />
+            <path d="M18 58 9 26 55 50 85 33 103 42 89 45 63 68Z" fill="#eca043" />
+            <path d="M14 19 71 57 42 64Z" fill="#e36845" />
+            <path d="M43 65 72 55 58 75Z" fill="#b44932" />
+            <path d="M55 50 95 41 71 57Z" fill="#ffd687" />
+            <circle cx="86" cy="39" r="2.8" fill="#20252b" />
+          </g>
+        </svg>
+        <div>
+          <b>What caught your eye?</b>
+          <p>Write one detail from the page. Your guide settles as you write.</p>
+        </div>
+      </div>
+      <label>
+        Reading notes
+        <textarea
+          rows="3"
+          placeholder="Focus to pause the bird…"
+          maxLength={180}
+          onFocus={() => focus(true)}
+          onBlur={() => focus(false)}
+        />
+      </label>
+      <div className="lab-between">
+        <button className="btn" disabled={reduced} onClick={() => enable((v) => !v)}>
+          {reduced ? 'Reduced motion enabled' : enabled ? 'Stop motion' : 'Start motion'}
+        </button>
+        <small role="status">
+          {!active ? 'Still' : editing ? 'Paused while editing' : 'Guide in motion'}
+        </small>
+      </div>
+    </div>
+  )
+}
+
+function Portrait() {
+  return (
+    <svg viewBox="0 0 100 100" width="78" height="78" aria-hidden="true">
+      <circle cx="50" cy="50" r="49" fill="#bde6db" />
+      <path d="M19 67Q9 18 41 13Q82 6 82 60L83 71 55 79Z" fill="#283445" />
+      <path d="M14 83Q31 61 55 62Q77 63 87 81A49 49 0 0 1 14 83Z" fill="#3855aa" />
+      <path d="M40 49H61V68Q50 80 40 68Z" fill="#d88968" />
+      <path d="M29 40Q43 42 56 25L71 41Q73 66 52 66Q30 65 29 40Z" fill="#f4ae82" />
+      <g fill="none" stroke="#202a3a" strokeWidth="2">
+        <circle cx="40" cy="46" r="7" />
+        <circle cx="61" cy="46" r="7" />
+        <path d="M47 46H54M47 56q4 4 9 0" />
+      </g>
+      <circle cx="41" cy="46" r="1.7" fill="#202a3a" />
+      <circle cx="60" cy="46" r="1.7" fill="#202a3a" />
+      <path d="M20 28Q51 -13 82 28Q49 13 20 28" fill="#ad4c3d" />
+    </svg>
+  )
+}
+export function Preferences() {
+  const panel = useId()
+  const [open, expand] = useState(false),
+    [tips, setTips] = useState(true)
+  const [layout, choose] = useState('Roomy'),
+    group = useRef(null)
   return (
     <div
+      className="sample profile-study"
       ref={group}
-      className="sample"
       onKeyDown={(e) => {
         if (e.key === 'Escape' && open) {
           e.preventDefault()
+          e.stopPropagation()
           expand(false)
           group.current.querySelector('button').focus()
         }
@@ -209,23 +277,36 @@ export function Avatar({ id }) {
     >
       <div className="lab-row">
         <Magnet
-          aria-controls={panel}
+          aria-label="Reader preferences"
           aria-expanded={open}
-          aria-label="Guide preferences"
-          onClick={() => expand(!open)}
+          aria-controls={panel}
+          onClick={() => expand((v) => !v)}
         >
-          <Owl size={76} />
+          <Portrait />
         </Magnet>
         <div>
-          <b>Indigo</b>
-          <small>Choose the owl to open preferences</small>
+          <b>Mira Reed</b>
+          <small>Open the portrait to change reading preferences.</small>
         </div>
       </div>
       <div id={panel} hidden={!open}>
-        <Toggle checked={mono} set={change}>
-          Show reading tips
-        </Toggle>
-        {mono && <Notice>Tip · Press / to open handbook search after closing this example.</Notice>}
+        <div className="profile-options">
+          <Options
+            label="Spacing"
+            values={['Roomy', 'Compact']}
+            selected={layout}
+            choose={choose}
+          />
+          <Toggle checked={tips} set={setTips}>
+            Show reading tips
+          </Toggle>
+        </div>
+      </div>
+      <div className="profile-lines" style={{ gap: layout === 'Roomy' ? 17 : 5 }}>
+        <small>Saved chapters</small>
+        <b>01 · UI Design</b>
+        <b>03 · Frontend &amp; Motion</b>
+        {tips && <small>Tip · Press / to open search after closing this example.</small>}
       </div>
     </div>
   )

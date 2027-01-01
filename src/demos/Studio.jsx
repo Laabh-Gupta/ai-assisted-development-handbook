@@ -340,7 +340,7 @@ export function Frame() {
 }
 
 // A constructed study of a clay face. No reference photographs or face data.
-function sculpture(yaw, depth, views, mesh) {
+function sculpture(yaw, depth, views, mesh, overlay = false) {
   const points = [],
     faces = []
   const cols = 30,
@@ -386,8 +386,10 @@ function sculpture(yaw, depth, views, mesh) {
         <polygon
           key={i * cols + j}
           points={corners.map(([x, y]) => x.toFixed(2) + ',' + y.toFixed(2)).join(' ')}
-          fill={visible ? 'hsl(32 32% ' + (44 + 42 * brightness) + '%)' : '#515a6c'}
-          stroke={!visible ? '#697997' : mesh ? '#312b24' : 'none'}
+          fill={
+            overlay ? 'none' : visible ? 'hsl(32 32% ' + (44 + 42 * brightness) + '%)' : '#515a6c'
+          }
+          stroke={overlay ? '#c0fff8' : !visible ? '#697997' : mesh ? '#312b24' : 'none'}
           strokeWidth=".42"
         />,
       )
@@ -395,11 +397,9 @@ function sculpture(yaw, depth, views, mesh) {
   return faces
 }
 
-export function Bust({ id }) {
-  const coverage = id === 'multi-photo-face-reconstruction'
+export function Bust() {
   const [angle, setAngle] = useState(30)
   const [depth, shape] = useState(93)
-  const [views, choose] = useState('Front')
   const [wire, draw] = useState(false)
   return (
     <div className="studio-demo">
@@ -409,37 +409,114 @@ export function Bust({ id }) {
           role="img"
           aria-label={'Clay study viewed at ' + angle + ' degrees'}
         >
-          {sculpture(
-            angle,
-            depth,
-            coverage ? { Front: 6, Sides: 10, Around: 15 }[views] : 15,
-            wire,
-          )}
+          {sculpture(angle, depth, 15, wire)}
         </svg>
         <small>Clay study · Synthetic shape</small>
       </div>
       <div className="studio-settings">
-        <h3>{coverage ? 'View coverage' : 'Face proportions'}</h3>
-        {coverage ? (
-          <Options
-            label="Reference views"
-            values={['Front', 'Sides', 'Around']}
-            selected={views}
-            choose={choose}
-          />
-        ) : (
-          <Slider label="Feature depth" min={0} max={135} value={depth} set={shape} suffix="%" />
-        )}
+        <h3>Face proportions</h3>
+        <Slider label="Feature depth" min={0} max={135} value={depth} set={shape} suffix="%" />
         <Slider label="View angle" min={-110} max={110} value={angle} set={setAngle} suffix="°" />
         <Toggle checked={wire} set={draw}>
           Show surface lines
         </Toggle>
         <small>
-          {coverage
-            ? 'Blue marks an unseen area in this simplified coverage model. No photos are processed.'
-            : 'Compare a flat face with a deeper profile. Turn sideways to see the difference.'}
+          Compare a flat face with a deeper profile. Turn sideways to see the difference.
         </small>
       </div>
+    </div>
+  )
+}
+
+export function Coverage() {
+  const [views, choose] = useState('Front')
+  const [check, compare] = useState(false)
+  const [angle, turn] = useState(72)
+  const references = { Front: [0], Sides: [-50, 0, 50], Around: [-140, -80, -30, 0, 30, 80, 140] }[
+    views
+  ]
+  const known = { Front: 6, Sides: 10, Around: 15 }[views]
+  const selected = check ? 68 : angle
+  const yaw = (degrees) => (degrees * Math.PI) / 180
+  return (
+    <div className="sample coverage-study">
+      <div className="lab-between">
+        <b>Museum survey · Clay bust</b>
+        <small>
+          {references.length} input {references.length === 1 ? 'view' : 'views'}
+        </small>
+      </div>
+      <Options
+        label="Reference views"
+        values={['Front', 'Sides', 'Around']}
+        selected={views}
+        choose={choose}
+      />
+      <div className="coverage-pair">
+        <div>
+          <svg
+            viewBox="-92 -85 184 170"
+            role="img"
+            aria-label={
+              'Camera positions at ' +
+              references.join(', ') +
+              ' degrees. A separate check at 68 degrees.'
+            }
+          >
+            <circle r="65" stroke="currentColor" strokeDasharray="2 5" fill="none" />
+            {references.map((d) => (
+              <g transform={'rotate(' + d + ')'} key={d}>
+                <path d="M0 65 L-25 13 H25 Z" opacity=".17" fill="var(--ink)" />
+                <rect x="-7" y="60" width="14" height="10" rx="2" fill="var(--ink)" />
+                <path d="M-3 61v-4h6v4" fill="var(--ink)" />
+              </g>
+            ))}
+            <g transform="rotate(68)">
+              <path d="M0 0V65" stroke="currentColor" strokeDasharray="2 2" />
+              <circle cy="65" r="5" fill="var(--sheet)" stroke="currentColor" strokeWidth="2" />
+            </g>
+            <ellipse rx="21" ry="28" fill="#ae8259" />
+            <path d="M-5 23L0 35 5 23" fill="#ce9a68" />
+            <ellipse rx="15" ry="16" cy="-6" fill="#deb993" />
+          </svg>
+          <small>
+            Squares · Reference views
+            <br />
+            Circle · Held-out angle
+          </small>
+        </div>
+        <div className="studio-display lamp sculpture">
+          <svg
+            viewBox="-124 -110 248 220"
+            role="img"
+            aria-label={
+              'Predicted geometry at ' + selected + ' degrees. Blue indicates missing coverage.'
+            }
+          >
+            {sculpture(selected, { Front: 42, Sides: 82, Around: 100 }[views], known, false)}
+            {check && <g opacity=".62">{sculpture(68, 100, 15, true, true)}</g>}
+          </svg>
+          <small>{check ? 'Check view · 68°' : 'Estimated surface · ' + angle + '°'}</small>
+        </div>
+      </div>
+      <Toggle checked={check} set={compare}>
+        Overlay the reserved reference angle
+      </Toggle>
+      <Slider
+        label="Inspection angle"
+        min={-110}
+        max={110}
+        value={selected}
+        set={turn}
+        suffix="°"
+        disabled={check}
+      />
+      <small>
+        {check
+          ? 'Compare the light reference mesh with the nose and cheek outline.'
+          : 'Blue shows surface areas outside this example’s viewing coverage.'}{' '}
+        The angles and estimated shapes are synthetic. No photos are processed.
+      </small>
     </div>
   )
 }
