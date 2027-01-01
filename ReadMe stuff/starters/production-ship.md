@@ -215,7 +215,7 @@ test("SHIP-04 variation · Retain old bundle · off → on", () => {
 
 <!-- entry: ship-05 -->
 
-**Setup** · Save the local decision example as ship-05.test.mjs in a scratch folder with Node.js 22 or later. A handbook update should show v1.0.2 on both GitHub Pages and Netlify while an earlier tab may show the previous version. No live service is contacted.
+**Setup** · Save the local decision example as ship-05.test.mjs in a scratch folder with Node.js 22 or later. GitHub Pages lists the expected version and script in version.json. The reader shows the same version but loads a different script. No live service is contacted.
 
 ```sh
 node --test ship-05.test.mjs
@@ -228,45 +228,45 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 
 // Pure training model. Replace its inputs and check the actual application in an integration test.
-const evaluate = (pages, netlify) => {
-  const row = (key, state) => [
-    key,
-    state === 'Older' ? '1.0.0' : '1.0.2',
-    state === 'Current' ? 'asset-B' : state === 'Older' ? 'asset-A' : 'asset-C',
+const evaluate = (metadata, reader) => {
+  const row = (source, state) => [
+    source,
+    state === 'Older' ? '1.0.0' : '1.0.3',
+    state === 'Current' ? 'app-b.js' : state === 'Older' ? 'app-a.js' : 'app-c.js',
   ]
+  const expected = row('Build', 'Current')
+  const observed = [row('version.json', metadata), row('Reader', reader)]
+  const matches = observed.every(
+    ([, version, script]) => version === expected[1] && script === expected[2],
+  )
   return {
-    title: [pages, netlify].every((x) => x === 'Current') ? 'Release verified' : 'Build mismatch',
-    table: [
-      ['Sample target', 'Version', 'Asset'],
-      row('Expected', 'Current'),
-      row('Pages', pages),
-      row('Netlify', netlify),
-    ],
-    note: 'These are fictional deployment results. Compare the actual artifact as well as the human-readable release label.',
+    title: matches ? 'Release verified' : 'Build mismatch',
+    table: [['Source', 'Version', 'Script'], expected, ...observed],
+    note: 'These sample filenames stand in for hashed entry scripts. Two builds can share a version and still serve different files.',
   }
 }
 
 test("SHIP-05. Identify the running release", () => {
   const result = evaluate(
-    "Current", // Pages · Current / Older / Wrong asset
-    "Wrong asset", // Netlify · Wrong asset / Older / Current
+    "Current", // version.json · Current / Older / Wrong asset
+    "Wrong asset", // Reader · Wrong asset / Older / Current
   )
   assert.equal(result.title, "Build mismatch")
   console.log(result)
 })
 
-test("SHIP-05 variation · Netlify · Wrong asset → Current", () => {
+test("SHIP-05 variation · Reader · Wrong asset → Current", () => {
   const other = evaluate("Current", "Current")
   assert.equal(other.title, "Release verified")
   console.log(other)
 })
 ```
 
-**Apply** · Choose one version source and attach a non-sensitive build identifier during packaging. Record the matching source revision and release notes. Expose safe release metadata in the app and deployment evidence. Avoid private repository details or environment values in public metadata. After deployment compare each target with the expected artifact and open an actual feature. Account for cached responses before declaring success. Adapt the check to the real implementation. Check the release label, metadata and asset identity on both hosts. Deliberately mismatch a fixture with the same label and confirm the release check still catches it.
+**Apply** · Choose one version source and attach a non-sensitive build identifier during packaging. Record the matching source revision and release notes. Expose safe release metadata in the app and deployment evidence. Avoid private repository details or environment values in public metadata. After deployment, open a feature in a fresh tab. Check the visible version and the files the browser loads against the build output. Allow for cached responses in older tabs. Adapt the check to the real implementation. Compare the version and entry script in version.json with the build and the open reader. Keep the version unchanged and swap the script in a test fixture. The check should catch the mismatch.
 
 **Recovery** · Pause promotion on disagreement. Identify the previous verified artifact and restore or republish that complete artifact according to the deployment process.
 
-**Example prompt** · Add versioning to this project using its existing package metadata as the source of truth. Include a safe build identifier, visible version, changelog and a post-deployment comparison across targets. Add a test for identical version labels serving different assets.
+**Example prompt** · Add versioning to this project using its existing package metadata as the source of truth. Include a safe build identifier, a visible version and a changelog. After deployment, compare the published metadata and the files the browser loads with the expected build. Add a test for identical version labels serving different assets.
 
 [Read rule](../checklists/production-readiness.md#ship-05-identify-the-running-release) · [Try the example](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/ship-05) · [↑ Contents](#contents)
 

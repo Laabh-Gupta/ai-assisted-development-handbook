@@ -37,21 +37,21 @@ export const example4 = (old, next) => ({
   note: 'New HTML points at the new bundle. An earlier open tab may still import the previous file on demand.',
 })
 
-export const example5 = (pages, netlify) => {
-  const row = (key, state) => [
-    key,
-    state === 'Older' ? '1.0.0' : '1.0.2',
-    state === 'Current' ? 'asset-B' : state === 'Older' ? 'asset-A' : 'asset-C',
+export const example5 = (metadata, reader) => {
+  const row = (source, state) => [
+    source,
+    state === 'Older' ? '1.0.0' : '1.0.3',
+    state === 'Current' ? 'app-b.js' : state === 'Older' ? 'app-a.js' : 'app-c.js',
   ]
+  const expected = row('Build', 'Current')
+  const observed = [row('version.json', metadata), row('Reader', reader)]
+  const matches = observed.every(
+    ([, version, script]) => version === expected[1] && script === expected[2],
+  )
   return {
-    title: [pages, netlify].every((x) => x === 'Current') ? 'Release verified' : 'Build mismatch',
-    table: [
-      ['Sample target', 'Version', 'Asset'],
-      row('Expected', 'Current'),
-      row('Pages', pages),
-      row('Netlify', netlify),
-    ],
-    note: 'These are fictional deployment results. Compare the actual artifact as well as the human-readable release label.',
+    title: matches ? 'Release verified' : 'Build mismatch',
+    table: [['Source', 'Version', 'Script'], expected, ...observed],
+    note: 'These sample filenames stand in for hashed entry scripts. Two builds can share a version and still serve different files.',
   }
 }
 

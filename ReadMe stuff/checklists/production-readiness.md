@@ -1421,19 +1421,19 @@ Use **Pass**, **Needs work**, **Unknown** or **Not applicable** when recording e
 
 1. Choose one version source and attach a non-sensitive build identifier during packaging. Record the matching source revision and release notes.
 2. Expose safe release metadata in the app and deployment evidence. Avoid private repository details or environment values in public metadata.
-3. After deployment compare each target with the expected artifact and open an actual feature. Account for cached responses before declaring success.
+3. After deployment, open a feature in a fresh tab. Check the visible version and the files the browser loads against the build output. Allow for cached responses in older tabs.
 
-**Example** · A handbook update should show v1.0.2 on both GitHub Pages and Netlify while an earlier tab may show the previous version.
+**Example** · GitHub Pages lists the expected version and script in version.json. The reader shows the same version but loads a different script.
 
 **Expected result** · Build mismatch
 
-**Verify** · Check the release label, metadata and asset identity on both hosts. Deliberately mismatch a fixture with the same label and confirm the release check still catches it.
+**Verify** · Compare the version and entry script in version.json with the build and the open reader. Keep the version unchanged and swap the script in a test fixture. The check should catch the mismatch.
 
 **Recovery** · Pause promotion on disagreement. Identify the previous verified artifact and restore or republish that complete artifact according to the deployment process.
 
 **Related skills** · [Using build metadata to distinguish artifacts](../guides/lab-deployment.md#using-build-metadata-to-distinguish-artifacts) · [Mapping release tags to commits](../guides/lab-deployment.md#mapping-release-tags-to-commits)
 
-**Prompt** · Add versioning to this project using its existing package metadata as the source of truth. Include a safe build identifier, visible version, changelog and a post-deployment comparison across targets. Add a test for identical version labels serving different assets.
+**Prompt** · Add versioning to this project using its existing package metadata as the source of truth. Include a safe build identifier, a visible version and a changelog. After deployment, compare the published metadata and the files the browser loads with the expected build. Add a test for identical version labels serving different assets.
 
 [OpenTelemetry · Service attributes](https://opentelemetry.io/docs/specs/semconv/resource/service/) · [Commands and tests](../starters/production-ship.md#ship-05-identify-the-running-release) · [↑ Index](#review-index)
 

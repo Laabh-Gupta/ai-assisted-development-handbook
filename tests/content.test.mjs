@@ -87,6 +87,21 @@ test('skills have a demonstration or a three-step diagram and no orphaned assets
   for (const item of skills.filter((s) => s.chapter === 'ui-design' || s.chapter === 'ux-design'))
     assert.ok(demos[item.id])
 })
+test('the handbook indexes and package metadata agree on the Pages release', () => {
+  const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
+  const { version } = JSON.parse(read('package.json'))
+  const lock = JSON.parse(read('package-lock.json'))
+  assert.equal(lock.version, version)
+  assert.equal(lock.packages[''].version, version)
+  assert.equal(read('CHANGELOG.md').match(/^## (\S+)/m)[1], 'v' + version)
+  for (const path of ['README.md', 'ReadMe stuff/README.md']) {
+    const index = read(path)
+    assert.equal(index.match(/\[v([\d.]+)(?: release notes)?\]\((?:\.\.\/)?CHANGELOG\.md\)/)?.[1], version, path)
+    assert.ok(index.includes('](https://laabh-gupta.github.io/ai-assisted-development-handbook/)'), path)
+    assert.doesNotMatch(index, /ai-assisted-development-handbook\.netlify\.app/)
+  }
+})
+
 test('relative links, illustrations and Markdown heading anchors resolve', () => {
   const root = fileURLToPath(new URL('..', import.meta.url))
   const base = resolve(root, 'ReadMe stuff')

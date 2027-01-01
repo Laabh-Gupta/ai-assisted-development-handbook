@@ -4582,7 +4582,7 @@ export const directory = {
     'check-ship',
     5,
     false,
-    'Give two builds the same label and change their asset IDs. Compare both hosts with the expected package.',
+    'Keep the version the same and change the script. Compare version.json and the reader with the expected build.',
   ],
   'ship-06': [
     'check-ship',

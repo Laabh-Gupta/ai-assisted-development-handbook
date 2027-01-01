@@ -4,7 +4,7 @@ Practical guides for **building and shipping apps with an AI coding assistant**.
 
 ![Describe the change, choose a pattern, test the failure path and verify the release.](assets/handbook.svg)
 
-[Open the web reader](https://laabh-gupta.github.io/ai-assisted-development-handbook/) · [1043 entries in 30 guides](#topic-guides) · [New skills](#new-skills) · [64 production rules](checklists/production-readiness.md) · [4 worked recipes](#implementation-recipes) · [Commands and code](starters/README.md) · [Run the examples](#run-the-examples) · [Licence](#licence) · [v1.0.2](../CHANGELOG.md)
+[Read online on GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/) · [1043 entries in 30 guides](#topic-guides) · [New skills](#new-skills) · [64 production rules](checklists/production-readiness.md) · [4 worked recipes](#implementation-recipes) · [Commands and code](starters/README.md) · [Run the examples](#run-the-examples) · [Licence](#licence) · [v1.0.3](../CHANGELOG.md)
 
 [Find the commands, example file and full prompt for any page](starters/README.md). In the web reader, **Copy prompt** includes the setup and code as well as the task and acceptance checks. On a production rule, **Copy example prompt** gives a shorter request with a concrete case and a recovery plan.
 

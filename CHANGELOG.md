@@ -2,6 +2,16 @@
 
 [Open the handbook](https://laabh-gupta.github.io/ai-assisted-development-handbook/) · [Table of contents](README.md#table-of-contents) · [Production checklist](ReadMe%20stuff/checklists/production-readiness.md)
 
+## v1.0.3
+
+### Publishing on GitHub Pages
+
+- [GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/) is now the only production site. Pushes to `main` publish automatically through the [Pages workflow](.github/workflows/pages.yml). We removed the redundant Netlify build configuration.
+- Old Netlify bookmarks forward to the same page on GitHub Pages, keeping the query string and fragment.
+- [SHIP-05](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/rule/ship-05) now compares the release with [version.json](https://laabh-gupta.github.io/ai-assisted-development-handbook/version.json) and the script the reader loaded. Its example shows how a matching version can hide a stale file.
+
+The catalogue still contains **1,043 skills** and **64 production rules** across **9 chapters**. The licences are unchanged.
+
 ## v1.0.2
 
 **1,043 skills** across **9 chapters** · **64 production rules** · **1,107 interactive examples** · **4 walkthroughs**

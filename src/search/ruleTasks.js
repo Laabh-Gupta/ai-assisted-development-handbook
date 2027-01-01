@@ -85,7 +85,7 @@ export const ruleTasks = {
   ],
   'ship-05': [
     'Which version of the app is actually live?',
-    'Compare the release identifier on GitHub Pages and Netlify.',
+    'Check the version and entry script on GitHub Pages against version.json.',
   ],
   'ship-06': [
     'Roll out a new build to a small percentage of users first.',

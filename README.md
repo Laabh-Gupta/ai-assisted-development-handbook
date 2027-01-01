@@ -1,12 +1,12 @@
 # The AI-Assisted Development Handbook
 
-By [Laabh Gupta](https://laabh-portfolio.netlify.app/) · [v1.0.2 release notes](CHANGELOG.md)
+By [Laabh Gupta](https://laabh-portfolio.netlify.app/) · [v1.0.3 release notes](CHANGELOG.md)
 
 A practical, illustrated guide to building software with AI. Read a chapter, try a working example, then take a prompt and a verification step back to your project.
 
 **9 chapters** · **1043 skills** · **1107 interactive examples** · **64 production rules** · **4 walkthroughs**
 
-**[Read online on GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/)** · [Open the Netlify app](https://ai-assisted-development-handbook.netlify.app/)
+**[Read online on GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/)**
 
 [Table of contents](#table-of-contents) · [New skills](#new-skills) · [Read the Markdown edition](ReadMe%20stuff/README.md) · [Use a rule](#take-a-prompt-back-to-your-project) · [Production checklist](ReadMe%20stuff/checklists/production-readiness.md) · [Commands and code](ReadMe%20stuff/starters/README.md) · [Run the website](#run-the-website) · [Contribute](#add-to-the-handbook)
 
@@ -151,11 +151,11 @@ The Python examples require Python 3.10 or newer. Their tests use a local cache 
 
 ## Publishing
 
-[GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/) builds the reader from `main`. The [Pages workflow](.github/workflows/pages.yml) checks the content and examples before it uploads the static `dist/` output. The project uses relative asset URLs and hash-based navigation for both hosting paths.
+[GitHub Pages](https://laabh-gupta.github.io/ai-assisted-development-handbook/) is the handbook’s only production site. Each push to `main` starts the [Pages workflow](.github/workflows/pages.yml). It runs the Node.js and Python tests, builds the reader and publishes `dist/` under `/ai-assisted-development-handbook/`.
 
-[Netlify](https://ai-assisted-development-handbook.netlify.app/) builds the same `main` branch through its own Git connection to [Laabh-Gupta/ai-assisted-development-handbook](https://github.com/Laabh-Gupta/ai-assisted-development-handbook). A repository-scoped read-only deploy key and a push webhook connect the project. The [Netlify configuration](netlify.toml) defines the checks, build command and publish directory. Both hosts rebuild independently after a push. Check the commit on each host when verifying a release.
+Existing Netlify bookmarks still work. The old page forwards the browser to GitHub Pages and keeps the query string and fragment, so a link ending in `?from=bookmark#/skill/hybrid-search` opens [Hybrid search](https://laabh-gupta.github.io/ai-assisted-development-handbook/#/skill/hybrid-search). Netlify builds are disabled.
 
-The reader and example packages take their version from [package.json](package.json). The [release notes](CHANGELOG.md) describe the changes. Compare [Pages metadata](https://laabh-gupta.github.io/ai-assisted-development-handbook/version.json) with [Netlify metadata](https://ai-assisted-development-handbook.netlify.app/version.json) for the visible version, entry asset and content totals.
+To verify a release, find the commit in the [Pages workflow runs](https://github.com/Laabh-Gupta/ai-assisted-development-handbook/actions/workflows/pages.yml) and check that both jobs passed. Compare the version in [package.json](package.json) with the reader and [version.json](https://laabh-gupta.github.io/ai-assisted-development-handbook/version.json). Check the catalogue totals and confirm that the browser loaded the script named by `entry`. The downloadable examples use the same package version.
 
 ## Add to the handbook
 

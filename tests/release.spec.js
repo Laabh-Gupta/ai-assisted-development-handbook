@@ -12,6 +12,10 @@ test('release metadata matches the visible version, loaded assets and published 
   page,
 }) => {
   await page.goto('./')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://laabh-gupta.github.io/ai-assisted-development-handbook/',
+  )
   await expect(page.locator('.publication')).toContainText('v' + version)
   const release = page.getByRole('link', { name: 'What’s new · v' + version })
   await expect(release).toHaveAttribute('href', /\/CHANGELOG\.md$/)
@@ -27,7 +31,30 @@ test('release metadata matches the visible version, loaded assets and published 
   const paths = await page
     .locator('script[src]')
     .evaluateAll((nodes) => nodes.map((node) => node.src))
-  expect(paths.some((path) => path.endsWith(meta.entry))).toBeTruthy()
+  expect(paths).toContain(new URL(meta.entry, page.url()).href)
+})
+
+test('a forwarded bookmark opens the interactive skill under the Pages path', async ({ page }) => {
+  const bookmark = './?from=bookmark#/skill/hybrid-search'
+  await page.goto(bookmark)
+  await expect(page.locator('h1')).toHaveText('Hybrid search')
+  await expect(page).toHaveURL(bookmark)
+  await page.getByRole('slider', { name: 'Keyword weight' }).press('Home')
+  await expect(page.locator('.practice-output dd').last()).toContainText('Payment help')
+})
+
+test('SHIP-05 detects a different script even when both versions match', async ({ page }) => {
+  await page.goto('./#/rule/ship-05')
+  const example = page.locator('.workshop')
+  const rows = example.locator('tbody tr')
+  const metadata = rows.filter({ hasText: 'version.json' }).locator('td')
+  const reader = rows.filter({ hasText: 'Reader' }).locator('td')
+  await expect(reader.nth(1)).toHaveText(await metadata.nth(1).innerText())
+  await expect(reader.nth(2)).not.toHaveText(await metadata.nth(2).innerText())
+  await expect(example.locator('.ex-title')).toHaveText('Build mismatch')
+  await example.getByRole('button', { name: 'Try a variation' }).click()
+  await expect(reader.nth(2)).toHaveText(await metadata.nth(2).innerText())
+  await expect(example.locator('.ex-title')).toHaveText('Release verified')
 })
 
 test('both clipboard prompts include only the chosen rule, its example and the optional project details', async ({

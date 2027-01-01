@@ -14709,16 +14709,16 @@ export const inputs = {
   },
   'ship-05': {
     caption:
-      'A handbook update should show v1.0.2 on both GitHub Pages and Netlify while an earlier tab may show the previous version.',
+      'GitHub Pages lists the expected version and script in version.json. The reader shows the same version but loads a different script.',
     fields: [
       {
-        label: 'Pages',
+        label: 'version.json',
         kind: 'choice',
         choices: ['Current', 'Older', 'Wrong asset'],
         initial: 'Current',
       },
       {
-        label: 'Netlify',
+        label: 'Reader',
         kind: 'choice',
         choices: ['Wrong asset', 'Older', 'Current'],
         initial: 'Wrong asset',
@@ -14726,7 +14726,7 @@ export const inputs = {
     ],
     shade: 'plum',
     guide:
-      'Check the release label, metadata and asset identity on both hosts. Deliberately mismatch a fixture with the same label and confirm the release check still catches it.',
+      'Compare the version and entry script in version.json with the build and the open reader. Keep the version unchanged and swap the script in a test fixture. The check should catch the mismatch.',
     variation: ['Current', 'Current'],
     variationResult: 'Release verified',
   },
